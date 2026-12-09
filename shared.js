@@ -2,7 +2,7 @@
 (()=>{
 const q=s=>document.querySelector(s), eq=q('#enquiry-dialog'),tour=q('#tour-dialog');
 document.addEventListener('click',e=>{
- const launch=e.target.closest('[data-tour]'); if(launch){e.preventDefault();if(!tour.open)tour.showModal();window.startTour?.();}
+ const launch=e.target.closest('[data-tour]'); if(launch){e.preventDefault();if(!tour.open)tour.showModal();window.startTour?.(launch.hasAttribute('data-tour-scene')?Number(launch.dataset.tourScene):undefined);}
  const en=e.target.closest('[data-enquire]');if(en){e.preventDefault();if(!eq.open)eq.showModal();}
  const close=e.target.closest('[data-close]');if(close){const d=document.getElementById(close.dataset.close);if(d?.open)d.close();}
 });
