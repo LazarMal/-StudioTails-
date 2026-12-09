@@ -60,26 +60,42 @@ if(['manufacturing','engineering-development','window-coverings'].includes(slug)
  new IntersectionObserver(([e])=>{visible=e.isIntersecting;syncVideo()},{threshold:.18}).observe(video);document.addEventListener('visibilitychange',syncVideo);reduced.addEventListener?.('change',syncVideo);new MutationObserver(syncVideo).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
  video.addEventListener('error',()=>{video.removeAttribute('src');video.load()},{once:true});
 }
-/* V08.0 — Manufacturing capability architecture; other routes remain V07.1. */
+
+/* V08.0.1 — Production Services reference, recording 0759 at 00:16–00:30. */
 if(slug==='manufacturing'){
- const main=$('main.secondary'), intro=$('.secondary-intro'), feature=$('#secondary-feature'), motion=$('#detail-motion'), gallery=$('.secondary-gallery'), details=$('.secondary-details'), contact=$('.secondary-contact'), relatedSection=$('.related-news');
+ const main=$('main.secondary');
  main.classList.add('capability-v08');
- const hero=document.createElement('section');hero.className='cap08-hero';
- hero.innerHTML='<img data-img="35383622" alt="Illustrative manufacturing detail" fetchpriority="high"><div class="cap08-shade"></div><div class="cap08-hero-copy"><span class="mono">[S.A.C. / Capabilities]</span><h1>Manufacturing</h1></div><span class="cap08-scroll mono">Scroll to explore ↓</span>';
- main.prepend(hero);intro.hidden=true;$('.secondary-crumb').hidden=true;
- const statement=document.createElement('section');statement.className='cap08-statement';
- statement.innerHTML='<img data-img="7857523" alt="Illustrative working environment" loading="lazy"><div class="cap08-shade"></div><p>Made-to-measure assembly, considered materials and dependable production for European partners.</p><span class="mono">[Production in motion / illustrative imagery]</span>';
- hero.after(statement);
- const catalog=document.createElement('section');catalog.className='cap08-catalog padded';
- const cards=[['01','Assembly','press-profile-close','insect-screen-doors','Explore made-to-measure insect screen systems.'],['02','Engineering & development','38908429','engineering-development','Explore component design and system development.'],['03','Materials & finishes','35109','materials-finishes','Discover texture, colour and material studies.'],['04','Partner solutions','10375904','partner-solutions','Explore our approach to manufacturing partnerships.']];
- catalog.innerHTML='<div class="cap08-sectionhead"><span class="mono">[Capabilities / 01—04]</span><h2>What we do.</h2></div><div class="cap08-grid">'+cards.map(([n,t,img,route,copy])=>'<a class="cap08-card" href="detail.html?system='+route+'"><div><span class="mono">['+n+']</span><h3>'+t+'</h3><span class="cap08-arrow" aria-hidden="true">↗</span></div><figure><img data-img="'+img+'" alt="'+t+' — illustrative image" loading="lazy"><figcaption>'+copy+'</figcaption></figure></a>').join('')+'</div>';
- statement.after(catalog);
- feature.hidden=true;feature.querySelectorAll('img').forEach(im=>{im.removeAttribute('src');im.removeAttribute('srcset');});
- gallery.querySelector('h2').textContent='A closer look.';
- gallery.querySelectorAll('#gallery img').forEach((im,i)=>{im.classList.toggle('cap08-portrait',i===1||i===3);});
- catalog.after(gallery);
- const tour=document.createElement('section');tour.className='cap08-tour padded';tour.innerHTML='<div><span class="mono">[Interactive experience]</span><h2>Explore a working environment.</h2><p>Explore a photographic demonstration of industrial space. This is not a scan of the S.A.C. facility.</p><button class="tag" type="button" data-tour>Open 360° experience ↗</button></div><img data-img="35146" alt="Illustrative textile detail" loading="lazy">';
- gallery.after(tour);tour.after(motion);motion.after(details);details.after(relatedSection);relatedSection.after(contact);
- const title=relatedSection.querySelector('#related-title');title.textContent='Related capabilities';
+ const make=(cls,html)=>{const el=document.createElement('section');el.className=cls;el.innerHTML=html;return el;};
+ const film=(name,label)=>'<video class="cap08-film" data-film="'+name+'" poster="assets/'+name+'-poster.webp" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback aria-label="'+label+'"></video><div class="cap08-shade" aria-hidden="true"></div>';
+ const hero=make('cap08-hero',film('manufacturing','Illustrative metal forming footage')+'<div class="cap08-mid"><h1>Manufacturing</h1></div><div class="cap08-bottom mono"><span>Made-to-measure systems<br>for European partners.</span><a href="#manufacturing-overview">Scroll down</a></div>');
+ const overview=make('cap08-overview',film('engineering','Illustrative engineering footage')+'<div class="cap08-mid"><span class="mono">[Overview]</span><p>S.A.C. Assembly brings together people, components and processes with the aim of delivering flexible, reliable made-to-measure production for European partners. From insect protection to window coverings, our focus is on considered materials, system design and consistent assembly.</p></div><span class="cap08-credit mono">Illustrative stock footage / not S.A.C. facilities</span>');
+ overview.id='manufacturing-overview';
+ const cards=[
+ ['Insect screen systems','press-profile-close','insect-screen-doors','Explore made-to-measure insect protection and door systems.'],
+ ['Engineering & development','38908429','engineering-development','Discover our approach to components and system design.'],
+ ['Window coverings','34538313','window-coverings','Explore systems for light, privacy and everyday comfort.'],
+ ['Materials & finishes','35109','materials-finishes','Explore colour, texture and material studies.'],
+ ['Window screens','30710655','window-screens','Discover discreet protection for modern spaces.'],
+ ['Partner solutions','10375904','partner-solutions','Find out how we can work together on made-to-measure systems.']
+ ];
+ const catalog=make('cap08-catalog','<div class="cap08-grid">'+cards.map(([t,img,route,copy])=>'<a class="cap08-card" href="detail.html?system='+route+'"><h2>'+t+'</h2><img data-img="'+img+'" alt="'+t+' — illustrative image" loading="lazy" decoding="async" sizes="(max-width: 700px) 46vw, 24vw"><span class="cap08-view mono">▪ View</span><p>'+copy+'</p></a>').join('')+'</div>');
+ catalog.setAttribute('aria-label','Manufacturing capabilities');
+ // Production Services overview is a landing page, not a generic product detail.
+ // Retain the shared footer and global dialogs; the dedicated routes hold galleries and tour.
+ for(const sel of ['.secondary-crumb','.secondary-intro','#secondary-feature','.secondary-gallery','#detail-motion','.secondary-details','.secondary-contact','.related-news','.secondary-cta']){
+  const node=$(sel);if(node){node.hidden=true;node.querySelectorAll('img').forEach(im=>{im.removeAttribute('src');im.removeAttribute('srcset');});}
+ }
+ main.prepend(hero,overview,catalog);
  window.SACMedia.bind(main);
+ catalog.querySelectorAll('img').forEach(im=>im.sizes='(max-width: 700px) 46vw, 24vw');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)'), films=[...main.querySelectorAll('.cap08-film')], visible=new Set();
+ function syncFilms(){
+  for(const v of films){const on=visible.has(v)&&!document.hidden&&!document.querySelector('dialog[open]')&&!reduced.matches&&!navigator.connection?.saveData;
+   if(!on){v.pause();continue;}if(!v.getAttribute('src'))v.src='assets/'+v.dataset.film+'.mp4';v.play().catch(()=>{});
+  }
+ }
+ const observer=new IntersectionObserver(entries=>{entries.forEach(e=>e.isIntersecting?visible.add(e.target):visible.delete(e.target));syncFilms();},{threshold:.15});
+ films.forEach(v=>{v.muted=true;v.defaultMuted=true;v.controls=false;v.loop=true;v.playsInline=true;observer.observe(v);});
+ document.addEventListener('visibilitychange',syncFilms);reduced.addEventListener?.('change',syncFilms);
+ new MutationObserver(syncFilms).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
 }
