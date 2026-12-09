@@ -1,0 +1,39 @@
+# S.A.C. FOX Experience V07 — Editorial Luxury Edition
+
+Current build: open `index.html` after extracting the entire ZIP. All 65 supplied photographs have local optimized derivatives; all four UHD videos and both photographic panoramas are local. For media provenance and placements, open `MEDIA_SOURCES.html`. The historical notes below describe earlier versions, not current remote-media behavior.
+
+Open `index.html` after extracting the entire ZIP. No BAT, PowerShell, installation, or elevation. All four original user-provided UHD H.264 MP4 files are included (3840 × 2160). The 360° tour opens directly in two real photographed industrial workshops with four camera headings, two per panorama. The 4096 × 2048 EXR sources were converted to browser-compatible SDR WebP with color referenced to the supplied WebPs; the data-URL sidecars allow WebGL/Canvas to load them from file://. The original EXR files are not needed at runtime and are not duplicated in this ZIP. The illustration is retained in `reference/`, not placed in the live design. Original conceptual design and prior timeline fixes are preserved.
+
+## Media sources and publication
+- Hero: uploaded 14653515_3840_2160_24fps.mp4 (sunlight through blinds).
+- Manufacturing: uploaded 13053725_3840_2160_50fps.mp4 (metal forming).
+- Engineering: uploaded 13528046_3840_2160_25fps.mp4 (CNC tooling).
+- Window coverings: uploaded 6092472-uhd_3840_2160_24fps.mp4 (operating blinds).
+- Photographic panoramas: user-provided Poly Haven Machine Shop 01 and 02, CC0 per source listing.
+- KeJe partner and previous 3Knights imagery: existing remote references retained; network required. Local stills from the supplied clips are distinct fallback images for manufacturing and engineering. No original KeJe photo files could be downloaded in this environment. Verify licenses, copy and product claims before publication. Stock footage and panoramas are illustrative, not S.A.C. facilities. No GitHub or deployment changes.
+
+## Original brand symbol and favicon (V05.1)
+The user-supplied transparent SAC_Green_White_Frame_8000px.webp was used at its actual 2048 × 776 resolution (no upscaling). The site header, curtain and footer use the original logo with SAC lettering, cropped to remove the slogan. V05.2 removes all logo background fills, including the global img background rule override and the old solid-header tile. The original transparent green/white PNG is used on dark and photographic surfaces. The solid/open light header uses a contrasting dark-green PNG with identical geometry. The tab favicon uses the original window emblem alone on a transparent canvas. PNG and multi-resolution ICO assets are bundled locally. All site pages declare the favicon. No external logo resources or scripts are needed. V05 media and layout are otherwise unchanged.
+
+## V05 verification
+JavaScript syntax checks and local file validation completed. Browser end-to-end test could not be completed because the test Chromium blocked both file:// and local HTTP navigation (ERR_BLOCKED_BY_ADMINISTRATOR). Playback and tour must be confirmed in the user's browser.
+
+V05.2 changes branding only; all previous media, scripts and page structure are unchanged.
+
+## V06 — image direction and FOX-style service reveal
+Full-height sticky visual, center-out image reveal with retained previous layer, five unique service scenes; six homepage editorial rows and related previews on detail pages. Galleries are topic-matched. Native UHD stock video frames are packaged as local images; three panorama perspective crops are illustrative. 20 free Pexels photographs are linked and upgraded on successful network load; remote files were not downloaded in this environment. Existing original KeJe and 3Knights sources remain online. No administrator tools, no scripts to execute, no Git changes.
+
+## V06.1 — shared navigation
+All homepage and detail headers are rendered by the same `navigation.js` and `nav-data.js`, with identical six groups, desktop dropdowns, image cards, search, contact, mobile navigation and scroll-direction behavior. Detail pages use a solid header at the top; homepage retains the transparent hero state. Company links open dedicated About/Story/News pages; Tour and Contact open the same dialogs on any page; Explore the systems opens a dedicated systems index. Product Studio and Material Library remain external by design. All media, page animations and existing destinations are preserved.
+
+Verification: isolated Chromium component test at 1440 × 900 and 390 × 844 for both header contexts: six menu groups, hover cards, internal destination links, contact dialog, search, scroll hide/show and mobile menus passed. All menu route slugs exist. Full local file navigation remains blocked by the browser policy (ERR_BLOCKED_BY_ADMINISTRATOR); complete click-through is not certified.
+
+## V07 — Editorial Luxury Edition
+65 supplied original JPEGs were inspected and converted to local 3840/1920/960 px long-edge WebP renditions for main full-screen images and 2560/960 px for secondary images, preserving aspect ratio and using embedded ICC profiles where possible. Originals stay in the supplied source ZIP, not duplicated here. The photography is mapped by subject and composition; homepage content sections use distinct photo IDs, and each detail page has a separate feature/gallery/CTA. Shared navigation and related cards intentionally recur across pages as consistent cross-links; some stock photos recur across related editorial pages where there are not enough authentic product-specific photos. All 65 are included in the local media library; not every photo is used on the site. Original KeJe images could not be fetched (DNS/network failure), and the uploaded collection does not contain verified insect screen installations, so the screen pages use explicitly illustrative window/door architecture and assembly context. Upholstery textile photographs are moodboard studies, not actual S.A.C. swatch specifications. Existing logo, four original UHD clips, 360° renderer, navigation, layout and animation are preserved. See MEDIA_SOURCES.html and MEDIA_MANIFEST.json for assignments and actual source resolutions. No GitHub changes.
+
+License review: Pexels permits commercial website usage under its license; Kaboompics distinguishes standard photos from editorial-only assets. Individual image releases and license markings were not fully audited. Do not publish the stock imagery as a verified S.A.C. factory, staff, or product installation. See https://www.pexels.com/license/ and https://kaboompics.com/page/license-and-faq.
+
+## V07.1 — Warm Architectural Edit
+Main contact frame uses landscape source 36197104 (7728 × 4347), with a 5120 px high-quality derivative and cover-aware responsive selection. All editorial CTA panels now use landscape sources. Main photography emphasizes daylight, interiors, textiles, hands, design and partner collaboration. Generic pipe/factory/warehouse/CNC stock images are removed from the live editorial selections; a limited number of metal-forming closeups and a worker image remain in relevant contexts. Stock clips are illustrative; metal forming and CNC videos are restricted to their respective capability pages. Homepage film uses two window-covering clips and loops continuously. Inline videos mute/loop automatically when visible without native controls; the film dialog only retains its close button. Reduced-motion/data saver preferences are respected for ambient playback. 360° controls are unchanged. All supplied source photos and original UHD videos remain in the local library. No GitHub changes.
+
+All twelve detail gallery routes use free mouse drag with pointer capture and no snap-back, native touch/trackpad scrolling, working arrow buttons and keyboard navigation. The homepage timeline remains unchanged.

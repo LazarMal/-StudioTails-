@@ -1,0 +1,1 @@
+window.SAC_REAL_SCENES=[{p:0,y:0,name:'Machine shop 01 / central view'},{p:0,y:1.5,name:'Machine shop 01 / side view'},{p:1,y:0,name:'Machine shop 02 / central view'},{p:1,y:1.5,name:'Machine shop 02 / side view'}];

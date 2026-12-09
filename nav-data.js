@@ -1,0 +1,18 @@
+'use strict';
+const studio='https://lazarmal.github.io/SAC-Assembly-Product-Studio/';
+const products=[{title:'Window coverings',text:'Thoughtfully engineered systems for light, privacy and everyday comfort.',img:'34538305',navImg:'34538313',video:'window-coverings',items:['Venetian blinds','Pleated blinds','Roller blinds']},{title:'Insect screen doors',text:'Made-to-measure insect protection for an effortless connection to the outdoors.',img:'35361404',navImg:'12513489',items:['Inside Day Door','Outside Day Door','Pleated insect screen systems']},{title:'Window screens',text:'Discreet solutions designed to fit the architecture around them.',img:'9040',navImg:'30710655',items:['Window insect screens','Frame solutions','Custom dimensions']},{title:'Shading solutions',text:'Architectural systems that shape daylight and the atmosphere of a space.',img:'35649562',navImg:'35102521',items:['Interior shading','Material and colour options','Partner solutions']}];
+const services=[{title:'Manufacturing',text:'Made-to-measure assembly with a focus on consistent quality and flexible production.',img:'35383622',navImg:'7857523'},{title:'Engineering & development',text:'A considered approach to components, functionality and system design.',img:'38908429',navImg:'5584052'},{title:'Materials & finishes',text:'Explore the relationship between colour, texture, light and performance.',img:'35121',navImg:'24812'},{title:'Product Studio',text:'Discover our digital product catalogue and explore available configurations.',img:'15764116',navImg:'9618131',url:studio},{title:'Partner solutions',text:'A manufacturing partner for wholesalers, distributors and project developers across Europe.',img:'10375904',navImg:'9594430'}];
+const news=[{date:'02.10.2025',type:'Company news',title:'Original insect screen door production begins in Serbia',img:'7857523',url:'https://www.keje.nl/en/inspiration-and-advice/keje-commences-production-of-original-insect-screen-doors-in-serbia'},{date:'Explore',type:'Product focus',title:'A closer look at made-to-measure insect screens',img:'13872621',detail:products[1]},{date:'Explore',type:'Design perspective',title:'The relationship between light, material and space',img:'29973444',detail:services[2]},{date:'Explore',type:'Manufacturing',title:'From materials to finished systems',img:'24742',detail:services[0]},{date:'Explore',type:'Engineering',title:'Precision in component design',img:'5584052',detail:services[1]},{date:'Explore',type:'Partnerships',title:'Coordinating production and delivery',img:'9594430',detail:services[4]}];
+const nav=[
+ {name:'Window coverings',links:[products[0],products[3]]},
+ {name:'Insect screens',links:[products[1],products[2]]},
+ {name:'Manufacturing',links:[services[0],services[1],services[4]]},
+ {name:'Materials',links:[services[2],{title:'Material library',img:'24742',url:'https://lazarmal.github.io/3Knights/materials.html?direction=neutral'}]},
+ {name:'Product Studio',links:[{title:'Open product studio',url:studio,img:'9618131'},{title:'Explore the systems',slug:'systems',img:'35125'}]},
+ {name:'Company',links:[{title:'About S.A.C.',slug:'about',img:'34558615'},{title:'Our story',slug:'story',img:'38918'},{title:'Virtual tour',action:'tour'},{title:'News and stories',slug:'news',img:'40907'},{title:'Contact',action:'enquire'}]}
+];
+const registry=[...new Set([...products,...services,...nav.flatMap(n=>n.links)])];
+const idOf=o=>registry.indexOf(o);
+const slugOf=o=>o.slug||o.title.toLowerCase().replace(/ & /g,'-').replace(/[^a-z0-9]+/g,'-');
+function pageHref(o){return o.url||'detail.html?system='+slugOf(o)}
+function detail(o){if(!o)return;if(o.url){window.open(o.url,'_blank','noopener');return}location.href=pageHref(o)}

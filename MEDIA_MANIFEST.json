@@ -1,0 +1,1830 @@
+{
+  "homepage": {
+    "story": [
+      "9618131",
+      "press-work",
+      "35125"
+    ],
+    "products": [
+      "34538305",
+      "35361404",
+      "9040",
+      "35649562"
+    ],
+    "services": [
+      "35383622",
+      "38908429",
+      "35121",
+      "15764116",
+      "10375904"
+    ],
+    "news": [
+      "7857523",
+      "13872621",
+      "29973444",
+      "24742",
+      "5584052",
+      "9594430"
+    ],
+    "contact": "36197104",
+    "heroFallback": [
+      "hero-poster",
+      "34558615",
+      "38917"
+    ]
+  },
+  "navigation": {
+    "products": [
+      "34538313",
+      "12513489",
+      "30710655",
+      "35102521"
+    ],
+    "services": [
+      "7857523",
+      "5584052",
+      "24812",
+      "9618131",
+      "9594430"
+    ],
+    "material-library": "24742",
+    "systems": "35125",
+    "about": "34558615",
+    "story": "38918",
+    "news": "40907"
+  },
+  "pages": {
+    "window-coverings": {
+      "feature": "34538313",
+      "gallery": [
+        "38917",
+        "35146",
+        "35144",
+        "29973444",
+        "blind-mechanism"
+      ],
+      "cta": "34538305"
+    },
+    "insect-screen-doors": {
+      "feature": "12513489",
+      "gallery": [
+        "13872621",
+        "38918",
+        "35147",
+        "35130"
+      ],
+      "cta": "35361404"
+    },
+    "window-screens": {
+      "feature": "30710655",
+      "gallery": [
+        "9040",
+        "38923",
+        "35146",
+        "24793"
+      ],
+      "cta": "35102521"
+    },
+    "shading-solutions": {
+      "feature": "35102521",
+      "gallery": [
+        "29973444",
+        "40919",
+        "light-textile",
+        "30710655"
+      ],
+      "cta": "35649562"
+    },
+    "manufacturing": {
+      "feature": "35383622",
+      "gallery": [
+        "press-profile-close",
+        "7857523",
+        "35146",
+        "24809",
+        "9594430"
+      ],
+      "cta": "35121"
+    },
+    "engineering-development": {
+      "feature": "38908429",
+      "gallery": [
+        "5584052",
+        "15764116",
+        "9618131",
+        "35122",
+        "35118"
+      ],
+      "cta": "4968690"
+    },
+    "materials-finishes": {
+      "feature": "35109",
+      "gallery": [
+        "35127",
+        "24793",
+        "35144",
+        "35131",
+        "24740",
+        "24735",
+        "24784",
+        "24749",
+        "24779",
+        "24773",
+        "24770",
+        "24775",
+        "24786",
+        "35147",
+        "35130",
+        "24818",
+        "24791",
+        "24809",
+        "24797"
+      ],
+      "cta": "24820"
+    },
+    "partner-solutions": {
+      "feature": "10375904",
+      "gallery": [
+        "7857523",
+        "9594430",
+        "5584052",
+        "38139755"
+      ],
+      "cta": "40907"
+    },
+    "story": {
+      "feature": null,
+      "gallery": [
+        "9618131",
+        "press-work",
+        "35125",
+        "7857523"
+      ],
+      "cta": "13872621"
+    },
+    "news": {
+      "feature": null,
+      "gallery": [
+        "7857523",
+        "35121",
+        "35649562",
+        "5584052"
+      ],
+      "cta": "34538313"
+    },
+    "about": {
+      "feature": null,
+      "gallery": [
+        "35383622",
+        "10375904",
+        "35125",
+        "38917"
+      ],
+      "cta": "35109"
+    },
+    "systems": {
+      "feature": null,
+      "gallery": [
+        "34538305",
+        "35361404",
+        "9040",
+        "35649562"
+      ],
+      "cta": "36197104"
+    }
+  },
+  "relatedPools": {
+    "manufacturing": [
+      "7857523",
+      "35383622",
+      "press-profile-close",
+      "24809"
+    ],
+    "engineering-development": [
+      "5584052",
+      "38908429",
+      "9618131",
+      "35122"
+    ],
+    "materials-finishes": [
+      "4968690",
+      "38139755",
+      "35120",
+      "35118",
+      "35122",
+      "24807"
+    ],
+    "window-coverings": [
+      "34538305",
+      "blind-light",
+      "34538313",
+      "35649562"
+    ],
+    "insect-screen-doors": [
+      "35361404",
+      "13872621",
+      "12513489",
+      "38918"
+    ],
+    "window-screens": [
+      "38923",
+      "9040",
+      "30710655",
+      "35102521"
+    ],
+    "shading-solutions": [
+      "36197104",
+      "29973444",
+      "35649562",
+      "light-detail"
+    ],
+    "partner-solutions": [
+      "9594430",
+      "7857523",
+      "10375904",
+      "38139755"
+    ],
+    "story": [
+      "9618131",
+      "35125",
+      "7857523"
+    ],
+    "about": [
+      "10375904",
+      "34558615",
+      "35383622"
+    ],
+    "systems": [
+      "35125",
+      "34558615",
+      "38917"
+    ]
+  },
+  "inventory": [
+    {
+      "id": "24818",
+      "name": "kaboompics_angled-neutral-textile-swatches-on-gray-stone-24818.jpg",
+      "w": 4480,
+      "h": 6720,
+      "entry": "Materijal za sajt/kaboompics_angled-neutral-textile-swatches-on-gray-stone-24818.jpg",
+      "variants": [
+        {
+          "file": "24818-2560.webp",
+          "w": 1707,
+          "h": 2560,
+          "bytes": 1298018
+        },
+        {
+          "file": "24818-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 220074
+        }
+      ]
+    },
+    {
+      "id": "35130",
+      "name": "kaboompics_beige-textile-texture-in-minimal-interior-35130.jpg",
+      "w": 5152,
+      "h": 7728,
+      "entry": "Materijal za sajt/kaboompics_beige-textile-texture-in-minimal-interior-35130.jpg",
+      "variants": [
+        {
+          "file": "35130-2560.webp",
+          "w": 1707,
+          "h": 2560,
+          "bytes": 236120
+        },
+        {
+          "file": "35130-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 65412
+        }
+      ]
+    },
+    {
+      "id": "24812",
+      "name": "kaboompics_black-and-taupe-boucl-upholstery-fabric-swatches-with-wood-sample-24812.jpg",
+      "w": 6720,
+      "h": 4480,
+      "entry": "Materijal za sajt/kaboompics_black-and-taupe-boucl-upholstery-fabric-swatches-with-wood-sample-24812.jpg",
+      "variants": [
+        {
+          "file": "24812-2560.webp",
+          "w": 2560,
+          "h": 1707,
+          "bytes": 1428470
+        },
+        {
+          "file": "24812-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 236738
+        }
+      ]
+    },
+    {
+      "id": "9040",
+      "name": "kaboompics_bright-white-bedroom-with-open-window-exposed-wood-beams-and-blush-accent-pillow-9040.jpg",
+      "w": 3597,
+      "h": 5396,
+      "entry": "Materijal za sajt/kaboompics_bright-white-bedroom-with-open-window-exposed-wood-beams-and-blush-accent-pillow-9040.jpg",
+      "variants": [
+        {
+          "file": "9040-3840.webp",
+          "w": 2560,
+          "h": 3840,
+          "bytes": 264276
+        },
+        {
+          "file": "9040-1920.webp",
+          "w": 1280,
+          "h": 1920,
+          "bytes": 120458
+        },
+        {
+          "file": "9040-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 39238
+        }
+      ]
+    },
+    {
+      "id": "35122",
+      "name": "kaboompics_close-up-home-styling-material-board-35122.jpg",
+      "w": 4673,
+      "h": 7010,
+      "entry": "Materijal za sajt/kaboompics_close-up-home-styling-material-board-35122.jpg",
+      "variants": [
+        {
+          "file": "35122-2560.webp",
+          "w": 1707,
+          "h": 2560,
+          "bytes": 1319126
+        },
+        {
+          "file": "35122-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 175140
+        }
+      ]
+    },
+    {
+      "id": "35144",
+      "name": "kaboompics_close-up-neutral-fabric-swatches-in-a-material-board-35144.jpg",
+      "w": 5152,
+      "h": 7728,
+      "entry": "Materijal za sajt/kaboompics_close-up-neutral-fabric-swatches-in-a-material-board-35144.jpg",
+      "variants": [
+        {
+          "file": "35144-2560.webp",
+          "w": 1707,
+          "h": 2560,
+          "bytes": 1027998
+        },
+        {
+          "file": "35144-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 114220
+        }
+      ]
+    },
+    {
+      "id": "35109",
+      "name": "kaboompics_close-up-neutral-fabric-wood-and-stone-samples-35109.jpg",
+      "w": 7013,
+      "h": 4675,
+      "entry": "Materijal za sajt/kaboompics_close-up-neutral-fabric-wood-and-stone-samples-35109.jpg",
+      "variants": [
+        {
+          "file": "35109-3840.webp",
+          "w": 3840,
+          "h": 2560,
+          "bytes": 2307002
+        },
+        {
+          "file": "35109-1920.webp",
+          "w": 1920,
+          "h": 1280,
+          "bytes": 849544
+        },
+        {
+          "file": "35109-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 217356
+        }
+      ]
+    },
+    {
+      "id": "35118",
+      "name": "kaboompics_close-up-neutral-interior-material-samples-35118.jpg",
+      "w": 5152,
+      "h": 7728,
+      "entry": "Materijal za sajt/kaboompics_close-up-neutral-interior-material-samples-35118.jpg",
+      "variants": [
+        {
+          "file": "35118-2560.webp",
+          "w": 1707,
+          "h": 2560,
+          "bytes": 1099808
+        },
+        {
+          "file": "35118-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 155206
+        }
+      ]
+    },
+    {
+      "id": "24784",
+      "name": "kaboompics_close-up-of-beige-and-brown-boucl-upholstery-fabric-textures-24784.jpg",
+      "w": 6720,
+      "h": 4480,
+      "entry": "Materijal za sajt/kaboompics_close-up-of-beige-and-brown-boucl-upholstery-fabric-textures-24784.jpg",
+      "variants": [
+        {
+          "file": "24784-2560.webp",
+          "w": 2560,
+          "h": 1707,
+          "bytes": 933548
+        },
+        {
+          "file": "24784-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 206466
+        }
+      ]
+    },
+    {
+      "id": "24775",
+      "name": "kaboompics_close-up-of-beige-boucl-upholstery-fabric-texture-24775.jpg",
+      "w": 4480,
+      "h": 6720,
+      "entry": "Materijal za sajt/kaboompics_close-up-of-beige-boucl-upholstery-fabric-texture-24775.jpg",
+      "variants": [
+        {
+          "file": "24775-2560.webp",
+          "w": 1707,
+          "h": 2560,
+          "bytes": 966106
+        },
+        {
+          "file": "24775-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 181790
+        }
+      ]
+    },
+    {
+      "id": "24749",
+      "name": "kaboompics_close-up-of-black-boucl-upholstery-fabric-texture-24749.jpg",
+      "w": 6720,
+      "h": 4480,
+      "entry": "Materijal za sajt/kaboompics_close-up-of-black-boucl-upholstery-fabric-texture-24749.jpg",
+      "variants": [
+        {
+          "file": "24749-2560.webp",
+          "w": 2560,
+          "h": 1707,
+          "bytes": 1207266
+        },
+        {
+          "file": "24749-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 228994
+        }
+      ]
+    },
+    {
+      "id": "35146",
+      "name": "kaboompics_close-up-translucent-white-fabric-35146.jpg",
+      "w": 5152,
+      "h": 7728,
+      "entry": "Materijal za sajt/kaboompics_close-up-translucent-white-fabric-35146.jpg",
+      "variants": [
+        {
+          "file": "35146-2560.webp",
+          "w": 1707,
+          "h": 2560,
+          "bytes": 1244190
+        },
+        {
+          "file": "35146-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 202838
+        }
+      ]
+    },
+    {
+      "id": "40916",
+      "name": "kaboompics_dark-moody-reading-aesthetic-with-black-hardcover-books-40916.jpg",
+      "w": 6720,
+      "h": 4480,
+      "entry": "Materijal za sajt/kaboompics_dark-moody-reading-aesthetic-with-black-hardcover-books-40916.jpg",
+      "variants": [
+        {
+          "file": "40916-2560.webp",
+          "w": 2560,
+          "h": 1707,
+          "bytes": 376336
+        },
+        {
+          "file": "40916-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 40802
+        }
+      ]
+    },
+    {
+      "id": "24779",
+      "name": "kaboompics_detailed-dark-brown-boucl-upholstery-fabric-texture-24779.jpg",
+      "w": 4480,
+      "h": 6720,
+      "entry": "Materijal za sajt/kaboompics_detailed-dark-brown-boucl-upholstery-fabric-texture-24779.jpg",
+      "variants": [
+        {
+          "file": "24779-2560.webp",
+          "w": 1707,
+          "h": 2560,
+          "bytes": 1210426
+        },
+        {
+          "file": "24779-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 227576
+        }
+      ]
+    },
+    {
+      "id": "24773",
+      "name": "kaboompics_fine-taupe-boucl-upholstery-fabric-texture-24773.jpg",
+      "w": 6720,
+      "h": 4480,
+      "entry": "Materijal za sajt/kaboompics_fine-taupe-boucl-upholstery-fabric-texture-24773.jpg",
+      "variants": [
+        {
+          "file": "24773-2560.webp",
+          "w": 2560,
+          "h": 1707,
+          "bytes": 1473394
+        },
+        {
+          "file": "24773-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 260038
+        }
+      ]
+    },
+    {
+      "id": "40919",
+      "name": "kaboompics_hardcover-books-in-dramatic-sunlight-and-shadow-40919.jpg",
+      "w": 4179,
+      "h": 6268,
+      "entry": "Materijal za sajt/kaboompics_hardcover-books-in-dramatic-sunlight-and-shadow-40919.jpg",
+      "variants": [
+        {
+          "file": "40919-2560.webp",
+          "w": 1707,
+          "h": 2560,
+          "bytes": 134546
+        },
+        {
+          "file": "40919-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 21268
+        }
+      ]
+    },
+    {
+      "id": "35125",
+      "name": "kaboompics_interior-material-board-draped-across-a-neutral-sofa-35125.jpg",
+      "w": 5152,
+      "h": 7728,
+      "entry": "Materijal za sajt/kaboompics_interior-material-board-draped-across-a-neutral-sofa-35125.jpg",
+      "variants": [
+        {
+          "file": "35125-3840.webp",
+          "w": 2560,
+          "h": 3840,
+          "bytes": 2083856
+        },
+        {
+          "file": "35125-1920.webp",
+          "w": 1280,
+          "h": 1920,
+          "bytes": 567958
+        },
+        {
+          "file": "35125-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 97382
+        }
+      ]
+    },
+    {
+      "id": "24820",
+      "name": "kaboompics_layered-beige-white-and-black-textile-swatches-on-stone-24820.jpg",
+      "w": 6504,
+      "h": 4336,
+      "entry": "Materijal za sajt/kaboompics_layered-beige-white-and-black-textile-swatches-on-stone-24820.jpg",
+      "variants": [
+        {
+          "file": "24820-2560.webp",
+          "w": 2560,
+          "h": 1707,
+          "bytes": 1138686
+        },
+        {
+          "file": "24820-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 208360
+        },
+        {
+          "file": "24820-3840.webp",
+          "w": 3840,
+          "h": 2560,
+          "bytes": 3619798
+        }
+      ]
+    },
+    {
+      "id": "24770",
+      "name": "kaboompics_light-gray-woven-boucl-upholstery-fabric-texture-24770.jpg",
+      "w": 4305,
+      "h": 6457,
+      "entry": "Materijal za sajt/kaboompics_light-gray-woven-boucl-upholstery-fabric-texture-24770.jpg",
+      "variants": [
+        {
+          "file": "24770-2560.webp",
+          "w": 1707,
+          "h": 2560,
+          "bytes": 1314720
+        },
+        {
+          "file": "24770-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 223218
+        }
+      ]
+    },
+    {
+      "id": "24793",
+      "name": "kaboompics_light-neutral-textile-swatches-on-gray-stone-24793.jpg",
+      "w": 5477,
+      "h": 3651,
+      "entry": "Materijal za sajt/kaboompics_light-neutral-textile-swatches-on-gray-stone-24793.jpg",
+      "variants": [
+        {
+          "file": "24793-2560.webp",
+          "w": 2560,
+          "h": 1707,
+          "bytes": 949906
+        },
+        {
+          "file": "24793-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 186194
+        }
+      ]
+    },
+    {
+      "id": "38918",
+      "name": "kaboompics_minimal-bedroom-corner-with-potted-cactus-and-fluted-glass-door-38918.jpg",
+      "w": 4354,
+      "h": 6531,
+      "entry": "Materijal za sajt/kaboompics_minimal-bedroom-corner-with-potted-cactus-and-fluted-glass-door-38918.jpg",
+      "variants": [
+        {
+          "file": "38918-2560.webp",
+          "w": 1707,
+          "h": 2560,
+          "bytes": 146172
+        },
+        {
+          "file": "38918-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 32086
+        }
+      ]
+    },
+    {
+      "id": "40907",
+      "name": "kaboompics_minimalist-home-decor-with-book-and-decorative-bowl-on-wooden-table-40907.jpg",
+      "w": 6552,
+      "h": 4368,
+      "entry": "Materijal za sajt/kaboompics_minimalist-home-decor-with-book-and-decorative-bowl-on-wooden-table-40907.jpg",
+      "variants": [
+        {
+          "file": "40907-3840.webp",
+          "w": 3840,
+          "h": 2560,
+          "bytes": 526796
+        },
+        {
+          "file": "40907-1920.webp",
+          "w": 1920,
+          "h": 1280,
+          "bytes": 242906
+        },
+        {
+          "file": "40907-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 68972
+        }
+      ]
+    },
+    {
+      "id": "2372",
+      "name": "kaboompics_modern-kitchen-with-white-cabinets-and-mixed-wood-backsplash-for-interior-design-inspiration-2372.jpg",
+      "w": 3586,
+      "h": 5379,
+      "entry": "Materijal za sajt/kaboompics_modern-kitchen-with-white-cabinets-and-mixed-wood-backsplash-for-interior-design-inspiration-2372.jpg",
+      "variants": [
+        {
+          "file": "2372-3840.webp",
+          "w": 2560,
+          "h": 3840,
+          "bytes": 722676
+        },
+        {
+          "file": "2372-1920.webp",
+          "w": 1280,
+          "h": 1920,
+          "bytes": 256912
+        },
+        {
+          "file": "2372-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 64076
+        }
+      ]
+    },
+    {
+      "id": "35120",
+      "name": "kaboompics_neutral-home-styling-board-with-textiles-and-wood-samples-35120.jpg",
+      "w": 5152,
+      "h": 7728,
+      "entry": "Materijal za sajt/kaboompics_neutral-home-styling-board-with-textiles-and-wood-samples-35120.jpg",
+      "variants": [
+        {
+          "file": "35120-2560.webp",
+          "w": 1707,
+          "h": 2560,
+          "bytes": 1405496
+        },
+        {
+          "file": "35120-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 185594
+        }
+      ]
+    },
+    {
+      "id": "24809",
+      "name": "kaboompics_neutral-interior-material-samples-with-rolled-textiles-and-stone-24809.jpg",
+      "w": 4480,
+      "h": 6720,
+      "entry": "Materijal za sajt/kaboompics_neutral-interior-material-samples-with-rolled-textiles-and-stone-24809.jpg",
+      "variants": [
+        {
+          "file": "24809-2560.webp",
+          "w": 1707,
+          "h": 2560,
+          "bytes": 391262
+        },
+        {
+          "file": "24809-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 88512
+        }
+      ]
+    },
+    {
+      "id": "35121",
+      "name": "kaboompics_neutral-material-board-with-wood-stone-and-fabric-samples-35121.jpg",
+      "w": 5971,
+      "h": 3981,
+      "entry": "Materijal za sajt/kaboompics_neutral-material-board-with-wood-stone-and-fabric-samples-35121.jpg",
+      "variants": [
+        {
+          "file": "35121-3840.webp",
+          "w": 3840,
+          "h": 2560,
+          "bytes": 2710002
+        },
+        {
+          "file": "35121-1920.webp",
+          "w": 1920,
+          "h": 1280,
+          "bytes": 867382
+        },
+        {
+          "file": "35121-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 175882
+        }
+      ]
+    },
+    {
+      "id": "24807",
+      "name": "kaboompics_neutral-material-moodboard-with-dried-leaf-and-stone-24807.jpg",
+      "w": 6508,
+      "h": 4339,
+      "entry": "Materijal za sajt/kaboompics_neutral-material-moodboard-with-dried-leaf-and-stone-24807.jpg",
+      "variants": [
+        {
+          "file": "24807-2560.webp",
+          "w": 2560,
+          "h": 1707,
+          "bytes": 508396
+        },
+        {
+          "file": "24807-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 103564
+        }
+      ]
+    },
+    {
+      "id": "24797",
+      "name": "kaboompics_neutral-material-moodboard-with-rolled-textiles-and-feather-24797.jpg",
+      "w": 4480,
+      "h": 6720,
+      "entry": "Materijal za sajt/kaboompics_neutral-material-moodboard-with-rolled-textiles-and-feather-24797.jpg",
+      "variants": [
+        {
+          "file": "24797-2560.webp",
+          "w": 1707,
+          "h": 2560,
+          "bytes": 282404
+        },
+        {
+          "file": "24797-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 74854
+        }
+      ]
+    },
+    {
+      "id": "35131",
+      "name": "kaboompics_neutral-upholstery-fabric-with-soft-folds-35131.jpg",
+      "w": 7728,
+      "h": 5152,
+      "entry": "Materijal za sajt/kaboompics_neutral-upholstery-fabric-with-soft-folds-35131.jpg",
+      "variants": [
+        {
+          "file": "35131-2560.webp",
+          "w": 2560,
+          "h": 1707,
+          "bytes": 707302
+        },
+        {
+          "file": "35131-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 183124
+        }
+      ]
+    },
+    {
+      "id": "35127",
+      "name": "kaboompics_overhead-interior-material-samples-on-beige-textile-35127.jpg",
+      "w": 7432,
+      "h": 4955,
+      "entry": "Materijal za sajt/kaboompics_overhead-interior-material-samples-on-beige-textile-35127.jpg",
+      "variants": [
+        {
+          "file": "35127-2560.webp",
+          "w": 2560,
+          "h": 1707,
+          "bytes": 1478634
+        },
+        {
+          "file": "35127-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 212160
+        }
+      ]
+    },
+    {
+      "id": "24791",
+      "name": "kaboompics_overlapping-light-textile-swatches-on-stone-24791.jpg",
+      "w": 6720,
+      "h": 4480,
+      "entry": "Materijal za sajt/kaboompics_overlapping-light-textile-swatches-on-stone-24791.jpg",
+      "variants": [
+        {
+          "file": "24791-2560.webp",
+          "w": 2560,
+          "h": 1707,
+          "bytes": 1256024
+        },
+        {
+          "file": "24791-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 221096
+        }
+      ]
+    },
+    {
+      "id": "24740",
+      "name": "kaboompics_rolled-neutral-boucl-upholstery-fabric-samples-and-fabric-swatches-on-stone-24740.jpg",
+      "w": 6720,
+      "h": 4480,
+      "entry": "Materijal za sajt/kaboompics_rolled-neutral-boucl-upholstery-fabric-samples-and-fabric-swatches-on-stone-24740.jpg",
+      "variants": [
+        {
+          "file": "24740-2560.webp",
+          "w": 2560,
+          "h": 1707,
+          "bytes": 808504
+        },
+        {
+          "file": "24740-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 184966
+        }
+      ]
+    },
+    {
+      "id": "24786",
+      "name": "kaboompics_rolled-neutral-boucl-upholstery-fabric-swatches-on-stone-24786.jpg",
+      "w": 6720,
+      "h": 4480,
+      "entry": "Materijal za sajt/kaboompics_rolled-neutral-boucl-upholstery-fabric-swatches-on-stone-24786.jpg",
+      "variants": [
+        {
+          "file": "24786-2560.webp",
+          "w": 2560,
+          "h": 1707,
+          "bytes": 460444
+        },
+        {
+          "file": "24786-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 100352
+        }
+      ]
+    },
+    {
+      "id": "35147",
+      "name": "kaboompics_rolled-neutral-fabric-swatches-with-white-textile-35147.jpg",
+      "w": 5003,
+      "h": 7504,
+      "entry": "Materijal za sajt/kaboompics_rolled-neutral-fabric-swatches-with-white-textile-35147.jpg",
+      "variants": [
+        {
+          "file": "35147-2560.webp",
+          "w": 1707,
+          "h": 2560,
+          "bytes": 526594
+        },
+        {
+          "file": "35147-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 82622
+        }
+      ]
+    },
+    {
+      "id": "24742",
+      "name": "kaboompics_stacked-neutral-boucl-upholstery-fabric-samples-on-a-gray-stone-surface-24742.jpg",
+      "w": 6720,
+      "h": 4480,
+      "entry": "Materijal za sajt/kaboompics_stacked-neutral-boucl-upholstery-fabric-samples-on-a-gray-stone-surface-24742.jpg",
+      "variants": [
+        {
+          "file": "24742-2560.webp",
+          "w": 2560,
+          "h": 1707,
+          "bytes": 1100358
+        },
+        {
+          "file": "24742-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 224580
+        }
+      ]
+    },
+    {
+      "id": "24735",
+      "name": "kaboompics_striped-neutral-boucl-upholstery-fabric-samples-24735.jpg",
+      "w": 6499,
+      "h": 4333,
+      "entry": "Materijal za sajt/kaboompics_striped-neutral-boucl-upholstery-fabric-samples-24735.jpg",
+      "variants": [
+        {
+          "file": "24735-2560.webp",
+          "w": 2560,
+          "h": 1707,
+          "bytes": 1383940
+        },
+        {
+          "file": "24735-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 250434
+        }
+      ]
+    },
+    {
+      "id": "38923",
+      "name": "kaboompics_tall-potted-cactus-beside-fluted-glass-door-neutral-interior-background-38923.jpg",
+      "w": 4389,
+      "h": 6583,
+      "entry": "Materijal za sajt/kaboompics_tall-potted-cactus-beside-fluted-glass-door-neutral-interior-background-38923.jpg",
+      "variants": [
+        {
+          "file": "38923-2560.webp",
+          "w": 1707,
+          "h": 2560,
+          "bytes": 120430
+        },
+        {
+          "file": "38923-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 29556
+        }
+      ]
+    },
+    {
+      "id": "38917",
+      "name": "kaboompics_tall-potted-cactus-beside-sheer-curtains-minimal-neutral-room-background-38917.jpg",
+      "w": 4321,
+      "h": 6482,
+      "entry": "Materijal za sajt/kaboompics_tall-potted-cactus-beside-sheer-curtains-minimal-neutral-room-background-38917.jpg",
+      "variants": [
+        {
+          "file": "38917-3840.webp",
+          "w": 2560,
+          "h": 3840,
+          "bytes": 381526
+        },
+        {
+          "file": "38917-1920.webp",
+          "w": 1280,
+          "h": 1920,
+          "bytes": 191936
+        },
+        {
+          "file": "38917-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 56932
+        }
+      ]
+    },
+    {
+      "id": "36197104",
+      "name": "pexels-alec-36197104.jpg",
+      "w": 7728,
+      "h": 4347,
+      "entry": "Materijal za sajt/pexels-alec-36197104.jpg",
+      "variants": [
+        {
+          "file": "36197104-2560.webp",
+          "w": 2560,
+          "h": 1440,
+          "bytes": 713684
+        },
+        {
+          "file": "36197104-960.webp",
+          "w": 960,
+          "h": 540,
+          "bytes": 68968
+        },
+        {
+          "file": "36197104-1920.webp",
+          "w": 1920,
+          "h": 1080,
+          "bytes": 672314
+        },
+        {
+          "file": "36197104-3840.webp",
+          "w": 3840,
+          "h": 2160,
+          "bytes": 3434258
+        },
+        {
+          "file": "36197104-5120.webp",
+          "w": 5120,
+          "h": 2880,
+          "bytes": 6568566
+        }
+      ]
+    },
+    {
+      "id": "35361404",
+      "name": "pexels-alef-morais-336305364-35361404.jpg",
+      "w": 6000,
+      "h": 3375,
+      "entry": "Materijal za sajt/pexels-alef-morais-336305364-35361404.jpg",
+      "variants": [
+        {
+          "file": "35361404-3840.webp",
+          "w": 3840,
+          "h": 2160,
+          "bytes": 1530410
+        },
+        {
+          "file": "35361404-1920.webp",
+          "w": 1920,
+          "h": 1080,
+          "bytes": 576212
+        },
+        {
+          "file": "35361404-960.webp",
+          "w": 960,
+          "h": 540,
+          "bytes": 131870
+        }
+      ]
+    },
+    {
+      "id": "12513489",
+      "name": "pexels-bertellifotografia-12513489.jpg",
+      "w": 4480,
+      "h": 6720,
+      "entry": "Materijal za sajt/pexels-bertellifotografia-12513489.jpg",
+      "variants": [
+        {
+          "file": "12513489-3840.webp",
+          "w": 2560,
+          "h": 3840,
+          "bytes": 2243532
+        },
+        {
+          "file": "12513489-1920.webp",
+          "w": 1280,
+          "h": 1920,
+          "bytes": 508382
+        },
+        {
+          "file": "12513489-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 105246
+        }
+      ]
+    },
+    {
+      "id": "13872621",
+      "name": "pexels-bertellifotografia-13872621.jpg",
+      "w": 5398,
+      "h": 3599,
+      "entry": "Materijal za sajt/pexels-bertellifotografia-13872621.jpg",
+      "variants": [
+        {
+          "file": "13872621-2560.webp",
+          "w": 2560,
+          "h": 1707,
+          "bytes": 536766
+        },
+        {
+          "file": "13872621-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 149868
+        },
+        {
+          "file": "13872621-3840.webp",
+          "w": 3840,
+          "h": 2560,
+          "bytes": 1783996
+        }
+      ]
+    },
+    {
+      "id": "10406128",
+      "name": "pexels-daniel-smyth-83914874-10406128.jpg",
+      "w": 4349,
+      "h": 4000,
+      "entry": "Materijal za sajt/pexels-daniel-smyth-83914874-10406128.jpg",
+      "variants": [
+        {
+          "file": "10406128-3840.webp",
+          "w": 3840,
+          "h": 3532,
+          "bytes": 978288
+        },
+        {
+          "file": "10406128-1920.webp",
+          "w": 1920,
+          "h": 1766,
+          "bytes": 334476
+        },
+        {
+          "file": "10406128-960.webp",
+          "w": 960,
+          "h": 883,
+          "bytes": 57960
+        }
+      ]
+    },
+    {
+      "id": "15764116",
+      "name": "pexels-grovebrands-15764116.jpg",
+      "w": 6000,
+      "h": 4000,
+      "entry": "Materijal za sajt/pexels-grovebrands-15764116.jpg",
+      "variants": [
+        {
+          "file": "15764116-3840.webp",
+          "w": 3840,
+          "h": 2560,
+          "bytes": 1039680
+        },
+        {
+          "file": "15764116-1920.webp",
+          "w": 1920,
+          "h": 1280,
+          "bytes": 350558
+        },
+        {
+          "file": "15764116-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 114700
+        }
+      ]
+    },
+    {
+      "id": "34538305",
+      "name": "pexels-hson-34538305.jpg",
+      "w": 6720,
+      "h": 4480,
+      "entry": "Materijal za sajt/pexels-hson-34538305.jpg",
+      "variants": [
+        {
+          "file": "34538305-3840.webp",
+          "w": 3840,
+          "h": 2560,
+          "bytes": 401554
+        },
+        {
+          "file": "34538305-1920.webp",
+          "w": 1920,
+          "h": 1280,
+          "bytes": 227748
+        },
+        {
+          "file": "34538305-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 73474
+        }
+      ]
+    },
+    {
+      "id": "34538313",
+      "name": "pexels-hson-34538313.jpg",
+      "w": 6720,
+      "h": 4480,
+      "entry": "Materijal za sajt/pexels-hson-34538313.jpg",
+      "variants": [
+        {
+          "file": "34538313-3840.webp",
+          "w": 3840,
+          "h": 2560,
+          "bytes": 648074
+        },
+        {
+          "file": "34538313-1920.webp",
+          "w": 1920,
+          "h": 1280,
+          "bytes": 350672
+        },
+        {
+          "file": "34538313-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 118288
+        }
+      ]
+    },
+    {
+      "id": "30710655",
+      "name": "pexels-jan-van-der-wolf-11680885-30710655.jpg",
+      "w": 6000,
+      "h": 4000,
+      "entry": "Materijal za sajt/pexels-jan-van-der-wolf-11680885-30710655.jpg",
+      "variants": [
+        {
+          "file": "30710655-3840.webp",
+          "w": 3840,
+          "h": 2560,
+          "bytes": 1758484
+        },
+        {
+          "file": "30710655-1920.webp",
+          "w": 1920,
+          "h": 1280,
+          "bytes": 292566
+        },
+        {
+          "file": "30710655-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 16514
+        }
+      ]
+    },
+    {
+      "id": "35102521",
+      "name": "pexels-jan-van-der-wolf-11680885-35102521.jpg",
+      "w": 6016,
+      "h": 4016,
+      "entry": "Materijal za sajt/pexels-jan-van-der-wolf-11680885-35102521.jpg",
+      "variants": [
+        {
+          "file": "35102521-3840.webp",
+          "w": 3840,
+          "h": 2563,
+          "bytes": 1833176
+        },
+        {
+          "file": "35102521-1920.webp",
+          "w": 1920,
+          "h": 1282,
+          "bytes": 502100
+        },
+        {
+          "file": "35102521-960.webp",
+          "w": 960,
+          "h": 641,
+          "bytes": 62748
+        }
+      ]
+    },
+    {
+      "id": "38908429",
+      "name": "pexels-joa70-38908429.jpg",
+      "w": 6960,
+      "h": 4640,
+      "entry": "Materijal za sajt/pexels-joa70-38908429.jpg",
+      "variants": [
+        {
+          "file": "38908429-3840.webp",
+          "w": 3840,
+          "h": 2560,
+          "bytes": 532860
+        },
+        {
+          "file": "38908429-1920.webp",
+          "w": 1920,
+          "h": 1280,
+          "bytes": 247738
+        },
+        {
+          "file": "38908429-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 92666
+        }
+      ]
+    },
+    {
+      "id": "36346072",
+      "name": "pexels-jonathanborba-36346072.jpg",
+      "w": 5088,
+      "h": 3392,
+      "entry": "Materijal za sajt/pexels-jonathanborba-36346072.jpg",
+      "variants": [
+        {
+          "file": "36346072-2560.webp",
+          "w": 2560,
+          "h": 1707,
+          "bytes": 1467042
+        },
+        {
+          "file": "36346072-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 306234
+        }
+      ]
+    },
+    {
+      "id": "38139755",
+      "name": "pexels-jonathanborba-38139755.jpg",
+      "w": 5464,
+      "h": 8192,
+      "entry": "Materijal za sajt/pexels-jonathanborba-38139755.jpg",
+      "variants": [
+        {
+          "file": "38139755-2560.webp",
+          "w": 1708,
+          "h": 2560,
+          "bytes": 284676
+        },
+        {
+          "file": "38139755-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 66772
+        }
+      ]
+    },
+    {
+      "id": "7857523",
+      "name": "pexels-kampus-7857523.jpg",
+      "w": 6016,
+      "h": 4016,
+      "entry": "Materijal za sajt/pexels-kampus-7857523.jpg",
+      "variants": [
+        {
+          "file": "7857523-2560.webp",
+          "w": 2560,
+          "h": 1709,
+          "bytes": 123520
+        },
+        {
+          "file": "7857523-960.webp",
+          "w": 960,
+          "h": 641,
+          "bytes": 43104
+        }
+      ]
+    },
+    {
+      "id": "4968690",
+      "name": "pexels-karola-g-4968690.jpg",
+      "w": 6720,
+      "h": 4480,
+      "entry": "Materijal za sajt/pexels-karola-g-4968690.jpg",
+      "variants": [
+        {
+          "file": "4968690-2560.webp",
+          "w": 2560,
+          "h": 1707,
+          "bytes": 192288
+        },
+        {
+          "file": "4968690-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 47558
+        },
+        {
+          "file": "4968690-3840.webp",
+          "w": 3840,
+          "h": 2560,
+          "bytes": 1036812
+        }
+      ]
+    },
+    {
+      "id": "35383622",
+      "name": "pexels-oskelaq-35383622.jpg",
+      "w": 8883,
+      "h": 5922,
+      "entry": "Materijal za sajt/pexels-oskelaq-35383622.jpg",
+      "variants": [
+        {
+          "file": "35383622-3840.webp",
+          "w": 3840,
+          "h": 2560,
+          "bytes": 517066
+        },
+        {
+          "file": "35383622-1920.webp",
+          "w": 1920,
+          "h": 1280,
+          "bytes": 226504
+        },
+        {
+          "file": "35383622-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 86876
+        }
+      ]
+    },
+    {
+      "id": "29973444",
+      "name": "pexels-prolificpeople-29973444.jpg",
+      "w": 4640,
+      "h": 6960,
+      "entry": "Materijal za sajt/pexels-prolificpeople-29973444.jpg",
+      "variants": [
+        {
+          "file": "29973444-3840.webp",
+          "w": 2560,
+          "h": 3840,
+          "bytes": 2339640
+        },
+        {
+          "file": "29973444-1920.webp",
+          "w": 1280,
+          "h": 1920,
+          "bytes": 381620
+        },
+        {
+          "file": "29973444-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 65116
+        }
+      ]
+    },
+    {
+      "id": "10375904",
+      "name": "pexels-rdne-10375904.jpg",
+      "w": 6659,
+      "h": 4439,
+      "entry": "Materijal za sajt/pexels-rdne-10375904.jpg",
+      "variants": [
+        {
+          "file": "10375904-3840.webp",
+          "w": 3840,
+          "h": 2560,
+          "bytes": 377118
+        },
+        {
+          "file": "10375904-1920.webp",
+          "w": 1920,
+          "h": 1280,
+          "bytes": 202330
+        },
+        {
+          "file": "10375904-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 65002
+        }
+      ]
+    },
+    {
+      "id": "9594430",
+      "name": "pexels-ron-lach-9594430.jpg",
+      "w": 7838,
+      "h": 4687,
+      "entry": "Materijal za sajt/pexels-ron-lach-9594430.jpg",
+      "variants": [
+        {
+          "file": "9594430-3840.webp",
+          "w": 3840,
+          "h": 2296,
+          "bytes": 262072
+        },
+        {
+          "file": "9594430-1920.webp",
+          "w": 1920,
+          "h": 1148,
+          "bytes": 135470
+        },
+        {
+          "file": "9594430-960.webp",
+          "w": 960,
+          "h": 574,
+          "bytes": 39236
+        }
+      ]
+    },
+    {
+      "id": "9618131",
+      "name": "pexels-ron-lach-9618131.jpg",
+      "w": 6045,
+      "h": 4030,
+      "entry": "Materijal za sajt/pexels-ron-lach-9618131.jpg",
+      "variants": [
+        {
+          "file": "9618131-3840.webp",
+          "w": 3840,
+          "h": 2560,
+          "bytes": 577046
+        },
+        {
+          "file": "9618131-1920.webp",
+          "w": 1920,
+          "h": 1280,
+          "bytes": 302286
+        },
+        {
+          "file": "9618131-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 68178
+        }
+      ]
+    },
+    {
+      "id": "1381938",
+      "name": "pexels-shockphoto-1381938.jpg",
+      "w": 6016,
+      "h": 4000,
+      "entry": "Materijal za sajt/pexels-shockphoto-1381938.jpg",
+      "variants": [
+        {
+          "file": "1381938-3840.webp",
+          "w": 3840,
+          "h": 2553,
+          "bytes": 634626
+        },
+        {
+          "file": "1381938-1920.webp",
+          "w": 1920,
+          "h": 1277,
+          "bytes": 310562
+        },
+        {
+          "file": "1381938-960.webp",
+          "w": 960,
+          "h": 638,
+          "bytes": 96030
+        }
+      ]
+    },
+    {
+      "id": "6890430",
+      "name": "pexels-soner-mazlum-182555-6890430.jpg",
+      "w": 5184,
+      "h": 2920,
+      "entry": "Materijal za sajt/pexels-soner-mazlum-182555-6890430.jpg",
+      "variants": [
+        {
+          "file": "6890430-3840.webp",
+          "w": 3840,
+          "h": 2163,
+          "bytes": 569148
+        },
+        {
+          "file": "6890430-1920.webp",
+          "w": 1920,
+          "h": 1081,
+          "bytes": 294782
+        },
+        {
+          "file": "6890430-960.webp",
+          "w": 960,
+          "h": 541,
+          "bytes": 90788
+        }
+      ]
+    },
+    {
+      "id": "35649562",
+      "name": "pexels-steppewalker-35649562.jpg",
+      "w": 7728,
+      "h": 4344,
+      "entry": "Materijal za sajt/pexels-steppewalker-35649562.jpg",
+      "variants": [
+        {
+          "file": "35649562-3840.webp",
+          "w": 3840,
+          "h": 2159,
+          "bytes": 823774
+        },
+        {
+          "file": "35649562-1920.webp",
+          "w": 1920,
+          "h": 1079,
+          "bytes": 307518
+        },
+        {
+          "file": "35649562-960.webp",
+          "w": 960,
+          "h": 540,
+          "bytes": 73898
+        }
+      ]
+    },
+    {
+      "id": "5584052",
+      "name": "pexels-thirdman-5584052.jpg",
+      "w": 4190,
+      "h": 6285,
+      "entry": "Materijal za sajt/pexels-thirdman-5584052.jpg",
+      "variants": [
+        {
+          "file": "5584052-3840.webp",
+          "w": 2560,
+          "h": 3840,
+          "bytes": 364024
+        },
+        {
+          "file": "5584052-1920.webp",
+          "w": 1280,
+          "h": 1920,
+          "bytes": 219378
+        },
+        {
+          "file": "5584052-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 71116
+        }
+      ]
+    },
+    {
+      "id": "34558615",
+      "name": "pexels-thomas-balabaud-735585-34558615.jpg",
+      "w": 6336,
+      "h": 9504,
+      "entry": "Materijal za sajt/pexels-thomas-balabaud-735585-34558615.jpg",
+      "variants": [
+        {
+          "file": "34558615-3840.webp",
+          "w": 2560,
+          "h": 3840,
+          "bytes": 513194
+        },
+        {
+          "file": "34558615-1920.webp",
+          "w": 1280,
+          "h": 1920,
+          "bytes": 137998
+        },
+        {
+          "file": "34558615-960.webp",
+          "w": 640,
+          "h": 960,
+          "bytes": 44662
+        }
+      ]
+    },
+    {
+      "id": "8100568",
+      "name": "pexels-vlado-krstevski-49911798-8100568.jpg",
+      "w": 5472,
+      "h": 3648,
+      "entry": "Materijal za sajt/pexels-vlado-krstevski-49911798-8100568.jpg",
+      "variants": [
+        {
+          "file": "8100568-2560.webp",
+          "w": 2560,
+          "h": 1707,
+          "bytes": 1098138
+        },
+        {
+          "file": "8100568-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 190084
+        }
+      ]
+    },
+    {
+      "id": "36397942",
+      "name": "pexels-willians-huerta-2157111846-36397942.jpg",
+      "w": 5968,
+      "h": 3979,
+      "entry": "Materijal za sajt/pexels-willians-huerta-2157111846-36397942.jpg",
+      "variants": [
+        {
+          "file": "36397942-3840.webp",
+          "w": 3840,
+          "h": 2560,
+          "bytes": 489352
+        },
+        {
+          "file": "36397942-1920.webp",
+          "w": 1920,
+          "h": 1280,
+          "bytes": 235850
+        },
+        {
+          "file": "36397942-960.webp",
+          "w": 960,
+          "h": 640,
+          "bytes": 68168
+        }
+      ]
+    }
+  ],
+  "version": "07.1 — Warm Architectural Edit",
+  "mediaNote": "Unrelated factory/warehouse, pipe stock and repeated CNC photos are retained in the media library only. The illustrative metal-forming/CNC videos are restricted to their respective manufacturing and engineering pages; the main film uses the two window-covering clips. The existing 360° workshop demonstration is unchanged."
+}

@@ -1,0 +1,8 @@
+S.A.C. FOX Experience V07.1 — Warm Architectural Edit
+
+1. Extract the whole ZIP into a folder.
+2. Open index.html in Edge or Chrome.
+3. MEDIA_SOURCES.html opens the local photographic catalogue.
+
+No BAT, installation, administrator rights or remote image downloads.
+All photos, videos, logos and 360° media are local. The Product Studio, Material Library and KeJe article are external links.
