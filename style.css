@@ -212,3 +212,27 @@ video::-webkit-media-controls{display:none!important}
 .capability-v083 .secondary-cta{height:85svh;min-height:480px}
 @media(max-width:700px){.cap083-catalog-head{grid-template-columns:1fr;gap:12px}.capability-v083 .cap08-team-photo{height:50svh}.capability-v083 .cap08-team-grid{gap:20px 10px}.cap083-area-dialog{width:100%}.cap083-area-dialog[open]{grid-template-columns:1fr;gap:0}.cap083-area-dialog>img{grid-row:1;aspect-ratio:1.7}.cap083-area-copy{padding-top:24px}.capability-v083 .cap08-other-card{flex-basis:86%;aspect-ratio:4/5}.capability-v083 .cap08-other-card .cap083-other-overlay{width:calc(100% - 24px);gap:10px}.capability-v083 .secondary-cta{height:75svh;min-height:420px}}
 @media(prefers-reduced-motion:reduce){.cap083-area-dialog{animation:none}.capability-v083 .cap08-other-card img,.capability-v083 .cap08-team-card{transition:none}}
+
+
+/* V08.0.4 — standalone video tour; scoped to Manufacturing. */
+.capability-v083 .cap08-people{padding-bottom:0}
+.cap084-video-tour{padding-top:clamp(75px,13.5vw,260px);padding-bottom:clamp(75px,13.5vw,260px)}
+.cap084-video-frame{position:relative;isolation:isolate;overflow:hidden;background:#33332a;min-height:420px;height:clamp(420px,60svh,800px);color:white}
+.cap084-video-frame .cap08-shade{background:linear-gradient(90deg,rgba(20,20,15,.26),transparent 65%)}
+.cap084-video-card{position:absolute;left:clamp(14px,1.5vw,30px);bottom:clamp(14px,1.5vw,30px);width:min(320px,calc(100% - 28px));min-height:clamp(195px,13.8vw,260px);padding:clamp(18px,1.5vw,30px);background:rgba(36,38,31,.68);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:flex-start;gap:clamp(14px,1.4vw,25px)}
+.cap084-video-card h2{font:11px/1.4 var(--mono);letter-spacing:0;text-transform:uppercase}
+.cap084-video-card p{font-size:clamp(14px,.94vw,18px);line-height:1.25;letter-spacing:-.02em}
+.cap084-view{padding:0;color:white;text-align:left;display:flex;gap:10px;align-items:center}
+.cap084-view:hover{text-decoration:underline;text-underline-offset:4px}
+.cap084-caption{font-size:9px;opacity:.8;margin-top:auto}
+.cap084-video-dialog{position:fixed;inset:0;margin:auto;max-width:none;max-height:none;width:min(92vw,1500px);border:0;background:#151613;color:white;padding:clamp(12px,2vw,30px);overflow:auto}
+.cap084-video-dialog::backdrop{background:#10110fe6}
+.cap084-video-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:12px}
+.cap084-video-top h2{font-size:clamp(24px,3vw,48px)}
+.cap084-video-top button{color:white;border:1px solid #fff6;width:44px;height:44px;font-size:26px}
+.cap084-video-dialog video{display:block;width:100%;height:min(64svh,calc(92vw * 9 / 16));object-fit:contain;background:#111;pointer-events:none}
+.cap084-video-choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cap084-video-choices button{border:1px solid #fff6;padding:10px 15px;color:white;font-size:13px}
+.cap084-video-choices button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.cap084-film-note{margin-top:15px;opacity:.8}
+@media(max-width:700px){.cap084-video-tour{padding-top:65px;padding-bottom:65px}.cap084-video-frame{height:68svh;min-height:350px}.cap084-video-card{min-height:180px;width:min(280px,calc(100% - 28px))}.cap084-video-dialog{width:100%;max-height:100svh}.cap084-video-choices button{flex:1 1 42%}}
