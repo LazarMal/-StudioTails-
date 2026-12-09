@@ -67,9 +67,9 @@ if(['manufacturing','engineering-development','window-coverings'].includes(slug)
 if(slug==='manufacturing'){
  const main=$('main.secondary');main.classList.add('capability-v08','capability-v083');
  const make=(cls,html)=>{const el=document.createElement('section');el.className=cls;el.innerHTML=html;return el;};
- const film=(names,label)=>'<video class="cap08-film" data-films="'+names.join(',')+'" poster="assets/'+names[0]+'-poster.webp" muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="'+label+'"></video><div class="cap08-shade" aria-hidden="true"></div>';
- const hero=make('cap08-hero',film(['manufacturing','hero'],'Illustrative assembly and daylight footage')+'<div class="cap08-mid"><h1>Manufacturing</h1></div><div class="cap08-bottom mono"><span>Made-to-measure systems<br>for European partners.</span><a href="#manufacturing-overview">Scroll down</a></div>');
- const overview=make('cap08-overview',film(['engineering','window-coverings'],'Illustrative component and shading footage')+'<div class="cap08-mid"><span class="mono">[Overview]</span><p>S.A.C. Assembly brings together people, components and processes with the aim of delivering flexible, reliable made-to-measure production for European partners. From insect protection to window coverings, our focus is on considered materials, system design and consistent assembly.</p></div><span class="cap08-credit mono">Illustrative stock footage / not S.A.C. facilities</span>');overview.id='manufacturing-overview';
+ const film=(name,label)=>'<video class="cap08-film" loop data-film="'+name+'" poster="assets/'+name+'-poster.webp" muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="'+label+'"></video><div class="cap08-shade" aria-hidden="true"></div>';
+ const hero=make('cap08-hero',film('manufacturing','Illustrative assembly and daylight footage')+'<div class="cap08-mid"><h1>Manufacturing</h1></div><div class="cap08-bottom mono"><span>Made-to-measure systems<br>for European partners.</span><a href="#manufacturing-overview">Scroll down</a></div>');
+ const overview=make('cap08-overview',film('engineering','Illustrative component and shading footage')+'<div class="cap08-mid"><span class="mono">[Overview]</span><p>S.A.C. Assembly brings together people, components and processes with the aim of delivering flexible, reliable made-to-measure production for European partners. From insect protection to window coverings, our focus is on considered materials, system design and consistent assembly.</p></div><span class="cap08-credit mono">Illustrative stock footage / not S.A.C. facilities</span>');overview.id='manufacturing-overview';
  const cards=[
  ['Insect screen systems','12513489','insect-screen-doors','Explore made-to-measure insect protection and door systems.'],
  ['Engineering & development','38908429','engineering-development','Discover our approach to components and system design.'],
@@ -117,12 +117,26 @@ if(slug==='manufacturing'){
  function stop(e){if(!drag||(e&&'pointerId' in e&&e.pointerId!==drag.id))return;const id=drag.id;suppressClick=drag.moved;drag=null;rail.classList.remove('dragging');if(rail.hasPointerCapture(id))rail.releasePointerCapture(id);syncArrows();if(suppressClick)setTimeout(()=>{suppressClick=false;},0);}
  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>rail.addEventListener(t,stop));rail.addEventListener('pointerleave',e=>{if(drag&&!drag.moved)stop(e);});window.addEventListener('blur',stop);rail.addEventListener('dragstart',e=>e.preventDefault());rail.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopPropagation();}},true);rail.addEventListener('keydown',e=>{if(e.target===rail&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();slide(e.key==='ArrowLeft'?-1:1);}});rail.addEventListener('scroll',syncArrows,{passive:true});window.addEventListener('resize',syncArrows);syncArrows();
  window.SACMedia.bind(main);catalog.querySelectorAll('img').forEach(im=>im.sizes='(max-width: 700px) 46vw, 24vw');people.querySelectorAll('.cap08-team-card img').forEach(im=>im.sizes='(max-width: 700px) 46vw, 24vw');other.querySelectorAll('img').forEach(im=>im.sizes='(max-width: 700px) 86vw, 73vw');
- // The four local UHD clips are split into two continuously repeating playlists.
- const films=[...main.querySelectorAll('.cap08-film')],visible=new Set();const allowed=v=>visible.has(v)&&!document.hidden&&!document.querySelector('dialog[open]')&&!reduced.matches&&!navigator.connection?.saveData;
- function select(v,index){const clips=v.dataset.films.split(',');v.dataset.clip=String(index%clips.length);const name=clips[+v.dataset.clip];v.poster='assets/'+name+'-poster.webp';v.src='assets/'+name+'.mp4';}
- function syncFilms(){for(const v of films){if(!allowed(v)){v.pause();continue;}if(v.dataset.failed==='1')continue;if(!v.getAttribute('src'))select(v,0);v.play().catch(()=>{});}}
- const observer=new IntersectionObserver(entries=>{entries.forEach(e=>e.isIntersecting?visible.add(e.target):visible.delete(e.target));syncFilms();},{threshold:.15});
- films.forEach(v=>{v.muted=true;v.defaultMuted=true;v.controls=false;v.loop=false;v.playsInline=true;let failures=0;v.addEventListener('ended',()=>{select(v,(+v.dataset.clip||0)+1);syncFilms();});v.addEventListener('playing',()=>failures=0);v.addEventListener('error',()=>{if(++failures>=v.dataset.films.split(',').length){v.dataset.failed='1';v.removeAttribute('src');v.load();return;}select(v,(+v.dataset.clip||0)+1);syncFilms();});observer.observe(v);});
+ const films=[...main.querySelectorAll('.cap08-film')],visible=new Set();
+ function syncFilms(){
+  for(const video of films){
+   if(!visible.has(video)||document.hidden||document.querySelector('dialog[open]')||reduced.matches||navigator.connection?.saveData){
+    video.pause();
+    continue;
+   }
+   if(video.error)continue;
+   if(!video.getAttribute('src'))video.src='assets/'+video.dataset.film+'.mp4';
+   video.play().catch(()=>{});
+  }
+ }
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(entry.isIntersecting)visible.add(entry.target);
+   else visible.delete(entry.target);
+  }
+  syncFilms();
+ },{threshold:.15});
+ films.forEach(video=>observer.observe(video));
  document.addEventListener('visibilitychange',syncFilms);reduced.addEventListener?.('change',syncFilms);new MutationObserver(syncFilms).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
 }
 
@@ -152,7 +166,7 @@ if(slug==='engineering-development'){
  const hero=make('eng-hero','<video class="eng-film" poster="assets/engineering-poster.webp" muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="Illustrative component engineering footage"></video><div class="eng-hero-wash"></div><div class="eng-hero-title padded"><h1>Engineering &amp; development</h1></div><div class="eng-hero-bottom padded"><p>A considered approach to precision,<br>materials and made-to-measure systems.</p><a class="mono" href="#engineering-overview">Scroll down ↓</a></div><span class="eng-credit mono">Illustrative footage / not S.A.C. facilities</span>');
  const overview=make('eng-overview padded',image('38908429','Illustrative technical drawing')+'<div class="eng-overview-wash"></div><span class="mono">[Overview]</span><div><p>Engineering connects the design intent with the way a product is assembled and used. At S.A.C., our approach to window coverings and insect protection brings together component requirements, materials, dimensions and system design.</p><p>From the initial concept to the finished system, explore the relationships between the opening, its components and the materials that shape everyday comfort.</p></div>');overview.id='engineering-overview';
  const railMarkup=(title,items,kind)=>`<div class="eng-section-head"><h2>${title}</h2><div class="arrows"><button type="button" data-eng-prev aria-label="Previous ${kind}">←</button><button type="button" data-eng-next aria-label="Next ${kind}">→</button></div></div><div class="eng-rail" tabindex="0" role="region" aria-label="${title}. Drag, swipe or use arrow keys.">${items}</div>`;
- const areasSection=make('eng-areas eng-grid-section','<div class="eng-grid-head padded"><h2>Design &amp; development</h2></div><div class="cap08-grid">'+areas.map(([t,id,k,copy],i)=>'<button type="button" class="cap08-card" data-eng-area="'+i+'" aria-haspopup="dialog"><h2>'+t+'</h2>'+image(id)+'<span class="cap08-view mono">▪ View</span><p>'+copy+'</p></button>').join('')+'</div>');
+ const areasSection=make('eng-areas eng-grid-section','<div class="eng-grid-head padded"><h2>Design &amp; development</h2></div><div class="cap08-grid">'+areas.map(([t,id,,copy,route])=>'<a class="cap08-card" href="'+path(route)+'"'+external(route)+'><h2>'+t+'</h2>'+image(id)+'<span class="cap08-view mono">▪ View</span><p>'+copy+'</p></a>').join('')+'</div>');
  const features=make('eng-features eng-feature-pair padded',[
  ['Product Studio','34538305',studioURL,'Explore product families and available configurations in our digital catalogue.'],
  ['System applications','35649562','systems','Discover systems for window coverings, insect protection and shading.']
@@ -166,7 +180,7 @@ if(slug==='engineering-development'){
  const drawer=document.createElement('dialog');drawer.id='eng-drawer';drawer.className='eng-drawer';drawer.setAttribute('aria-labelledby','eng-drawer-title');drawer.innerHTML='<button type="button" class="drawer-close" data-close="eng-drawer" aria-label="Close details">×</button><div class="eng-drawer-copy"><span id="eng-drawer-kicker" class="mono"></span><h2 id="eng-drawer-title"></h2><p id="eng-drawer-text"></p><div class="eng-drawer-actions"><a class="tag" id="eng-drawer-link">Explore ↗</a><button type="button" class="tag" data-enquire>Enquire now ↗</button></div></div><img alt="Illustrative detail">';document.body.append(drawer);
  let trigger=null,openingEnquiry=false;
  function openDrawer(row,button){const [t,id,k,copy,r]=row;trigger=button;openingEnquiry=false;drawer.querySelector('#eng-drawer-kicker').textContent=k;drawer.querySelector('#eng-drawer-title').textContent=t;drawer.querySelector('#eng-drawer-text').textContent=copy;const a=drawer.querySelector('#eng-drawer-link');a.href=path(r);if(r.startsWith('https://')){a.target='_blank';a.rel='noopener noreferrer';}else{a.removeAttribute('target');a.removeAttribute('rel');}const im=drawer.querySelector('img');im.removeAttribute('srcset');delete im.dataset.bound;im.dataset.img=id;window.SACMedia.bind(drawer);im.sizes='(max-width: 700px) 100vw, 38vw';drawer.showModal();}
- main.querySelectorAll('[data-eng-area]').forEach(b=>b.addEventListener('click',()=>openDrawer(areas[+b.dataset.engArea],b)));main.querySelectorAll('[data-eng-role]').forEach(b=>b.addEventListener('click',()=>openDrawer(roles[+b.dataset.engRole],b)));
+ main.querySelectorAll('[data-eng-role]').forEach(b=>b.addEventListener('click',()=>openDrawer(roles[+b.dataset.engRole],b)));
  drawer.querySelector('[data-enquire]').addEventListener('click',()=>{openingEnquiry=true;drawer.close();});drawer.addEventListener('close',()=>{if(!openingEnquiry)trigger?.focus({preventScroll:true});});drawer.addEventListener('click',e=>{if(e.target!==drawer)return;const r=drawer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)drawer.close();});
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  for(const section of [other]){const rail=section.querySelector('.eng-rail'),prev=section.querySelector('[data-eng-prev]'),next=section.querySelector('[data-eng-next]');let drag=null,suppress=false;const max=()=>Math.max(0,rail.scrollWidth-rail.clientWidth),clamp=x=>Math.max(0,Math.min(max(),x));const sync=()=>{prev.disabled=rail.scrollLeft<=1;next.disabled=rail.scrollLeft>=max()-1;};const shift=d=>rail.scrollTo({left:clamp(rail.scrollLeft+d*(rail.firstElementChild.offsetWidth+14)),behavior:reduced.matches?'instant':'smooth'});prev.onclick=()=>shift(-1);next.onclick=()=>shift(1);
