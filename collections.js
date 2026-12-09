@@ -13,7 +13,7 @@ const items={
 };
 const collections={
  'window-coverings':{title:'Window coverings',sub:'Considered systems for light, privacy and everyday comfort.',video:'window-coverings',poster:'window-coverings-poster',intro:'Discover window covering systems that bring together considered materials, dependable engineering and the way daylight moves through a space. Explore the product families below and find the right approach for your opening.',list:['venetian-blinds','pleated-blinds','roller-blinds']},
- 'insect-screen-doors':{title:'Insect screen doors',sub:'Made-to-measure insect protection for a connection to the outdoors.',poster:'35361404',intro:'Our insect screen systems are designed around the opening and the way people move between inside and outside. Explore inset and surface-mounted pleated door configurations, and discuss the requirements of your project.',list:['idd-single','idd-double','odd-single','odd-double'],gallery:['38918','35147','9040','38923','12513489','35361404','13872621','30710655','35130','34558615','36397942','35131','35649562','35109','24809'],screens:true}
+ 'insect-screen-doors':{title:'Insect screen doors',sub:'Made-to-measure insect protection for a connection to the outdoors.',video:'manufacturing',poster:'35361404',intro:'Our insect screen systems are designed around the opening and the way people move between inside and outside. Explore inset and surface-mounted pleated door configurations, and discuss the requirements of your project.',list:['idd-single','idd-double','odd-single','odd-double'],gallery:['38918','35147','9040','38923','12513489','35361404','13872621','30710655','35130','34558615','36397942','35131','35649562','35109','24809'],screens:true}
 };
 const partnerRoute=key==='partner-solutions';
 if(!collections[key]&&!items[key]&&!partnerRoute)return;
@@ -33,16 +33,16 @@ function cta(id){return section('contact-hero sac-col-cta',img(id,'Illustrative 
 function previewRow(k){const p=items[k];return `<a class="sac-col-row" href="${url(k)}"><h3>${p.title}</h3><div class="sac-col-rowphoto">${img(p.img,'Illustrative preview')}</div><span class="mono">${p.sub}</span><span class="sac-col-arrow" aria-hidden="true">→</span></a>`;}
 function detailList(c){return section('sac-col-list','<div class="sac-col-listhead padded"><h2>Detailing</h2></div>'+c.list.map(previewRow).join('')+(c.screens?`<a class="sac-col-row" href="${url('window-screens')}"><h3>Window screens</h3><div class="sac-col-rowphoto">${img('30710655','Illustrative window')}</div><span class="mono">Discreet window protection</span><span class="sac-col-arrow" aria-hidden="true">→</span></a>`:''));}
 function videoTour(title,photo,clip){
- const tour=section('sac-p015-tour padded','<div><span class="mono">[Video tour]</span><h2>'+title+'</h2><p>Illustrative production footage / not S.A.C. facilities.</p></div><div class="sac-col-experience-media">'+img(photo,'Illustrative production')+'<div class="sac-col-experience-action"><button type="button" class="tag" data-partner-film>Watch video ↗</button></div></div>');
+ const tour=section('sac-p015-tour padded','<div class="sac-p015-film-frame">'+film(clip)+'<div class="sac-p015-film-card"><h3 class="mono">[▪] '+title+'</h3><p>Illustrative production footage / not S.A.C. facilities.</p><button type="button" class="tag light" data-partner-film>Watch video ↗</button></div></div>');
  const dlg=document.createElement('dialog');dlg.className='sac-col-film-dialog';dlg.setAttribute('aria-label',title);dlg.innerHTML='<button type="button" class="film-close" aria-label="Close video">×</button>'+film(clip);document.body.append(dlg);const v=q('video',dlg),b=q('[data-partner-film]',tour);b.onclick=()=>{dlg.showModal();v.src='assets/'+clip+'.mp4';v.play().catch(()=>{});};q('button',dlg).onclick=()=>dlg.close();dlg.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load();b.focus({preventScroll:true});});document.addEventListener('visibilitychange',()=>{if(dlg.open){if(document.hidden)v.pause();else v.play().catch(()=>{});}});
  return tour;
 }
 function virtualTour(scene,photo,title){
  return `<article class="sac-col-experience-row padded"><div><span class="mono">[Virtual tour]</span><h2>${title}</h2><p>Illustrative workshop panorama</p></div><div class="sac-col-experience-media">${img(photo,'Illustrative workshop setting')}<div class="sac-col-experience-action"><button type="button" class="tag" data-tour data-tour-scene="${scene}">Explore 360° ↗</button></div></div></article>`;
 }
-function collection(c){main.className='secondary sac-collection';const cover=section('sac-col-cover',c.video?film(c.video):img(c.poster,'Illustrative architecture','fetchpriority="high"'));cover.insertAdjacentHTML('beforeend','<span class="sac-col-cover-note mono">Illustrative media</span>');const children=[heading(c.title,c.sub),cover,overview(c.intro),detailList(c)];
+function collection(c){main.className='secondary sac-collection'+(c.screens?' sac-p016':'');const cover=section('sac-col-cover',c.video?film(c.video):img(c.poster,'Illustrative architecture','fetchpriority="high"'));cover.insertAdjacentHTML('beforeend','<span class="sac-col-cover-note mono">Illustrative media</span>');const children=[heading(c.title,c.sub),cover,overview(c.intro),detailList(c)];
  if(c.screens){
-  children.push(gallery(c.gallery),videoTour('Assembly video tour','35383622','manufacturing'));
+  children.push(gallery(c.gallery),videoTour('Assembly video tour','35383622','engineering'));
   children.push(section('sac-col-experiences',virtualTour(0,'7857523','Machine shop 01')+virtualTour(2,'press-profile-close','Machine shop 02')));
  }
  main.replaceChildren(...children);
