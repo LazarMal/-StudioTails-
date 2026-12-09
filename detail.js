@@ -1,3 +1,5 @@
+'use strict';
+if(!window.SACCollections?.rendered){
 'use strict';const $=s=>document.querySelector(s),slug=new URLSearchParams(location.search).get('system')||'manufacturing';const sets={
 'window-coverings':['Window coverings','Window covering systems that bring together considered materials, dependable engineering and the way daylight moves through a space.',['neutral-blinds','stock-window','stock-light','neutral-roller-screen','stock-interior'],['Venetian blinds','Pleated blinds','Roller blinds','Made-to-measure options']],
 'insect-screen-doors':['Insect screen doors','Insect protection designed around everyday movement and the connection between inside and outside.',['neutral-courtyard-screen','screen-production','stock-mesh','forest-warm-interior'],['Inside Day Door','Outside Day Door','Pleated systems','Custom dimensions']],
@@ -175,4 +177,6 @@ if(slug==='engineering-development'){
  function choose(i){index=i%clips.length;v.poster='assets/'+clips[index]+'-poster.webp';v.src='assets/'+clips[index]+'.mp4';}
  function syncFilm(){if(!visible||document.hidden||document.querySelector('dialog[open]')||reduced.matches||navigator.connection?.saveData){v.pause();return;}if(failed)return;if(!v.getAttribute('src'))choose(index);v.play().catch(()=>{});}
  v.addEventListener('ended',()=>{choose(index+1);syncFilm();});v.addEventListener('playing',()=>failures=0);v.addEventListener('error',()=>{if(++failures>=clips.length){failed=true;v.removeAttribute('src');v.load();return;}choose(index+1);syncFilm();});new IntersectionObserver(([e])=>{visible=e.isIntersecting;syncFilm();},{threshold:.15}).observe(v);document.addEventListener('visibilitychange',syncFilm);reduced.addEventListener?.('change',syncFilm);new MutationObserver(syncFilm).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+}
+
 }
