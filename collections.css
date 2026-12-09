@@ -39,3 +39,13 @@
 .sac-sign-row h3{font-size:clamp(22px,2.2vw,40px);font-weight:400}
 .sac-sign-row ul{padding-left:20px;margin:0;line-height:1.7}
 @media(max-width:700px){.sac-p015 .sac-col-heading-row{width:100%;margin:0}.sac-p015 .sac-col-overview p{width:100%}.sac-p015-row{grid-template-columns:1fr;gap:16px;padding:24px 0 42px}.sac-p015-row figure{min-height:0;aspect-ratio:4/3}.sac-p015-tour,.sac-sign-row{grid-template-columns:1fr}.sac-p015-row h3{margin-top:8px}}
+
+/* V08.6 — P015/P016 tour overlay and measured desktop heading geometry. */
+.sac-p015-tour{display:block}
+.sac-p015-film-frame{position:relative;isolation:isolate;overflow:hidden;height:clamp(380px,56.25vw,860px);background:#252722}
+.sac-p015-film-frame>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.sac-p015-film-card{position:absolute;left:clamp(18px,2.94vw,56px);bottom:clamp(18px,2.94vw,56px);width:min(340px,calc(100% - 36px));padding:24px;background:#242822b3;color:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.sac-p015-film-card h3{font:12px/1.3 var(--mono);letter-spacing:0}
+.sac-p015-film-card p{font-size:16px;line-height:1.35}
+@media(min-width:701px){.sac-p015 .sac-col-heading-row{width:49.2%;padding-right:9%}.sac-p015-row{grid-template-columns:minmax(0,24%) minmax(0,24%) minmax(0,1fr)}.sac-p015-row h3{font-size:clamp(24px,2.2vw,42px);line-height:1.25}.sac-p016 .sac-col-row h3{font-size:clamp(18px,1.47vw,26px);max-width:90%}}
+@media(max-width:700px){.sac-p015-film-frame{height:65svh;min-height:340px}.sac-p015-film-card{padding:18px;gap:14px}}
