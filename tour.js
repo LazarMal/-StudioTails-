@@ -31,7 +31,7 @@ function draw(){if(!ready||!dlg.open||!lastImage)return;const dpr=Math.min(devic
 function animate(){raf=0;if(!dlg.open)return;const diff=Math.abs(ty-yaw)+Math.abs(tp-pitch)+Math.abs(tf-fov);let a=software||reduced.matches?1:.27;yaw+=(ty-yaw)*a;pitch+=(tp-pitch)*a;fov+=(tf-fov)*a;if(diff<.002){yaw=ty;pitch=tp;fov=tf;}draw();if(diff>.002&&!software)raf=requestAnimationFrame(animate);}
 function update(){if(!raf)raf=requestAnimationFrame(animate);}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}function zoom(n){tf=clamp(tf+n,35,100);update();}function turn(dir){if(dir==='left')ty-=.18;if(dir==='right')ty+=.18;if(dir==='up')tp=clamp(tp+.15,-1.4,1.4);if(dir==='down')tp=clamp(tp-.15,-1.4,1.4);update();}
-window.startTour=()=>{try{clearError();if(!ready)init();select(active,true);canvas.focus({preventScroll:true});}catch(e){showError(e);}};
+window.startTour=(scene=active)=>{try{clearError();if(!ready)init();select(Number.isInteger(scene)&&scene>=0&&scene<scenes.length?scene:active,true);canvas.focus({preventScroll:true});}catch(e){showError(e);}};
 $('#tour-retry').onclick=()=>window.startTour();
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();try{enableSoftware();if(lastImage){readSoftware(lastImage);draw();}}catch(err){showError(err);}});
 
