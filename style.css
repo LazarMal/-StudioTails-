@@ -170,3 +170,45 @@ video::-webkit-media-controls{display:none!important}
 .cap08-other-card .mono{grid-column:2;grid-row:1}
 .cap08-other-card:hover h3{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:700px){.cap08-team-heading{grid-template-columns:1fr;padding-top:40px;padding-bottom:30px}.cap08-team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cap08-team-photo{height:55svh}.cap08-other-card{flex-basis:83%}.cap08-other-card>div{grid-template-columns:1fr}.cap08-other-card .mono{grid-column:1;grid-row:auto}.cap08-other-rail{cursor:auto}}
+
+/* V08.0.3 — reference proportions, role previews and cinematic related services. */
+.capability-v083 .cap08-catalog{padding-top:clamp(70px,9vw,160px)}
+.cap083-catalog-head{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:var(--g);padding-bottom:clamp(28px,4vw,66px)}
+.cap083-catalog-head h2{font-size:clamp(35px,3.2vw,62px)}
+.capability-v083 .cap08-card:nth-child(9){grid-column:1}
+.capability-v083 .cap08-team-photo{height:clamp(320px,49vw,850px)}
+.capability-v083 .cap08-team-photo img{object-position:center 48%}
+.capability-v083 .cap08-team-heading{padding-top:clamp(45px,6vw,100px);padding-bottom:clamp(28px,4vw,60px)}
+.capability-v083 .cap08-team-heading h2,.capability-v083 .cap08-other h2{font-size:clamp(34px,3.2vw,64px)}
+.capability-v083 .cap08-team-heading p{font-size:clamp(16px,1.2vw,23px)}
+.capability-v083 .cap08-team-grid{gap:clamp(22px,2vw,36px) 12px}
+.capability-v083 .cap08-team-card{border:1px solid var(--line);padding:8px;text-align:left;transition:background .25s}
+.capability-v083 .cap08-team-card img{aspect-ratio:1;object-fit:cover;margin:0 0 12px}
+.cap083-team-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px}
+.cap083-team-title h3{font-size:clamp(16px,1.1vw,22px);letter-spacing:-.03em;margin:0}
+.cap083-team-title>span{font-size:22px;font-weight:300;line-height:1}
+.capability-v083 .cap08-team-card .mono{font-size:10px;display:block;padding-bottom:6px}
+.cap083-team-note{margin-top:18px;color:#77756a}
+@media(hover:hover){.capability-v083 .cap08-team-card:hover{background:#eeede3}}
+.cap083-area-dialog{position:fixed;inset:0 0 0 auto;margin:0;width:min(75vw,1050px);height:100%;max-height:none;max-width:none;padding:0;border:0;background:var(--paper);color:var(--ink);overflow:auto;animation:drawer-in .35s cubic-bezier(.25,.8,.25,1)}
+.cap083-area-dialog[open]{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:var(--g)}
+.cap083-area-dialog::backdrop{background:#1119}
+.cap083-area-dialog .drawer-close{z-index:3;position:absolute;right:12px;top:12px;background:var(--paper);width:40px;height:40px}
+.cap083-area-copy{padding:clamp(24px,3.5vw,60px);padding-top:70px}
+.cap083-area-copy h2{font-size:clamp(35px,4vw,70px);margin:25px 0 20px}
+.cap083-area-copy p{font-size:clamp(16px,1.3vw,24px);line-height:1.4;max-width:450px}
+.cap083-area-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.cap083-area-dialog>img{height:auto;aspect-ratio:1;object-fit:cover}
+.capability-v083 .cap08-other .news-head{padding-bottom:30px}
+.capability-v083 .cap08-other-rail{gap:14px;scrollbar-width:none}
+.capability-v083 .cap08-other-rail::-webkit-scrollbar{display:none}
+.capability-v083 .cap08-other-card{position:relative;flex:0 0 73%;aspect-ratio:1.7;overflow:hidden;border:0;padding:0;isolation:isolate;background:#252722}
+.capability-v083 .cap08-other-card img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.capability-v083 .cap08-other-card .cap083-other-overlay{position:absolute;left:clamp(12px,2vw,36px);bottom:clamp(12px,2vw,36px);width:min(37%,340px);display:flex;flex-direction:column;gap:15px;padding:clamp(16px,1.6vw,28px);background:rgba(40,43,38,.72);backdrop-filter:blur(12px);color:white}
+.cap083-other-overlay h3{font-size:clamp(16px,1.35vw,26px);line-height:1.15;letter-spacing:-.035em}
+.cap083-other-overlay p{font-size:clamp(12px,.86vw,16px);line-height:1.4}
+.capability-v083 .cap08-other .arrows button:disabled{opacity:.35;cursor:default}
+@media(hover:hover){.capability-v083 .cap08-other-card:hover img{transform:scale(1.025)}}
+.capability-v083 .secondary-cta{height:85svh;min-height:480px}
+@media(max-width:700px){.cap083-catalog-head{grid-template-columns:1fr;gap:12px}.capability-v083 .cap08-team-photo{height:50svh}.capability-v083 .cap08-team-grid{gap:20px 10px}.cap083-area-dialog{width:100%}.cap083-area-dialog[open]{grid-template-columns:1fr;gap:0}.cap083-area-dialog>img{grid-row:1;aspect-ratio:1.7}.cap083-area-copy{padding-top:24px}.capability-v083 .cap08-other-card{flex-basis:86%;aspect-ratio:4/5}.capability-v083 .cap08-other-card .cap083-other-overlay{width:calc(100% - 24px);gap:10px}.capability-v083 .secondary-cta{height:75svh;min-height:420px}}
+@media(prefers-reduced-motion:reduce){.cap083-area-dialog{animation:none}.capability-v083 .cap08-other-card img,.capability-v083 .cap08-team-card{transition:none}}
