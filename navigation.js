@@ -3,6 +3,7 @@
  const q=(s,r=document)=>r.querySelector(s), qa=(s,r=document)=>[...r.querySelectorAll(s)];
  const header=q('#header'), shade=q('.nav-shade'), home=!!q('#hero');
  const current=new URLSearchParams(location.search).get('system');
+ const cinematic=home||current==='manufacturing';
  header.innerHTML=`<a aria-label="S.A.C. Assembly home" class="brand" href="${home?'#top':'index.html'}"><img alt="S.A.C." class="official-brand-logo logo-on-dark" height="583" src="assets/sac-logo.png" width="1861"><img alt="S.A.C." class="official-brand-logo logo-on-light" height="583" src="assets/sac-logo-on-light.png" width="1861"></a><nav aria-label="Main navigation" id="desktop-nav"></nav><div class="header-actions"><button aria-label="Search" class="search-toggle" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 5 5"></path></svg></button><button class="contact-link" data-enquire type="button">Contact</button><button aria-expanded="false" aria-controls="mega" aria-label="Menu" id="menu-toggle" type="button"><i></i><i></i></button></div><div class="mega" hidden id="mega"><div class="mega-links" id="mega-links"></div><div class="mega-latest"><div class="mono">[Explore S.A.C.]</div><div id="mega-cards"></div></div>`;
  document.body.insertAdjacentHTML('beforeend',`<dialog class="search-dialog" id="search-dialog"><div class="dialog-top"><span class="mono">[Search S.A.C.]</span><button aria-label="Close" data-close="search-dialog" type="button">×</button></div><input aria-label="Search site" id="search-field" placeholder="What are you looking for?" type="search"><div id="search-results"></div></dialog>`);
  const mega=q('#mega'), toggle=q('#menu-toggle'), search=q('#search-dialog');
@@ -59,7 +60,7 @@
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active!==-1)close(true)});
  // Identical scroll-direction treatment; only the home hero has transparent header.
  let prev=window.scrollY,acc=0,raf=0;
- function scroll(){raf=0;const y=window.scrollY,delta=y-prev;header.classList.toggle('solid',!home||y>innerHeight-100);
+ function scroll(){raf=0;const y=window.scrollY,delta=y-prev;header.classList.toggle('solid',!cinematic||y>innerHeight-100);
    if(y<90){header.classList.remove('hide');acc=0}
    else if(!header.classList.contains('open')&&!header.querySelector(':focus-visible')&&!q('.story-rail.dragging')&&!document.querySelector('dialog[open]')){
      if(Math.sign(delta)!==Math.sign(acc))acc=0;acc+=delta;
