@@ -15,7 +15,8 @@ const collections={
  'window-coverings':{title:'Window coverings',sub:'Considered systems for light, privacy and everyday comfort.',video:'window-coverings',poster:'window-coverings-poster',intro:'Discover window covering systems that bring together considered materials, dependable engineering and the way daylight moves through a space. Explore the product families below and find the right approach for your opening.',list:['venetian-blinds','pleated-blinds','roller-blinds']},
  'insect-screen-doors':{title:'Insect screen doors',sub:'Made-to-measure insect protection for a connection to the outdoors.',poster:'35361404',intro:'Our insect screen systems are designed around the opening and the way people move between inside and outside. Explore inset and surface-mounted pleated door configurations, and discuss the requirements of your project.',list:['idd-single','idd-double','odd-single','odd-double'],gallery:['38918','35147','9040','38923'],screens:true}
 };
-if(!collections[key]&&!items[key])return;
+const partnerRoute=key==='partner-solutions';
+if(!collections[key]&&!items[key]&&!partnerRoute)return;
 window.SACCollections={rendered:true};
 const d=collections[key]||items[key],main=q('main.secondary'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const url=k=>'detail.html?system='+k;
@@ -44,6 +45,23 @@ main.replaceChildren(heading(p.title,p.sub,parent),cover,overview(p.intro),highl
 const filmStates=new Map();let observer=new IntersectionObserver(entries=>{entries.forEach(e=>{const s=filmStates.get(e.target);if(s)s.visible=e.isIntersecting;});syncFilms();},{threshold:.12});
 function syncFilms(){for(const [v,s] of filmStates){if(!v.isConnected){observer.unobserve(v);filmStates.delete(v);continue;}if(!s.visible||document.hidden||q('dialog[open]')||reduce.matches||navigator.connection?.saveData){v.pause();continue;}if(s.failed)continue;if(!v.getAttribute('src'))v.src='assets/'+v.dataset.clip+'.mp4';v.play().catch(()=>{});}}
 function bindFilms(root){qa('video[data-clip]',root).forEach(v=>{if(filmStates.has(v))return;v.controls=false;v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;const s={visible:false,failed:false};filmStates.set(v,s);observer.observe(v);v.addEventListener('error',()=>{s.failed=true;v.removeAttribute('src');v.load();},{once:true});});}
-if(collections[key])collection(d);else product(d);
-document.title='S.A.C. — '+d.title;window.SACMedia.bind(main);qa('.sac-col-cover img,.sac-col-gallery img,.sac-col-film-frame img',main).forEach(im=>im.sizes='(max-width: 700px) 100vw, 100vw');qa('.sac-col-rowphoto img',main).forEach(im=>im.sizes='(max-width: 700px) 22vw, 16vw');qa('.sac-col-experience-media img',main).forEach(im=>im.sizes='(max-width: 700px) 100vw, 57vw');qa('.sac-col-gallery',main).forEach(initRail);bindFilms(main);document.addEventListener('visibilitychange',syncFilms);reduce.addEventListener?.('change',syncFilms);new MutationObserver(syncFilms).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+
+/* P015 Basecamp: heading, cover, overview, four numbered rows, gallery, video tour, footer. */
+function partnerPage(){
+ main.className='secondary sac-collection sac-p015';
+ const rows=[
+ ['Project requirements','Discuss the intended opening and the requirements of your project.',['Application','Dimensions','Configuration'],'10375904'],
+ ['Materials & components','Consider material, finish and component requirements.',['Material selection','Operating requirements','Finish options'],'5584052'],
+ ['Engineering & development','Discuss the fit between design, functionality and assembly.',['System design','Technical information','Component requirements'],'9618131'],
+ ['Manufacturing partnership','Discuss assembly, coordination and delivery requirements with S.A.C.',['Assembly','Order coordination','Partner enquiries'],'35383622']
+ ];
+ const blocks=section('sac-p015-rows',rows.map(([t,copy,bullets,id],i)=>'<article class="sac-p015-row"><div><span class="mono">[0'+(i+1)+']</span><h3>'+t+'</h3></div><div><p>'+copy+'</p><ul>'+bullets.map(b=>'<li>'+b+'</li>').join('')+'</ul></div><figure>'+img(id,t+' — illustrative image')+'</figure></article>').join(''));
+ const tour=section('sac-p015-tour padded','<div><span class="mono">[Video tour]</span><h2>Manufacturing video tour</h2><p>Illustrative production footage / not S.A.C. facilities.</p></div><div class="sac-col-experience-media">'+img('7857523','Illustrative production')+'<div class="sac-col-experience-action"><button type="button" class="tag" data-partner-film>View videos ↗</button></div></div>');
+ const dlg=document.createElement('dialog');dlg.className='sac-col-film-dialog';dlg.setAttribute('aria-label','Manufacturing video tour');dlg.innerHTML='<button type="button" class="film-close" aria-label="Close video">×</button>'+film('manufacturing');document.body.append(dlg);const v=q('video',dlg),b=q('[data-partner-film]',tour);b.onclick=()=>{dlg.showModal();v.src='assets/manufacturing.mp4';v.play().catch(()=>{});};q('button',dlg).onclick=()=>dlg.close();dlg.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load();b.focus({preventScroll:true});});document.addEventListener('visibilitychange',()=>{if(dlg.open){if(document.hidden)v.pause();else v.play().catch(()=>{});}});
+ main.replaceChildren(heading('Partner solutions','Made-to-measure solutions for European partners.'),section('sac-col-cover',img('9594430','Illustrative partnership setting','fetchpriority="high"')+'<span class="sac-col-cover-note mono">Illustrative media</span>'),overview('Discuss your requirements with S.A.C., from product selection and components to assembly and project coordination.'),blocks,gallery(['38139755','24809','35122','7857523','press-profile-close','35146']),tour);
+ document.title='S.A.C. — Partner solutions';
+}
+
+if(partnerRoute)partnerPage();else if(collections[key])collection(d);else product(d);
+if(!partnerRoute)document.title='S.A.C. — '+d.title;window.SACMedia.bind(main);qa('.sac-col-cover img,.sac-col-gallery img,.sac-col-film-frame img',main).forEach(im=>im.sizes='(max-width: 700px) 100vw, 100vw');qa('.sac-col-rowphoto img',main).forEach(im=>im.sizes='(max-width: 700px) 22vw, 16vw');qa('.sac-col-experience-media img',main).forEach(im=>im.sizes='(max-width: 700px) 100vw, 57vw');qa('.sac-col-gallery',main).forEach(initRail);bindFilms(main);document.addEventListener('visibilitychange',syncFilms);reduce.addEventListener?.('change',syncFilms);new MutationObserver(syncFilms).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
 })();
