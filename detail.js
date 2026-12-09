@@ -76,7 +76,10 @@ if(slug==='manufacturing'){
  ['Window coverings','34538313','window-coverings','Explore systems for light, privacy and everyday comfort.'],
  ['Materials & finishes','35109','materials-finishes','Explore colour, texture and material studies.'],
  ['Window screens','30710655','window-screens','Discover discreet protection for modern spaces.'],
- ['Partner solutions','10375904','partner-solutions','Find out how we can work together on made-to-measure systems.']
+ ['Partner solutions','10375904','partner-solutions','Find out how we can work together on made-to-measure systems.'],
+ ['Shading solutions','35102521','shading-solutions','Explore architectural shading and daylight.'],
+ ['Product Studio','15764116','systems','Discover the available product families and configurations.'],
+ ['Quality & coordination','9618131','partner-solutions','Discuss quality requirements and production coordination with our team.']
  ];
  const catalog=make('cap08-catalog','<div class="cap08-grid">'+cards.map(([t,img,route,copy])=>'<a class="cap08-card" href="detail.html?system='+route+'"><h2>'+t+'</h2><img data-img="'+img+'" alt="'+t+' — illustrative image" loading="lazy" decoding="async" sizes="(max-width: 700px) 46vw, 24vw"><span class="cap08-view mono">▪ View</span><p>'+copy+'</p></a>').join('')+'</div>');
  catalog.setAttribute('aria-label','Manufacturing capabilities');
@@ -85,7 +88,22 @@ if(slug==='manufacturing'){
  for(const sel of ['.secondary-crumb','.secondary-intro','#secondary-feature','.secondary-gallery','#detail-motion','.secondary-details','.secondary-contact','.related-news','.secondary-cta']){
   const node=$(sel);if(node){node.hidden=true;node.querySelectorAll('img').forEach(im=>{im.removeAttribute('src');im.removeAttribute('srcset');});}
  }
- main.prepend(hero,overview,catalog);
+ 
+ const people=make('cap08-people','<div class="cap08-team-photo"><img data-img="7857523" alt="Illustrative collaboration photograph, not S.A.C. employees" loading="lazy"><span class="mono">[Illustrative image / S.A.C. team photography pending]</span></div><div class="cap08-team-heading padded"><h2>Our team</h2><p>Meet the people behind the process. Individual team profiles will be added after company approval.</p></div><div class="cap08-team-grid padded">'+[
+ ['Production','35383622','Discuss assembly and production requirements.'],['Engineering','5584052','Discuss component and system development.'],['Materials','38139755','Explore finishes and material options.'],['Partnerships','9594430','Discuss your project and coordination needs.']
+ ].map(([t,img,copy])=>'<button type="button" class="cap08-team-card" data-enquire><img data-img="'+img+'" alt="" loading="lazy"><h3>'+t+'</h3><span class="mono">[Department enquiry ↗]</span><p>'+copy+'</p></button>').join('')+'</div>');
+ const other=make('cap08-other padded','<div class="news-head"><h2>Other services</h2><div class="arrows"><button type="button" data-cap-prev aria-label="Previous service">←</button><button type="button" data-cap-next aria-label="Next service">→</button></div></div><div class="cap08-other-rail" tabindex="0" aria-label="Other services">'+[
+ ['Window coverings','34538305','window-coverings','Systems designed for light and everyday comfort.'],['Insect screen doors','35361404','insect-screen-doors','Protection that connects inside and outside.'],['Materials & finishes','35125','materials-finishes','Explore material, texture and colour.'],['Partner solutions','10375904','partner-solutions','Explore opportunities for collaboration.']
+ ].map(([t,img,route,copy])=>'<a class="cap08-other-card" href="detail.html?system='+route+'"><img data-img="'+img+'" alt="" loading="lazy"><div><h3>'+t+'</h3><p>'+copy+'</p><span class="mono">View ↗</span></div></a>').join('')+'</div>');
+ main.prepend(hero,overview,catalog,people,other);
+ const end=$('.secondary-cta');end.hidden=false;const endImg=end.querySelector('img');delete endImg.dataset.bound;endImg.dataset.img='36197104';end.querySelector('h2').textContent="Let's build what's next.";end.querySelector('p').textContent='Explore our solutions and capabilities for your next project.';const endLink=end.querySelector('.tag');endLink.href='mailto:office@s-assembly.com';endLink.setAttribute('data-enquire','');endLink.textContent='Enquire now ↗';
+ const rail=other.querySelector('.cap08-other-rail');let drag=null,moved=false;
+ const slide=d=>rail.scrollTo({left:rail.scrollLeft+d*rail.clientWidth*.65,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ other.querySelector('[data-cap-prev]').onclick=()=>slide(-1);other.querySelector('[data-cap-next]').onclick=()=>slide(1);
+ rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,left:rail.scrollLeft};moved=false;});
+ rail.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(Math.abs(e.clientX-drag.x)>6){moved=true;rail.setPointerCapture(e.pointerId);rail.classList.add('dragging');rail.scrollLeft=drag.left+drag.x-e.clientX;}});
+ const stop=()=>{drag=null;rail.classList.remove('dragging');};['pointerup','pointercancel','lostpointercapture','pointerleave'].forEach(t=>rail.addEventListener(t,stop));rail.addEventListener('dragstart',e=>e.preventDefault());rail.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false;}},true);rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();slide(e.key==='ArrowLeft'?-1:1);}});
+
  window.SACMedia.bind(main);
  catalog.querySelectorAll('img').forEach(im=>im.sizes='(max-width: 700px) 46vw, 24vw');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'), films=[...main.querySelectorAll('.cap08-film')], visible=new Set();
