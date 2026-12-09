@@ -18,3 +18,24 @@
 @media(prefers-reduced-motion:reduce){.sac-col-row,.sac-col-rowphoto,.sac-col-diagram [data-layer]{transition:none}}
 
 @media(min-width:701px){.sac-col-row,.sac-col-heading-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sac-col-arrow,.sac-col-down{position:absolute;right:var(--col-g);bottom:auto}.sac-col-heading-row{position:relative}.sac-col-down{right:0}}
+
+/* V08.5: P015 Basecamp and Sign Shop; route-specific structures only. */
+.sac-p015 .sac-col-heading-row{display:flex;flex-direction:column;align-items:flex-start;width:50%;margin-left:auto}
+.sac-p015 .sac-col-overview{display:block}
+.sac-p015 .sac-col-overview p{margin:30px 0 0 auto;width:75%;max-width:none}
+.sac-p015-rows{padding:0 var(--col-g)}
+.sac-p015-row{display:grid;grid-template-columns:24% 24% 1fr;gap:var(--col-g);min-height:clamp(300px,32.1vw,600px);padding:24px 0;border-top:1px dotted var(--line);align-items:start}
+.sac-p015-row h3{font-size:clamp(24px,2.2vw,42px);line-height:1.25;letter-spacing:-.035em;margin-top:20px}
+.sac-p015-row p,.sac-p015-row ul{font-size:clamp(14px,1.15vw,20px);line-height:1.5}
+.sac-p015-row ul{padding:20px 0 0 18px}
+.sac-p015-row figure{height:100%;min-height:260px;overflow:hidden;margin:0}
+.sac-p015-row img{width:100%;height:100%;object-fit:cover}
+.sac-p015-tour{display:grid;grid-template-columns:1fr 1fr;gap:var(--col-g);padding-bottom:clamp(80px,12vw,210px)}
+.sac-p015-tour .sac-col-experience-media{aspect-ratio:16/9}
+.sac-p015-tour h2{font-size:clamp(30px,2.94vw,60px);margin:15px 0}
+.sac-sign-details{padding-top:clamp(65px,8vw,145px);padding-bottom:clamp(80px,12vw,200px)}
+.sac-sign-details h2{font-size:clamp(34px,2.94vw,60px);margin-bottom:45px}
+.sac-sign-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--col-g);border-top:1px dotted var(--line);padding:24px 0}
+.sac-sign-row h3{font-size:clamp(22px,2.2vw,40px);font-weight:400}
+.sac-sign-row ul{padding-left:20px;margin:0;line-height:1.7}
+@media(max-width:700px){.sac-p015 .sac-col-heading-row{width:100%;margin:0}.sac-p015 .sac-col-overview p{width:100%}.sac-p015-row{grid-template-columns:1fr;gap:16px;padding:24px 0 42px}.sac-p015-row figure{min-height:0;aspect-ratio:4/3}.sac-p015-tour,.sac-sign-row{grid-template-columns:1fr}.sac-p015-row h3{margin-top:8px}}
