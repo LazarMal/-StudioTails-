@@ -28,7 +28,7 @@ function nearestStory(){return cards.reduce((best,c,i)=>Math.abs(cardTarget(i)-r
 function syncStory(){railFrame=0;storyI=nearestStory();$$('[data-date]').forEach((b,j)=>{b.classList.toggle('active',storyI===j);b.setAttribute('aria-current',String(storyI===j))});$$('[data-story]').forEach(b=>b.disabled=+b.dataset.story<0?rail.scrollLeft<=2:rail.scrollLeft>=maxStoryScroll()-2)}
 function moveStory(i){i=Math.max(0,Math.min(cards.length-1,i));rail.scrollTo({left:cardTarget(i),behavior:reducedMotion.matches?'instant':'smooth'});}
 rail.addEventListener('scroll',()=>{if(!railFrame)railFrame=requestAnimationFrame(syncStory)},{passive:true});
-$('[data-story]').forEach(b=>b.onclick=()=>moveStory(nearestStory()+(+b.dataset.story)));$$('[data-date]').forEach(b=>b.onclick=()=>moveStory(+b.dataset.date));
+$$('[data-story]').forEach(b=>b.onclick=()=>moveStory(nearestStory()+(+b.dataset.story)));$$('[data-date]').forEach(b=>b.onclick=()=>moveStory(+b.dataset.date));
 rail.addEventListener('keydown',e=>{if(e.target!==rail)return;if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();moveStory(e.key==='Home'?0:e.key==='End'?cards.length-1:nearestStory()+(e.key==='ArrowRight'?1:-1))}});
 rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||maxStoryScroll()<1)return;e.preventDefault();rail.scrollTo({left:rail.scrollLeft,behavior:'instant'});drag={x:e.clientX,left:rail.scrollLeft,id:e.pointerId};rail.classList.add('dragging');rail.setPointerCapture(e.pointerId);});
 rail.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;e.preventDefault();rail.scrollLeft=clampStory(drag.left+drag.x-e.clientX);});
