@@ -97,11 +97,109 @@ function collection(c){main.className='secondary sac-collection'+(c.screens?' sa
 function diagram(p){const x=120,y=52,w=300,h=370;const line=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;let middle='';if(p.type==='venetian')middle=Array.from({length:13},(_,i)=>`<path d="M${x} ${y+36+i*23}h${w}l18 -11H${x+18}Z"/>`).join('');else if(p.type==='door')middle=Array.from({length:14},(_,i)=>line(x+i*22,y+24,x+i*22,y+h-20)).join('')+`<rect x="${x}" y="${y+24}" width="${w}" height="${h-44}"/>`;else if(p.type==='pleated')middle=Array.from({length:15},(_,i)=>`<path d="M${x} ${y+25+i*22}h${w}l12 -8H${x+12}Z"/>`).join('');else middle=`<rect x="${x}" y="${y+25}" width="${w}" height="${h-45}"/><path d="M${x} ${y+25}l18 -11h${w}"/>`;
 const body=[`<rect x="${x-10}" y="${y-10}" width="${w+20}" height="30"/><path d="M${x-10} ${y-10}l18 -11h${w+20}v30l-18 11"/>`,middle,p.type==='door'?`<rect x="${x+(p.variant==='Double'?w/2-7:w-12)}" y="${y+18}" width="14" height="${h-36}"/>${p.variant==='Double'?`<rect x="${x+w/2+8}" y="${y+18}" width="14" height="${h-36}"/>`:""}`:`<path d="M${x+20} ${y+24}v${h-48}m${w-40} -${h-48}v${h-48}" stroke-dasharray="4 5"/><circle cx="${x+w+32}" cy="${y+25}" r="10"/><path d="M${x+w+32} ${y+35}v80"/>`,`<path d="M${x-10} ${y+20}v${h-40}m${w+20} -${h-40}v${h-40}"/>`,`<rect x="${x-10}" y="${y+h-20}" width="${w+20}" height="20"/><path d="M${x-10} ${y+h}l18 -11h${w+20}"/>`];return `<svg class="sac-col-diagram" viewBox="0 0 570 490" role="img" aria-label="Conceptual component diagram; not a technical drawing"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" transform="translate(45 10) skewY(-8)">${body.map((a,i)=>`<g data-layer="${i}">${a}</g>`).join('')}</g></svg>`;}
 function anatomy(p){const el=section('sac-col-anatomy padded',`<div class="sac-col-anatomy-left"><div class="sac-col-parts" role="group" aria-label="Conceptual components">${p.parts.map((t,i)=>`<button type="button" data-part="${i}" aria-pressed="${i===0}">${t}</button>`).join('')}</div><div class="sac-col-spec"><div><span>System</span><span>${p.title}</span></div><div><span>Configuration</span><span>${p.variant||'Project-specific'}</span></div><div><span>Dimensions &amp; finish</span><span>Confirm with S.A.C.</span></div><div><span>Technical information</span><span>Request verified documentation</span></div></div></div><div class="sac-col-anatomy-right"><div class="sac-col-anatomy-head mono"><span>[Components &amp; dimensions]</span><span data-part-count>01 / 05</span></div>${diagram(p)}<p class="mono sac-col-credit">[Concept diagram / not to scale or a manufacturing drawing]</p></div>`);const bs=qa('[data-part]',el),layers=qa('[data-layer]',el);function activate(i){bs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));layers.forEach((g,j)=>g.classList.toggle('active',i===j));q('[data-part-count]',el).textContent=String(i+1).padStart(2,'0')+' / 05';}bs.forEach((b,i)=>{b.onclick=()=>activate(i);b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')activate(i);});b.addEventListener('focus',()=>activate(i));});activate(0);return el;}
-function product(p){main.className='secondary sac-collection sac-product';const parent=p.type==='door'?'insect-screen-doors':'window-coverings';let sources=[p.hero,p.img],current=0;const cover=section('sac-col-cover sac-product-cover',`<div class="sac-product-frames">${p.video?film(p.video):img(sources[0],'Illustrative product setting','fetchpriority="high"')}</div><div class="sac-product-controls">${arrows('view')}${p.video?'<button type="button" class="sac-col-watch mono">▶ Watch full video</button>':studioLink(p,'Explore configuration ↗')}</div><span class="sac-col-cover-note mono">Illustrative media</span>`);
-const frames=q('.sac-product-frames',cover);if(p.video)sources=[null,...sources];function select(i){current=(i+sources.length)%sources.length;qa('video',frames).forEach(v=>v.pause());frames.innerHTML=sources[current]===null?film(p.video):img(sources[current],'Illustrative view','fetchpriority="high"');window.SACMedia.bind(frames);qa('img',frames).forEach(im=>im.sizes='100vw');bindFilms(frames);}q('[data-prev]',cover).onclick=()=>select(current-1);q('[data-next]',cover).onclick=()=>select(current+1);
-if(p.video){const dlg=document.createElement('dialog');dlg.className='sac-col-film-dialog';dlg.setAttribute('aria-label','Product film');dlg.innerHTML='<button type="button" class="film-close" aria-label="Close film">×</button>'+film(p.video);document.body.append(dlg);const v=q('video',dlg);q('.sac-col-watch',cover).onclick=()=>{dlg.showModal();v.src='assets/'+p.video+'.mp4';v.play().catch(()=>{});};q('button',dlg).onclick=()=>dlg.close();dlg.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load();q('.sac-col-watch',cover).focus({preventScroll:true});});document.addEventListener('visibilitychange',()=>{if(dlg.open){if(document.hidden)v.pause();else v.play().catch(()=>{});}});}
-const highlights=section('sac-col-highlights padded',`<h2>Highlights</h2><div>${p.high.map((t,i)=>`<article><span class="mono">0${i+1}</span><h3>${t}</h3></article>`).join('')}</div>`);const related=section('sac-col-experiences',`<article class="sac-col-experience-row padded"><div><span class="mono">[Product Studio / Interactive view]</span>${p.variant?`<p>Select ${p.variant} door in the configurator.</p>`:''}</div><div class="sac-col-experience-media">${img(p.type==='door'?'34558615':p.type==='venetian'?'29973444':p.type==='pleated'?'36346072':'2372','Illustrative setting')}<div class="sac-col-experience-action">${studioLink(p,'Explore 3D configuration ↗')}</div></div></article>`);
-main.replaceChildren(heading(p.title,p.sub,parent),cover,overview(p.intro),highlights,gallery(p.gallery),anatomy(p),related,cta(p.cta));}
+
+/* V08.12 — P068 Stage 10. P064 is a secondary visual reference for this
+   stage-detail pattern. P068 captured anchors at 1363px:
+   H1 20/304; Overview 20/1234; Highlights 20/1616; Gallery 20/2132;
+   component list 20/3099; dimensions label 691/3107.
+   Do not reproduce unloaded/empty screenshot regions as artificial whitespace. */
+function product(p){
+ main.className='secondary sac-collection sac-product sac-p068';
+ const styles=document.createElement('style');styles.textContent=`
+ .sac-p068{padding-top:0!important;--p068-g:clamp(14px,1.467vw,40px);--p068-title:clamp(30px,2.934vw,76px)}
+ .sac-p068 .padded{padding-inline:var(--p068-g)}
+ .sac-p068 .p068-heading{position:relative;height:clamp(245px,29.35vw,780px)}
+ .sac-p068 .p068-heading .sac-col-crumb{top:calc(var(--head,72px) + 24px);left:var(--p068-g)}
+ .sac-p068 .p068-heading h1{position:absolute;left:var(--p068-g);top:22.3vw;width:70%;max-width:720px;font-size:var(--p068-title);line-height:1.2;font-weight:400;letter-spacing:-.045em}
+ .sac-p068 .sac-product-cover{height:auto;min-height:0;aspect-ratio:16/9}
+ .sac-p068 .sac-product-frames{overflow:hidden}
+ .sac-p068 .sac-product-frames img,.sac-p068 .sac-product-frames video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ .sac-p068 .sac-product-controls{z-index:2;left:var(--p068-g);right:var(--p068-g);bottom:var(--p068-g)}
+ .sac-p068 .sac-product-controls .arrows button{width:clamp(36px,2.94vw,70px);height:clamp(36px,2.94vw,70px)}
+ .sac-p068 .sac-product-controls .tag,.sac-p068 .sac-col-watch{padding:12px 16px;font:11px/1.3 var(--mono);text-transform:uppercase}
+ .sac-p068 .p068-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--p068-g);align-items:start;padding-block:clamp(60px,4.94vw,135px) clamp(70px,8vw,190px);min-height:33.1vw}
+ .sac-p068 .p068-overview-label{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+ .sac-p068 .p068-overview h2,.sac-p068 .p068-related h2{font:12px/1.3 var(--mono);letter-spacing:0}
+ .sac-p068 .p068-overview p{font-size:clamp(21px,1.83vw,46px);line-height:1.25;letter-spacing:-.035em;max-width:100%;margin:0}
+ .sac-p068 .p068-overview-copy .mono{display:block;margin-top:22px}
+ .sac-p068 .p068-highlights{min-height:37.85vw;padding-bottom:clamp(75px,9vw,200px)}
+ .sac-p068 .p068-highlights h2,.sac-p068 .sac-col-sectionhead h2{font-size:var(--p068-title);font-weight:400;letter-spacing:-.045em;line-height:1.2}
+ .sac-p068 .p068-highlights h2{margin-bottom:clamp(32px,3.8vw,90px)}
+ .sac-p068 .p068-highlights dl{margin:0;border-bottom:1px dotted var(--line)}
+ .sac-p068 .p068-highlights dl>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--p068-g);padding:clamp(14px,1.1vw,28px) 0;border-top:1px dotted var(--line)}
+ .sac-p068 .p068-highlights dt,.sac-p068 .p068-highlights dd{margin:0;font:clamp(10px,.88vw,22px)/1.35 var(--mono);text-transform:uppercase}
+ .sac-p068 .p068-highlights dt{font-weight:600}
+ .sac-p068 .sac-col-gallery{padding-top:0;min-height:69vw;padding-bottom:clamp(70px,13vw,290px)}
+ .sac-p068 .sac-col-sectionhead{padding-bottom:clamp(20px,2.5vw,56px)}
+ .sac-p068 .sac-col-rail{gap:var(--p068-g)}
+ .sac-p068 .sac-col-rail figure{flex-basis:74.3%;height:clamp(280px,45vw,1050px)}
+ .sac-p068 .sac-col-rail figure.narrow{flex-basis:45%}
+ .sac-p068 .sac-col-anatomy{border-top:1px dotted var(--line);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--p068-g);padding-top:clamp(34px,3.2vw,85px);padding-bottom:clamp(80px,13vw,280px);min-height:64vw}
+ .sac-p068 .sac-col-anatomy-left{justify-content:flex-start;gap:clamp(80px,13vw,260px)}
+ .sac-p068 .sac-col-parts button{font-size:clamp(23px,2.2vw,55px);line-height:1.25;max-width:100%;overflow-wrap:anywhere}
+ .sac-p068 .sac-col-spec{width:65.65%;max-width:100%}
+ .sac-p068 .sac-col-spec>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px 0;overflow-wrap:anywhere}
+ .sac-p068 .sac-col-anatomy-head{padding-top:8px}
+ .sac-p068 .sac-col-anatomy-right{min-width:0;align-self:start}
+ .sac-p068 .sac-col-diagram{max-height:70svh;min-height:250px}
+ .sac-p068 .p068-related{padding-block:clamp(55px,9vw,200px) clamp(80px,13vw,280px)}
+ .sac-p068 .p068-related .sac-col-experience-row{padding-bottom:0;grid-template-columns:minmax(0,41%) minmax(0,1fr);gap:var(--p068-g)}
+ .sac-p068 .p068-related .sac-col-experience-media{aspect-ratio:16/9}
+ .sac-p068 .p068-related .sac-col-experience-media .tag{max-width:calc(100% - 24px);white-space:normal;text-align:center}
+ .sac-p068 .sac-col-cta{height:68.4vw;max-height:1600px;min-height:480px}
+ .sac-p068 .sac-col-cta .contact-content{padding:clamp(30px,4.4vw,100px) var(--p068-g);gap:var(--p068-g)}
+ .sac-p068 .sac-col-cta .contact-content h2{font-size:var(--p068-title);line-height:1.2;max-width:39.6vw}
+ .sac-p068 .sac-col-cta .contact-content p{font-size:clamp(15px,1.1vw,28px);max-width:24vw}
+ .sac-p068 a:focus-visible,.sac-p068 button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+ @media(max-width:700px){
+  .sac-p068 .p068-heading{height:245px}.sac-p068 .p068-heading h1{top:auto;bottom:25px;width:calc(100% - 2*var(--p068-g))}
+  .sac-p068 .sac-product-cover{height:60svh;min-height:320px;aspect-ratio:auto}
+  .sac-p068 .p068-overview{grid-template-columns:1fr;gap:28px;min-height:0;padding-block:65px 80px}
+  .sac-p068 .p068-highlights{min-height:0;padding-bottom:85px}
+  .sac-p068 .p068-highlights dl>div{grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:12px}
+  .sac-p068 .sac-col-gallery{min-height:0;padding-bottom:85px}
+  .sac-p068 .sac-col-rail figure{flex-basis:86%;height:68vw;min-height:220px}.sac-p068 .sac-col-rail figure.narrow{flex-basis:60%}
+  .sac-p068 .sac-col-anatomy{grid-template-columns:1fr;min-height:0;gap:35px}
+  .sac-p068 .sac-col-anatomy-left{gap:35px}.sac-p068 .sac-col-spec{width:100%}
+  .sac-p068 .sac-col-diagram{max-height:none;min-height:0}
+  .sac-p068 .p068-related .sac-col-experience-row{grid-template-columns:1fr;gap:24px}
+  .sac-p068 .sac-col-cta{height:75svh;min-height:420px}
+  .sac-p068 .sac-col-cta .contact-content h2,.sac-p068 .sac-col-cta .contact-content p{max-width:100%}
+ }
+ @media(prefers-reduced-motion:reduce){.sac-p068 .sac-col-diagram [data-layer]{transition:none}}
+ `;document.head.append(styles);
+ const parent=p.type==='door'?'insect-screen-doors':'window-coverings';
+ const head=section('p068-heading padded','<div class="mono sac-col-crumb"><a href="'+url(parent)+'">← '+(p.type==='door'?'Insect screen doors':'Window coverings')+'</a></div><h1>'+p.title+'</h1>');
+ const sources=p.video?[null,p.hero,p.img]:[p.hero,p.img];
+ let current=0;
+ const cover=section('sac-col-cover sac-product-cover','<div class="sac-product-frames">'+(p.video?film(p.video):img(sources[0],'Illustrative product setting','fetchpriority="high"'))+'</div><div class="sac-product-controls">'+arrows('view')+(p.video?'<button type="button" class="sac-col-watch mono">▪ Watch full video ▪</button>':studioLink(p,'Explore configuration ↗'))+'</div><span class="sac-col-cover-note mono">Illustrative media</span>');
+ const frames=q('.sac-product-frames',cover);
+ function select(i){
+  current=(i+sources.length)%sources.length;
+  qa('video',frames).forEach(v=>v.pause());
+  frames.innerHTML=sources[current]===null?film(p.video):img(sources[current],'Illustrative view','fetchpriority="high"');
+  window.SACMedia.bind(frames);qa('img',frames).forEach(im=>im.sizes='100vw');bindFilms(frames);
+ }
+ q('[data-prev]',cover).onclick=()=>select(current-1);
+ q('[data-next]',cover).onclick=()=>select(current+1);
+ if(p.video){
+  const dlg=document.createElement('dialog');dlg.className='sac-col-film-dialog';dlg.setAttribute('aria-label','Product film');
+  dlg.innerHTML='<button type="button" class="film-close" aria-label="Close film">×</button>'+film(p.video);document.body.append(dlg);
+  const v=q('video',dlg),watch=q('.sac-col-watch',cover);
+  watch.onclick=()=>{if(!dlg.open)dlg.showModal();v.src='assets/'+p.video+'.mp4';v.play().catch(()=>{});};
+  q('button',dlg).onclick=()=>dlg.close();
+  dlg.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load();watch.focus({preventScroll:true});});
+  document.addEventListener('visibilitychange',()=>{if(dlg.open){if(document.hidden)v.pause();else v.play().catch(()=>{});}});
+ }
+ const intro=section('p068-overview padded','<div class="p068-overview-label"><h2>[Overview]</h2><a class="tag" href="#product-dimensions">Product details ↘</a></div><div class="p068-overview-copy"><p>'+p.intro+'</p><span class="mono">'+p.sub+'</span></div>');intro.id='collection-overview';
+ const labels={venetian:['Operation','Light control','Finish','Configuration'],pleated:['Textile','Materials','Fit','Options'],roller:['Form','Materials','Installation','Light control'],door:['Installation','Panel configuration','Mesh','Digital preview']}[p.type];
+ const highlights=section('p068-highlights padded','<h2>Highlights</h2><dl><div><dt>System</dt><dd>'+p.title+'</dd></div>'+p.high.map((t,i)=>'<div><dt>'+labels[i]+'</dt><dd>'+t+'</dd></div>').join('')+'</dl>');
+ const gal=gallery(p.gallery);
+ const dimensions=anatomy(p);dimensions.id='product-dimensions';
+ q('.sac-col-anatomy-head span',dimensions).textContent='[Dimensions and components]';
+ const related=section('p068-related','<article class="sac-col-experience-row padded"><div><h2>['+(p.studio?'Product Studio / Interactive view':'Product information')+']</h2>'+(p.variant?'<p>Select '+p.variant.toLowerCase()+' door in the configurator.</p>':'')+'</div><div class="sac-col-experience-media">'+img(p.type==='door'?'34558615':p.type==='venetian'?'29973444':p.type==='pleated'?'36346072':'2372','Illustrative setting')+'<div class="sac-col-experience-action">'+studioLink(p,p.studio?'Explore 3D configuration ↗':'Request product details ↗')+'</div></div></article>');
+ main.replaceChildren(head,cover,intro,highlights,gal,dimensions,related,cta(p.cta));
+}
 const filmStates=new Map();let observer=new IntersectionObserver(entries=>{entries.forEach(e=>{const s=filmStates.get(e.target);if(s)s.visible=e.isIntersecting;});syncFilms();},{threshold:.12});
 function syncFilms(){for(const [v,s] of filmStates){if(!v.isConnected){observer.unobserve(v);filmStates.delete(v);continue;}if(!s.visible||document.hidden||q('dialog[open]')||reduce.matches||navigator.connection?.saveData){v.pause();continue;}if(s.failed)continue;if(!v.getAttribute('src'))v.src='assets/'+v.dataset.clip+'.mp4';v.play().catch(()=>{});}}
 function bindFilms(root){qa('video[data-clip]',root).forEach(v=>{if(filmStates.has(v))return;v.controls=false;v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;const s={visible:false,failed:false};filmStates.set(v,s);observer.observe(v);v.addEventListener('error',()=>{s.failed=true;v.removeAttribute('src');v.load();},{once:true});});}
