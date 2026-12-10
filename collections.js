@@ -298,7 +298,15 @@ function shadingPage(){
  .sac-p023 .p023-story h3{font-size:clamp(18px,1.467vw,28px);line-height:1.25;font-weight:400}
  .sac-p023 .p023-story figure{height:clamp(110px,11vw,190px);overflow:hidden;margin:0}
  .sac-p023 a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
- @media(hover:hover){.sac-p023 .p023-card:hover img,.sac-p023 .p023-story:hover img{transform:scale(1.04)}.sac-p023 .p023-story:hover h3{text-decoration:underline}}
+ .sac-p023 .p023-stories{width:100%;min-width:0;max-width:100%;padding-inline:var(--col-g);overflow:clip}
+ .sac-p023 .p023-stories .sac-col-sectionhead{padding-bottom:clamp(42px,5.8vw,110px)}
+ .sac-p023 .p023-stories h2{margin:0}
+ .sac-p023 .p023-story{color:var(--ink)}
+ .sac-p023 .p023-story:last-child{border-bottom:1px dotted var(--line)}
+ @media(min-width:701px){.sac-p023 .p023-story{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--col-g);min-height:clamp(140px,14vw,270px);padding-block:clamp(12px,1.47vw,28px)}.sac-p023 .p023-story figure{width:66%;justify-self:end;height:auto;aspect-ratio:1.38}.sac-p023 .p023-story h3{letter-spacing:-.035em}}
+ @media(hover:hover) and (pointer:fine) and (min-width:701px){.sac-p023 .p023-story figure{opacity:0;clip-path:inset(9%);transform:scale(.94);transition:opacity .22s,transform .38s,clip-path .38s}.sac-p023 .p023-story:hover figure,.sac-p023 .p023-story:focus-visible figure{opacity:1;clip-path:inset(0);transform:none}.sac-p023 .p023-story:hover,.sac-p023 .p023-story:focus-visible{background:#f1f0e6}.sac-p023 .p023-story>span{color:#89877e;transition:color .2s}.sac-p023 .p023-story:hover>span,.sac-p023 .p023-story:focus-visible>span{color:var(--ink)}}
+ @media(hover:hover){.sac-p023 .p023-card:hover img{transform:scale(1.04)}}
+ @media(prefers-reduced-motion:reduce){.sac-p023 .p023-story figure{transition:none!important}}
  @media(max-width:700px){.sac-p023 .p023-title{height:220px}.sac-p023 .p023-title h1{margin-left:0;padding-right:30px}.sac-p023 .sac-col-cover{height:62svh}.sac-p023 .p023-intro p{width:100%}.sac-p023 .sac-col-rail figure{flex-basis:86%;height:68vw}.sac-p023 .sac-col-rail figure.narrow{flex-basis:60%}.sac-p023 .p023-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sac-p023 .p023-story{grid-template-columns:minmax(0,1fr) 30%;min-height:0;padding-block:18px;gap:10px}.sac-p023 .p023-story>span:first-child{grid-column:1}.sac-p023 .p023-story>span:nth-child(2){display:none}.sac-p023 .p023-story h3{grid-column:1;grid-row:2}.sac-p023 .p023-story figure{grid-column:2;grid-row:1/3;height:auto;aspect-ratio:1}.sac-p023 .p023-wide figure{height:65vw;min-height:240px}}
  @media(prefers-reduced-motion:reduce){.sac-p023 .p023-card img,.sac-p023 .p023-story img{transition:none}}
  `;document.head.append(style);
@@ -320,12 +328,12 @@ function shadingPage(){
  ['Manufacturing','Explore','From materials to finished systems','24742','manufacturing'],
  ['Engineering','Explore','Precision in component design','5584052','engineering-development']
  ];
- const news=section('p023-stories padded','<div class="sac-col-sectionhead"><h2>News and Stories</h2><a class="tag" href="'+url('news')+'">All stories ↗</a></div>'+stories.map(([type,date,t,id,route])=>{const external=route.startsWith('https://');return '<a class="p023-story" href="'+(external?route:url(route))+'"'+(external?' target="_blank" rel="noopener noreferrer"':'')+'><span class="mono">'+type+'</span><span class="mono">'+date+'</span><h3>'+t+'</h3><figure>'+img(id,'Illustrative editorial image')+'</figure></a>';}).join(''));
+ const news=section('p023-stories padded','<div class="sac-col-sectionhead"><h2>News and Stories</h2></div>'+stories.map(([type,date,t,id,route])=>{const external=route.startsWith('https://');return '<a class="p023-story" href="'+(external?route:url(route))+'"'+(external?' target="_blank" rel="noopener noreferrer"':'')+'><span class="mono">'+type+'</span><span class="mono">'+date+'</span><h3>'+t+'</h3><figure>'+img(id,'Illustrative editorial image')+'</figure></a>';}).join(''));
  const end=cta('35649562');q('h2',end).textContent='Shape the light around you.';
  main.replaceChildren(head,cover,intro,gallery(['35102521','29973444','36197104','35146','35144','35131','24820','9040']),details,wide('36197104','Illustrative architecture and daylight'),cards,wide('29973444','Illustrative light and material study'),section('sac-col-experiences',virtualTour(0,'35383622','Workshop panorama')),news,end);
  document.title='S.A.C. — Shading solutions';
  qa('.p023-card img',main).forEach(im=>im.sizes='(max-width: 700px) 48vw, 24vw');
- qa('.p023-story img',main).forEach(im=>im.sizes='(max-width: 700px) 30vw, 24vw');
+ qa('.p023-story img',main).forEach(im=>im.sizes='(max-width: 700px) 30vw, 16vw');
  qa('.p023-wide img',main).forEach(im=>im.sizes='100vw');
 }
 
