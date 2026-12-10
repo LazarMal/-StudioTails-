@@ -475,6 +475,74 @@ function shadingPage(){
  @media(prefers-reduced-motion:reduce){.sac-p023 .p023-story figure{transition:none!important}}
  @media(max-width:700px){.sac-p023 .p023-title{height:220px}.sac-p023 .p023-title h1{margin-left:0;padding-right:30px}.sac-p023 .sac-col-cover{height:62svh}.sac-p023 .p023-intro p{width:100%}.sac-p023 .sac-col-rail figure{flex-basis:86%;height:68vw}.sac-p023 .sac-col-rail figure.narrow{flex-basis:60%}.sac-p023 .p023-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sac-p023 .p023-story{grid-template-columns:minmax(0,1fr) 30%;min-height:0;padding-block:18px;gap:10px}.sac-p023 .p023-story>span:first-child{grid-column:1}.sac-p023 .p023-story>span:nth-child(2){display:none}.sac-p023 .p023-story h3{grid-column:1;grid-row:2}.sac-p023 .p023-story figure{grid-column:2;grid-row:1/3;height:auto;aspect-ratio:1}.sac-p023 .p023-wide figure{height:65vw;min-height:240px}}
  @media(prefers-reduced-motion:reduce){.sac-p023 .p023-card img,.sac-p023 .p023-story img{transition:none}}
+
+ /* V08.9e: P023 geometry from the 1363px capture. Desktop-only anchors;
+    the screenshot has unrendered image panels, which retain their measured footprints. */
+ @media(min-width:701px){
+ .sac-p023{padding-top:0!important;--col-g:clamp(14px,1.467vw,40px)}
+ .sac-p023 .p023-title{height:clamp(300px,33.31vw,930px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--col-g);align-items:start;padding-top:22.3vw;padding-bottom:0}
+ .sac-p023 .p023-title h1{grid-column:2;margin:0;max-width:39.62vw}
+ .sac-p023 .p023-title .sac-col-down{top:22.3vw;bottom:auto}
+ .sac-p023 .sac-col-cover{height:auto;aspect-ratio:16/9}
+ .sac-p023 .p023-intro{min-height:47.03vw;padding-block:8.73vw clamp(50px,8.5vw,210px)}
+ .sac-p023 .p023-intro p{width:100%;max-width:none;font-size:clamp(24px,2.567vw,70px);line-height:1.2;margin-top:1.65vw}
+ .sac-p023 .p023-intro p+p{margin-top:3.3vw}
+ .sac-p023 .sac-col-gallery{min-height:64.64vw;padding-top:0;padding-bottom:12.8vw}
+ .sac-p023 .sac-col-gallery .sac-col-sectionhead{padding-bottom:2.7vw}
+ .sac-p023 .sac-col-gallery .sac-col-rail{margin-right:calc(-1 * var(--col-g));padding-right:var(--col-g)}
+ .sac-p023 .sac-col-rail figure{flex-basis:74.3%;height:45vw}
+ .sac-p023 .sac-col-rail figure.narrow{flex-basis:45%}
+ .sac-p023 .sac-col-credit{font-size:10px}
+ .sac-p023 .p023-details{min-height:44.1vw;padding-bottom:12.8vw}
+ .sac-p023 .p023-details h2{margin-bottom:4.4vw}
+ .sac-p023 .p023-details dl{margin:0;border-bottom:1px dotted var(--line)}
+ .sac-p023 .p023-detail{padding-block:1.47vw}
+ .sac-p023 .p023-detail dt,.sac-p023 .p023-detail dd{font-size:clamp(10px,.88vw,24px);line-height:1.3;text-transform:uppercase}
+ .sac-p023 .p023-detail dt{font-weight:600}
+ .sac-p023 .p023-detail ul{padding:0;list-style:none}
+ .sac-p023 .p023-detail li::before{content:"– "}
+ .sac-p023 .p023-wide{padding-bottom:13vw}
+ .sac-p023 .p023-wide figure{height:auto;aspect-ratio:1.82}
+ .sac-p023 .p023-areas{padding:0 0 13vw}
+ .sac-p023 .p023-areas>h2{padding-inline:var(--col-g);margin:0 0 5.88vw}
+ .sac-p023 .p023-grid{gap:0}
+ .sac-p023 .p023-card{padding:var(--col-g);border-top:1px dotted var(--line);border-right:1px dotted var(--line);min-height:31.4vw}
+ .sac-p023 .p023-card:nth-child(4n){border-right:0}
+ .sac-p023 .p023-card:nth-last-child(-n+4){border-bottom:1px dotted var(--line)}
+ .sac-p023 .p023-card figure{margin-bottom:0}
+ .sac-p023 .p023-card h3{font-size:clamp(18px,1.467vw,40px);min-height:3.67vw;padding:12px 0;border-bottom:1px dotted var(--line)}
+ .sac-p023 .p023-card p{margin-top:10px}
+ .sac-p023 .p023-tour{padding-bottom:13vw}
+ .sac-p023 .p023-tour .sac-col-experience-row{grid-template-columns:minmax(0,41%) minmax(0,1fr);gap:var(--col-g);padding-bottom:0}
+ .sac-p023 .p023-tour .sac-col-experience-media{aspect-ratio:16/9}
+ .sac-p023 .p023-tour .sac-col-experience-action .tag{min-height:42px}
+ .sac-p023 .p023-stories .sac-col-sectionhead{padding-bottom:5.87vw}
+ .sac-p023 .p023-story{grid-template-columns:repeat(4,minmax(0,1fr));min-height:14.01vw;padding:var(--col-g) 0}
+ .sac-p023 .p023-story h3{font-size:clamp(18px,1.467vw,40px);max-width:100%;line-height:1.25}
+ .sac-p023 .p023-story:first-of-type{border-top:0}
+ .sac-p023 .p023-story:last-child{border-bottom:0}
+ .sac-p023 .sac-col-cta{height:68.4vw;min-height:480px;max-height:1600px}
+ .sac-p023 .sac-col-cta .contact-content{padding:clamp(38px,4.4vw,100px) var(--col-g);gap:var(--col-g)}
+ .sac-p023 .sac-col-cta .contact-content h2{font-size:var(--shade-h);max-width:39.62vw;line-height:1.2}
+ .sac-p023 .sac-col-cta .contact-content p{font-size:clamp(15px,1.1vw,28px);max-width:24vw}
+ }
+ @media(max-width:700px){
+ .sac-p023 .p023-title{height:240px}
+ .sac-p023 .p023-areas{padding-inline:0}.sac-p023 .p023-areas>h2{padding-inline:var(--col-g)}
+ .sac-p023 .p023-grid{gap:0}.sac-p023 .p023-card{padding:var(--col-g);border-right:1px dotted var(--line)}
+ .sac-p023 .p023-card:nth-child(2n){border-right:0}
+ .sac-p023 .p023-card h3{border-bottom:1px dotted var(--line);padding-bottom:12px}
+ .sac-p023 .p023-story figure{width:100%}
+ .sac-p023 .p023-tour .sac-col-experience-media{aspect-ratio:16/9}
+ }
+ .sac-p023 .p023-card{text-align:left;width:100%;font:inherit;color:inherit;background:transparent}
+ .sac-p023 .p023-card:hover{background:#f0eee6}
+ .sac-p023-dialog{box-sizing:border-box;position:fixed;inset:0 0 0 auto;margin:0;width:min(640px,100%);height:100%;max-height:none;max-width:100%;border:0;background:var(--paper);color:var(--ink);padding:clamp(24px,3vw,54px);overflow:auto}
+ .sac-p023-dialog::backdrop{background:#15151388}
+ .sac-p023-dialog .p023-dialog-close{display:block;margin-left:auto;font-size:32px;line-height:1}
+ .sac-p023-dialog h2{font-size:clamp(32px,3vw,56px);margin:40px 0 20px}
+ .sac-p023-dialog p{font-size:18px;line-height:1.4;margin-bottom:24px}
+ .sac-p023-dialog figure{aspect-ratio:4/3;overflow:hidden;margin:35px 0 0}
  `;document.head.append(style);
  const head=section('p023-title padded','<h1>Shading solutions</h1><a class="sac-col-down" href="#collection-overview" aria-label="Scroll to overview">↓</a>');
  const cover=section('sac-col-cover',film('window-coverings')+'<span class="sac-col-cover-note mono">Illustrative media</span>');
@@ -486,7 +554,7 @@ function shadingPage(){
  const areas=[
  ['Venetian blinds','34538305','venetian-blinds','Slat angle and daylight'],['Pleated blinds','38917','pleated-blinds','Texture and filtered light'],['Roller blinds','35649562','roller-blinds','Discreet shading'],['Materials & finishes','35109','materials-finishes','Colour and finish'],['Window coverings','34538313','window-coverings','Interior light control'],['Engineering & development','15764116','engineering-development','Fit and component design'],['Window screens','30710655','window-screens','Opening protection'],['Partner solutions','10375904','partner-solutions','Project coordination']
  ];
- const cards=section('p023-areas padded','<h2>[Explore our systems]</h2><div class="p023-grid">'+areas.map(([t,id,route,c])=>'<a class="p023-card" href="'+url(route)+'"><figure>'+img(id,'Illustrative system or material')+'</figure><h3>'+t+' <span aria-hidden="true">↗</span></h3><p>'+c+'</p></a>').join('')+'</div>');
+ const cards=section('p023-areas','<h2>[Explore our systems]</h2><div class="p023-grid">'+areas.map(([t,id,route,c],i)=>'<button type="button" class="p023-card" data-p023-area="'+i+'" aria-haspopup="dialog"><figure>'+img(id,'Illustrative system or material')+'</figure><h3>'+t+' <span aria-hidden="true">+</span></h3><p>'+c+'</p></button>').join('')+'</div>');
  const stories=[
  ['Company news','02.10.2025','Original insect screen door production begins in Serbia','7857523','https://www.keje.nl/en/inspiration-and-advice/keje-commences-production-of-original-insect-screen-doors-in-serbia'],
  ['Product focus','Explore','A closer look at made-to-measure insect screens','13872621','insect-screen-doors'],
@@ -494,9 +562,19 @@ function shadingPage(){
  ['Manufacturing','Explore','From materials to finished systems','24742','manufacturing'],
  ['Engineering','Explore','Precision in component design','5584052','engineering-development']
  ];
- const news=section('p023-stories padded','<div class="sac-col-sectionhead"><h2>News and Stories</h2></div>'+stories.map(([type,date,t,id,route])=>{const external=route.startsWith('https://');return '<a class="p023-story" href="'+(external?route:url(route))+'"'+(external?' target="_blank" rel="noopener noreferrer"':'')+'><span class="mono">'+type+'</span><span class="mono">'+date+'</span><h3>'+t+'</h3><figure>'+img(id,'Illustrative editorial image')+'</figure></a>';}).join(''));
+ const news=section('p023-stories padded','<div class="sac-col-sectionhead"><h2>News and Stories</h2></div>'+stories.map(([type,date,t,id,route])=>{const external=route.startsWith('https://');return '<a class="p023-story" href="'+(external?route:url(route))+'"'+(external?' target="_blank" rel="noopener noreferrer"':'')+'><span class="mono">'+date+'</span><span class="mono">'+type+'</span><h3>'+t+'</h3><figure>'+img(id,'Illustrative editorial image')+'</figure></a>';}).join(''));
  const end=cta('35649562');q('h2',end).textContent='Shape the light around you.';
- main.replaceChildren(head,cover,intro,gallery(['35102521','29973444','36197104','35146','35144','35131','24820','9040']),details,wide('36197104','Illustrative architecture and daylight'),cards,wide('29973444','Illustrative light and material study'),section('sac-col-experiences',virtualTour(0,'35383622','Workshop panorama')),news,end);
+ main.replaceChildren(head,cover,intro,gallery(['35102521','29973444','36197104','35146','35144','35131','24820','9040']),details,wide('36197104','Illustrative architecture and daylight'),cards,wide('29973444','Illustrative light and material study'),section('p023-tour','<article class="sac-col-experience-row padded"><div><h2 class="mono">Shading virtual tour</h2></div><div class="sac-col-experience-media">'+img('35383622','Illustrative workshop setting; not S.A.C. premises')+'<div class="sac-col-experience-action"><button type="button" class="tag" data-tour data-tour-scene="0">▪ 360° virtual tour ▪</button></div><span class="sac-col-cover-note mono">Illustrative panorama</span></div></article>'),news,end);
+
+ const dialog=document.createElement('dialog');dialog.className='sac-p023-dialog';dialog.setAttribute('aria-labelledby','p023-dialog-title');
+ dialog.innerHTML='<button type="button" class="p023-dialog-close" aria-label="Close details">×</button><span class="mono">[Explore our systems]</span><h2 id="p023-dialog-title"></h2><p></p><a class="tag">View system ↗</a><figure><img alt="Illustrative system" decoding="async"></figure>';
+ document.body.append(dialog);
+ q('.p023-dialog-close',dialog).addEventListener('click',()=>dialog.close());
+ qa('[data-p023-area]',cards).forEach(button=>button.addEventListener('click',()=>{
+ const [t,id,route,c]=areas[Number(button.dataset.p023Area)];q('h2',dialog).textContent=t;q('p',dialog).textContent=c;q('a',dialog).href=url(route);
+ const image=q('img',dialog);image.removeAttribute('srcset');delete image.dataset.bound;image.dataset.img=id;window.SACMedia.bind(dialog);image.sizes='(max-width:700px) 100vw, 560px';
+ dialog.showModal();q('.p023-dialog-close',dialog).focus();
+ }));
  document.title='S.A.C. — Shading solutions';
  qa('.p023-card img',main).forEach(im=>im.sizes='(max-width: 700px) 48vw, 24vw');
  qa('.p023-story img',main).forEach(im=>im.sizes='(max-width: 700px) 30vw, 16vw');
