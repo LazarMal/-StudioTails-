@@ -279,3 +279,18 @@ video::-webkit-media-controls{display:none!important}
 .engineering-v082 .eng-other{background:#111;color:#fff;padding-top:clamp(70px,10vw,180px)}
 .engineering-v082 .eng-other .arrows button{color:#fff;border-color:#fff6}
 @media(max-width:700px){.engineering-v082 .eng-overview{min-height:85svh;grid-template-columns:1fr;gap:22px}.engineering-v082 .eng-hero-title h1{font-size:38px}.eng-feature-pair{grid-template-columns:1fr}.eng-feature-tile{min-height:65svh}.eng-feature-tile .eng-scene-panel{width:calc(100% - 24px)}.eng-team-photo img{height:50svh}}
+
+
+/* V08.13b — progressive cross-document transition. Native links and history stay intact.
+   Timing is provisional until the FOX motion reference can be verified. */
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:180ms;animation-timing-function:ease-out}
+::view-transition-old(root){animation-duration:180ms;animation-timing-function:ease-out}
+::view-transition-new(root){animation-duration:180ms;animation-timing-function:ease-out}
+/* On a native transition, do not replay the homepage's entrance curtain. */
+html:active-view-transition .intro-curtain{display:none!important}
+@media(prefers-reduced-motion:reduce){
+ :root{view-transition-name:none}
+ ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}
+ .intro-curtain{display:none!important}
+}
