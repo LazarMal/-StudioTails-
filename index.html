@@ -1,16 +1,118 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#faf9ef"><title>S.A.C. Assembly — Manufacturing in motion</title><link rel="icon" href="assets/favicon.ico?v=052" sizes="any"><link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png?v=052"><link rel="stylesheet" href="style.css"><script src="media.js" defer></script><script src="nav-data.js" defer></script><script src="navigation.js" defer></script><script src="app.js" defer></script><script src="panoramas.js" defer></script><script src="tour-real.js" defer></script><script src="tour.js" defer></script><script src="shared.js" defer></script></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#faf9ef"><title>S.A.C. Assembly — Manufacturing in motion</title><link rel="icon" href="assets/favicon.ico?v=052" sizes="any"><link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png?v=052"><link rel="stylesheet" href="style.css"><script src="media.js" defer></script><script src="nav-data.js" defer></script><script src="navigation.js" defer></script><script src="app.js" defer></script><script src="panoramas.js" defer></script><script src="tour-real.js" defer></script><script src="tour.js" defer></script><script src="shared.js" defer></script>
+<style id="home-p009-mirror">
+/* V08.11 — P009 reference at 1363×936. Home-only geometry. 
+   Captured loader obscures hero; media/transitions remain subject to live comparison. */
+#top{--home-g:clamp(14px,1.467vw,40px);--home-h:clamp(30px,2.935vw,76px);--home-copy:clamp(22px,1.834vw,48px);min-width:0}
+#top .home-section-label{font:12px/1.3 var(--mono);letter-spacing:0;margin:0;text-transform:uppercase}
+#top .padded{padding-inline:var(--home-g)}
+#top .hero-copy h1{font-weight:400;line-height:1.2;letter-spacing:-.045em}
+#top .hero-index{display:none}
+#top .split-copy{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--home-g);align-items:start}
+#top .split-copy>div>h2{font-size:var(--home-copy);line-height:1.25;letter-spacing:-.045em;font-weight:400;max-width:none}
+#top .story-wrap{padding:0}
+#top .story-rail{padding-inline:var(--home-g);gap:var(--home-g)}
+#top .story-card{isolation:isolate}
+#top .story-card:after{display:none}
+#top .story-card .story-text{position:absolute;inset:auto auto var(--home-g) var(--home-g);z-index:1;display:flex;flex-direction:column;justify-content:space-between;gap:20px;width:min(35%,480px);max-width:none;min-height:47%;padding:var(--home-g);background:rgba(51,51,48,.66);backdrop-filter:blur(12px);color:white}
+#top .story-card .story-text h3{font:12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:0;margin:0}
+#top .story-card .story-text h3:before{content:"[▪] ";white-space:pre}
+#top .story-card .story-text p{font-size:clamp(13px,1.1vw,23px);line-height:1.3}
+#top .story-controls{padding-inline:var(--home-g)}
+#top .story-dates{position:relative;gap:6px;justify-self:center;padding-bottom:13px}
+#top .story-dates:after{content:"";position:absolute;height:8px;bottom:0;left:0;right:0;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 8px);pointer-events:none}
+#top .story-dates button{border:0;padding:6px 12px}
+#top .story-dates button.active{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+#top .product-intro{border:0}
+#top .product-head{border-top:1px dotted var(--line)}
+#top .product-head h3{font-size:var(--home-h);line-height:1.2;font-weight:400}
+#top .product-head p{max-width:38vw;font-size:clamp(13px,1.03vw,23px)}
+#top .product-media img{transform:none;transition:none}
+#top .service-row .view{display:inline-block}
+#top .news-head h2,#top .contact-content h2{font-size:var(--home-h);line-height:1.2;font-weight:400}
+#top .news-row h3{font-size:clamp(18px,1.467vw,36px);line-height:1.25;letter-spacing:-.035em}
+#top .home-footer-action{display:block;font:inherit;text-align:left;padding:0;margin:0 0 12px;color:inherit}
+#top .home-footer-action:hover{text-decoration:underline}
+#top footer a:focus-visible,#top footer button:focus-visible{outline:2px solid white}
+@media(min-width:801px){
+ #top .hero{height:max(100svh,min(79vw,115svh));min-height:540px}
+ #top .hero-copy{left:calc(50% + var(--home-g)/2);right:var(--home-g);top:46.9%;transform:none;animation:none;max-width:none}
+ #top .hero-copy h1{font-size:var(--home-h);max-width:48vw;margin:10px 0 24px}
+ #top #about{padding-top:7.33vw;padding-bottom:0;min-height:26.27vw}
+ #top #about .tag{margin-top:2.9vw}
+ #top .story .split-copy{padding-top:0;padding-bottom:3.65vw;min-height:11.3vw}
+ #top .story-card{flex-basis:74.7vw;height:41vw;min-height:330px;max-height:none}
+ #top .story-controls{padding-top:2.35vw;padding-bottom:0;min-height:11.5vw;align-items:start}
+ #top .story-controls .arrows{align-self:start}
+ #top .arrows button{height:clamp(34px,2.94vw,64px);width:clamp(34px,2.94vw,64px)}
+ #top .product-intro{padding-top:0;padding-bottom:0;min-height:29vw}
+ #top .product-intro>h2:not(.home-section-label){font-size:clamp(26px,2.57vw,60px);line-height:1.2;letter-spacing:-.045em;max-width:95%;margin-top:2.3vw}
+ #top .product-intro .tag{margin-top:2.8vw}
+ #top .product-panel{height:56.27vw;min-height:0}
+ #top .product-head{height:9.69vw;min-height:95px;padding:var(--home-g);grid-template-columns:calc(50% - var(--home-g)/2) minmax(0,1fr) auto;gap:var(--home-g);align-items:end}
+ #top .product-head h3{margin-top:10px}
+ #top .product-media{height:calc(100% - max(95px,9.69vw))}
+ #top .company-intro{padding-top:13.2vw;padding-bottom:0;min-height:30.2vw}
+ #top .services{grid-template-columns:1fr 1fr}
+ #top .service-list{margin-left:var(--home-g)}
+ #top .service-row{min-height:54.95vw;padding:var(--home-g);background:var(--paper)}
+ #top .service-row.active{background:var(--paper)}
+ #top .service-row h3{font-size:clamp(24px,2.2vw,56px);line-height:1.25;max-width:28vw}
+ #top .service-row p{font-size:clamp(13px,1.03vw,23px);max-width:23.2vw}
+ #top .service-sticky{height:min(100svh,68.4vw)}
+ #top .news{padding:28.5vw 0 16vw}
+ #top .news-head{padding:0 var(--home-g) 5.87vw}
+ #top .news-row{min-height:14.01vw;padding:var(--home-g);grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--home-g)}
+ #top .news-row:first-child{border-top:0}
+ #top .news-row:last-child{border-bottom:0}
+ #top .news-row h3{max-width:none}
+ #top .news-row img{width:66%;justify-self:end}
+ #top .contact-hero{height:65vw;min-height:480px;max-height:1500px}
+ #top .contact-content{grid-template-columns:1fr 1fr;gap:var(--home-g);padding:clamp(24px,2.4vw,55px) var(--home-g)}
+ #top .contact-content h2{max-width:39.62vw}
+ #top .contact-content p{font-size:clamp(15px,1.47vw,32px);line-height:1.25;max-width:24vw}
+ #top footer{min-height:68.4vw;padding:0;gap:0;grid-template-columns:1fr 1fr}
+ #top .footer-brand{position:relative;border-right:1px dotted #ffffff36;min-height:100%;gap:0}
+ #top .footer-brand>span{position:absolute;top:var(--home-g);left:var(--home-g);font-size:10px}
+ #top .footer-brand .official-brand-logo{width:clamp(150px,16.4vw,340px)}
+ #top .footer-main{padding:var(--home-g);display:flex;flex-direction:column;align-items:flex-start}
+ #top .footer-main h2{font-size:var(--home-copy);line-height:1.25;letter-spacing:-.04em;max-width:96%;margin:18px 0 0}
+ #top .footer-main>.tag{margin-top:14vw}
+ #top .footer-links{width:100%;margin-top:2.5vw;padding-block:2.5vw;border-block:1px dotted #ffffff36}
+ #top .footer-links a,#top .home-footer-action{font:11px/1.4 var(--mono);text-transform:uppercase}
+ #top .footer-bottom{width:100%;border:0;margin-top:2vw}
+}
+@media(max-width:800px){
+ #top .split-copy{grid-template-columns:1fr;gap:24px}
+ #top .hero-copy{left:var(--home-g);right:var(--home-g);top:auto;bottom:18%;transform:none;animation:none}
+ #top .hero-copy h1{font-size:clamp(32px,6.4vw,48px);margin:14px 0 24px}
+ #top .story-card{flex-basis:87%;height:60svh;min-height:330px}
+ #top .story-card .story-text{width:calc(100% - 2*var(--home-g));min-height:0;gap:26px;padding:18px}
+ #top .story-controls{gap:12px}
+ #top .product-panel{position:relative;height:auto;min-height:0}
+ #top .product-head{height:auto;min-height:0}
+ #top .product-head p{max-width:none}
+ #top .product-media{height:56svh;min-height:260px}
+ #top .news{padding-inline:var(--home-g)}
+ #top .news-head{padding-inline:0;gap:12px}
+ #top .news-row{padding:18px 0}
+ #top .news-row img{opacity:1;transform:none;clip-path:none}
+}
+@media(hover:none),(pointer:coarse){#top .news-row img{opacity:1;transform:none;clip-path:none}}
+@media(prefers-reduced-motion:reduce){#top .product-panel{position:relative}#top .service-picture .service-layer.active{animation:none}#top .news-row img{transition:none}}
+</style>
+</head><body>
 <div class="intro-curtain" aria-hidden="true"><div class="intro-mark"><img class="official-brand-logo" src="assets/sac-logo.png" alt="S.A.C." width="1861" height="583"></div></div>
 <header class="header" id="header"></header><div class="nav-shade" hidden></div>
 <main id="top">
 <section class="hero" id="hero"><div class="hero-frames" id="hero-frames"></div><div class="hero-wash"></div><div class="hero-copy"><span class="mono">[Zrenjanin / Serbia]</span><h1>A European manufacturing company shaping the way we live with light.</h1><button class="tag light" id="play-film">Play full video</button></div><a class="scroll-down mono" href="#about">Scroll down <span>↓</span></a><div class="hero-index mono" aria-hidden="true"><span id="hero-count">01</span> / 03 <i></i></div></section>
-<section id="about" class="split-copy padded"><div class="mono">[About S.A.C. Assembly]</div><div><h2>Based in Zrenjanin, Serbia, S.A.C. Assembly brings together manufacturing expertise, thoughtful engineering and made-to-measure solutions for the European market.</h2><a class="tag" href="detail.html?system=story">More about us</a></div></section>
-<section id="story" class="story"><div class="split-copy padded"><div class="mono">Our story</div><div><h2>A young manufacturing company with a clear focus: better systems, reliable partnerships and precision in every detail.</h2></div></div><div class="story-wrap"><div class="story-rail" id="story-rail"></div><div class="story-controls"><a class="tag" href="detail.html?system=story">View timeline</a><div class="story-dates" id="story-dates"></div><div class="arrows"><button data-story="-1" aria-label="Previous story">←</button><button data-story="1" aria-label="Next story">→</button></div></div></div></section>
-<section id="products" class="product-intro padded"><div class="mono">[Systems by S.A.C.]</div><h2>Discover our range of window coverings, insect protection and made-to-measure solutions for modern spaces.</h2><a class="tag" href="https://lazarmal.github.io/SAC-Assembly-Product-Studio/" target="_blank" rel="noopener">Open product studio ↗</a></section><section class="product-stack" id="product-stack" aria-label="Product families"></section>
-<section id="company" class="company-intro split-copy padded"><div class="mono">[Other capabilities]</div><div><h2>From the first component to the finished system, we bring the right people, materials and processes together.</h2></div></section><section class="services" id="services"><div class="service-list" id="service-list"></div><div class="service-sticky"><div class="service-picture" id="service-picture"></div><div class="service-count mono" id="service-count">[01 / 05]</div></div></section>
-<section id="tour" class="tour-entry padded"><span class="mono">[Explore S.A.C. / 360°]</span><h2>Step inside the space.</h2><p class="tour-demo-note">Interactive industrial space demonstration. Not a scan of S.A.C.</p><button class="tag" id="tour-launch" data-tour>Virtual tour ↗</button></section>
-<section id="news" class="news padded"><div class="news-head"><h2>News and stories</h2><a class="tag" href="detail.html?system=news">All news & stories ↗</a></div><div id="news-list"></div></section>
+<section id="about" class="split-copy padded"><h2 class="mono home-section-label">[About S.A.C. Assembly]</h2><div><h2>Based in Zrenjanin, Serbia, S.A.C. Assembly brings together manufacturing expertise, thoughtful engineering and made-to-measure solutions for the European market.</h2><a class="tag" href="detail.html?system=about">More about us</a></div></section>
+<section id="story" class="story"><div class="split-copy padded"><h2 class="mono home-section-label">Our story</h2><div><h2>A young manufacturing company with a clear focus: better systems, reliable partnerships and precision in every detail.</h2></div></div><div class="story-wrap"><div class="story-rail" id="story-rail"></div><div class="story-controls"><a class="tag" href="detail.html?system=story">View timeline</a><div class="story-dates" id="story-dates"></div><div class="arrows"><button data-story="-1" aria-label="Previous story">←</button><button data-story="1" aria-label="Next story">→</button></div></div></div></section>
+<section id="products" class="product-intro padded"><h2 class="mono home-section-label">[Systems by S.A.C.]</h2><h2>Discover our range of window coverings, insect protection and made-to-measure solutions for modern spaces.</h2><a class="tag" href="https://lazarmal.github.io/SAC-Assembly-Product-Studio/" target="_blank" rel="noopener">Open product studio ↗</a></section><section class="product-stack" id="product-stack" aria-label="Product families"></section>
+<section id="company" class="company-intro split-copy padded"><h2 class="mono home-section-label">[Other capabilities]</h2><div><h2>From the first component to the finished system, we bring the right people, materials and processes together.</h2></div></section><section class="services" id="services"><div class="service-list" id="service-list"></div><div class="service-sticky"><div class="service-picture" id="service-picture"></div><div class="service-count mono" id="service-count">[01 / 05]</div></div></section>
+
+<section id="news" class="news padded"><div class="news-head"><h2>News and Stories</h2><a class="tag" href="detail.html?system=news">All news & stories ↗</a></div><div id="news-list"></div></section>
 <section id="contact" class="contact-hero"><img data-img="36197104" alt="Warm sunlight filtering through Venetian blinds" loading="lazy" decoding="async"><div class="contact-wash"></div><div class="contact-content"><h2>Let's build what’s next.</h2><div><p>Explore our solutions, capabilities and the opportunities for your next project.</p><a class="tag light" href="mailto:office@s-assembly.com" data-enquire>Enquire now ↗</a></div></div></section>
-<footer><div class="footer-brand"><a class="brand" href="#top"><img class="official-brand-logo" src="assets/sac-logo.png" alt="S.A.C." width="1861" height="583"></a><span class="mono">Manufacturing / Serbia / Europe</span></div><div class="footer-main"><span class="mono">[Who we are]</span><h2>We are a European manufacturing partner specialising in made-to-measure window decoration, insect protection and shading solutions.</h2><a class="tag light" href="mailto:office@s-assembly.com" data-enquire>Work with us ↗</a><div class="footer-links"><div><a href="#products">Window coverings</a><a href="#products">Insect screens</a><a href="#company">Manufacturing</a><a href="#tour">Virtual tour</a></div><div><a href="#about">About S.A.C.</a><a href="#news">Newsroom</a><a href="https://lazarmal.github.io/SAC-Assembly-Product-Studio/">Product studio ↗</a><a href="#contact">Contact us</a></div></div><div class="footer-bottom mono"><span>© 2026 S.A.C. Assembly / Design study</span><a href="#top">Back to top ↑</a></div><p class="disclaimer">Illustrative photography and footage for design evaluation. Stock imagery and the demo tour do not show verified S.A.C. facilities or installations.</p></div></footer>
+<footer><div class="footer-brand"><a class="brand" href="#top"><img class="official-brand-logo" src="assets/sac-logo.png" alt="S.A.C." width="1861" height="583"></a><span class="mono">Manufacturing / Serbia / Europe</span></div><div class="footer-main"><span class="mono">[Who we are]</span><h2>We are a European manufacturing partner specialising in made-to-measure window decoration, insect protection and shading solutions.</h2><a class="tag light" href="mailto:office@s-assembly.com" data-enquire>Work with us ↗</a><div class="footer-links"><div><a href="detail.html?system=window-coverings">Window coverings</a><a href="detail.html?system=insect-screen-doors">Insect screens</a><a href="detail.html?system=manufacturing">Manufacturing</a><button type="button" data-tour class="home-footer-action">Virtual tour</button></div><div><a href="detail.html?system=about">About S.A.C.</a><a href="detail.html?system=news">Newsroom</a><a href="https://lazarmal.github.io/SAC-Assembly-Product-Studio/">Product studio ↗</a><a href="#contact">Contact us</a></div></div><div class="footer-bottom mono"><span>© 2026 S.A.C. Assembly / Design study</span><a href="#top">Back to top ↑</a></div><p class="disclaimer">Illustrative photography and footage for design evaluation. Stock imagery and the demo tour do not show verified S.A.C. facilities or installations.</p></div></footer>
 </main>
 <dialog id="film-dialog" class="overlay-dialog clean-film" aria-label="S.A.C. motion study"><button class="film-close" data-close="film-dialog" aria-label="Close video">×</button><div class="film-stage" id="film-stage"></div></dialog>
 <dialog id="detail-dialog" class="detail-dialog"><div class="dialog-top"><span class="mono" id="detail-label">[S.A.C. systems]</span><button data-close="detail-dialog" aria-label="Close">×</button></div><div id="detail-content"></div></dialog>
