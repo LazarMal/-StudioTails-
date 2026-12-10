@@ -54,7 +54,8 @@ if(key==='news'){
  return;
 }
 const partnerRoute=key==='partner-solutions',companyRoute=key==='systems'||key==='about';
-if(!collections[key]&&!items[key]&&!partnerRoute&&!companyRoute)return;
+const windowScreensRoute=key==='window-screens';
+if(!collections[key]&&!items[key]&&!partnerRoute&&!companyRoute&&!windowScreensRoute)return;
 window.SACCollections={rendered:true};
 const d=collections[key]||items[key],main=q('main.secondary'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const url=k=>'detail.html?system='+k;
@@ -239,6 +240,27 @@ function companyPage(){
  qa('.cp-hero img,.cp-team-photo img',main).forEach(im=>im.sizes='100vw');
 }
 
-if(companyRoute)companyPage();else if(partnerRoute)partnerPage();else if(collections[key])collection(d);else product(d);
-if(!partnerRoute&&!companyRoute)document.title='S.A.C. — '+d.title;window.SACMedia.bind(main);qa('.sac-col-cover img,.sac-col-gallery img,.sac-col-film-frame img',main).forEach(im=>im.sizes='(max-width: 700px) 100vw, 100vw');qa('.sac-col-rowphoto img',main).forEach(im=>im.sizes='(max-width: 700px) 22vw, 16vw');qa('.sac-col-experience-media img',main).forEach(im=>im.sizes='(max-width: 700px) 100vw, 57vw');qa('.sac-col-gallery',main).forEach(initRail);bindFilms(main);document.addEventListener('visibilitychange',syncFilms);reduce.addEventListener?.('change',syncFilms);new MutationObserver(syncFilms).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+
+/* V08.8a — Window screens / P017 Exterior Locations. Route-local composition. */
+function windowScreensPage(){
+ main.className='secondary sac-collection sac-p017';
+ const style=document.createElement('style');style.textContent=`
+ .sac-p017 .p017-options{padding-bottom:clamp(90px,10vw,180px)}
+ .sac-p017 .p017-option{display:grid;grid-template-columns:minmax(0,24%) minmax(0,1fr);gap:var(--col-g);padding:var(--col-g) 0;border-top:1px dotted var(--line);align-items:start}
+ .sac-p017 .p017-option h3{font-size:clamp(24px,2.2vw,42px);line-height:1.25;margin:0 0 20px;letter-spacing:-.035em}
+ .sac-p017 .p017-option p{font-size:16px;line-height:1.4;max-width:280px}
+ .sac-p017 .p017-option figure{height:clamp(290px,29vw,540px);overflow:hidden;margin:0}
+ .sac-p017 .p017-option img{width:100%;height:100%;object-fit:cover}
+ .sac-p017 .p017-option .tag{margin-top:24px}
+ @media(max-width:700px){.sac-p017 .p017-option{grid-template-columns:1fr;padding-block:24px;gap:20px}.sac-p017 .p017-option figure{height:65vw;min-height:220px}}
+ `;document.head.append(style);
+ const rows=[['Frame options','Discuss the opening, installation and required frame finish.','9040','materials-finishes'],['Insect mesh','Consider visibility, ventilation and insect protection for the intended opening.','38923','insect-screen-doors']];
+ const options=section('p017-options padded',rows.map(([t,c,id,route])=>'<article class="p017-option"><div><h3>'+t+'</h3><p>'+c+'</p><a class="tag" href="'+url(route)+'">Explore related systems ↗</a></div><figure>'+img(id,'Illustrative window or material context')+'</figure></article>').join(''));
+ main.replaceChildren(heading('Window screens','Discreet protection for the architecture around it.'),section('sac-col-cover',img('30710655','Illustrative window setting','fetchpriority="high"')+'<span class="sac-col-cover-note mono">Illustrative media</span>'),overview('Discover made-to-measure window screen solutions designed around the opening, with consideration for frame fit, mesh and everyday use.'),options);
+ document.title='S.A.C. — Window screens';
+ qa('.p017-option img',main).forEach(im=>im.sizes='(max-width: 700px) 100vw, 75vw');
+}
+
+if(windowScreensRoute)windowScreensPage();else if(companyRoute)companyPage();else if(partnerRoute)partnerPage();else if(collections[key])collection(d);else product(d);
+if(!partnerRoute&&!companyRoute&&!windowScreensRoute)document.title='S.A.C. — '+d.title;window.SACMedia.bind(main);qa('.sac-col-cover img,.sac-col-gallery img,.sac-col-film-frame img',main).forEach(im=>im.sizes='(max-width: 700px) 100vw, 100vw');qa('.sac-col-rowphoto img',main).forEach(im=>im.sizes='(max-width: 700px) 22vw, 16vw');qa('.sac-col-experience-media img',main).forEach(im=>im.sizes='(max-width: 700px) 100vw, 57vw');qa('.sac-col-gallery',main).forEach(initRail);bindFilms(main);document.addEventListener('visibilitychange',syncFilms);reduce.addEventListener?.('change',syncFilms);new MutationObserver(syncFilms).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
 })();
