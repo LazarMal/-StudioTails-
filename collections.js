@@ -62,8 +62,8 @@ if(key==='news'){
  return;
 }
 const partnerRoute=key==='partner-solutions',companyRoute=key==='systems'||key==='about';
-const windowScreensRoute=key==='window-screens',shadingRoute=key==='shading-solutions';
-if(!collections[key]&&!items[key]&&!partnerRoute&&!companyRoute&&!windowScreensRoute&&!shadingRoute)return;
+const windowScreensRoute=key==='window-screens',shadingRoute=key==='shading-solutions',materialsRoute=key==='materials-finishes';
+if(!collections[key]&&!items[key]&&!partnerRoute&&!companyRoute&&!windowScreensRoute&&!shadingRoute&&!materialsRoute)return;
 window.SACCollections={rendered:true};
 const d=collections[key]||items[key],main=q('main.secondary'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const url=k=>'detail.html?system='+k;
@@ -503,6 +503,93 @@ function shadingPage(){
  qa('.p023-wide img',main).forEach(im=>im.sizes='100vw');
 }
 
-if(shadingRoute)shadingPage();else if(windowScreensRoute)windowScreensPage();else if(companyRoute)companyPage();else if(partnerRoute)partnerPage();else if(collections[key])collection(d);else product(d);
-if(!partnerRoute&&!companyRoute&&!windowScreensRoute&&!shadingRoute)document.title='S.A.C. — '+d.title;window.SACMedia.bind(main);qa('.sac-col-cover img,.sac-col-gallery img,.sac-col-film-frame img',main).forEach(im=>im.sizes='(max-width: 700px) 100vw, 100vw');qa('.sac-col-rowphoto img',main).forEach(im=>im.sizes='(max-width: 700px) 22vw, 16vw');qa('.sac-col-experience-media img',main).forEach(im=>im.sizes='(max-width: 700px) 100vw, 57vw');qa('.sac-col-gallery',main).forEach(initRail);bindFilms(main);document.addEventListener('visibilitychange',syncFilms);reduce.addEventListener?.('change',syncFilms);new MutationObserver(syncFilms).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+
+/* V08.9d — P031 Sign Shop. Dedicated materials route.
+ * Desktop anchors from captured 1363px DOM: H1 692/304, Overview 20/1286,
+ * Gallery 20/1724, Details 20/2605, News 20/4858, CTA title 20/6161.
+ * Internal Details media placement is a provisional reconstruction; P031 has no usable screenshot.
+ */
+function materialsPage(){
+ main.className='secondary sac-collection sac-p031';
+ const style=document.createElement('style');style.textContent=`
+ .sac-p031{padding-top:0!important;--mat-g:clamp(14px,1.467vw,40px);--mat-h:clamp(30px,2.935vw,76px)}
+ .sac-p031 .padded{padding-inline:var(--mat-g)}
+ .sac-p031 .p031-heading{position:relative;height:clamp(270px,29.27vw,760px);padding-top:clamp(190px,22.3vw,580px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--mat-g);align-items:start}
+ .sac-p031 .p031-heading h1{grid-column:2;font-size:var(--mat-h);line-height:1.2;letter-spacing:-.045em;max-width:39.62vw;font-weight:400}
+ .sac-p031 .p031-heading a{position:absolute;right:var(--mat-g);top:clamp(190px,22.3vw,580px);font-size:20px}
+ .sac-p031 .sac-col-cover{height:auto;min-height:0;aspect-ratio:16/9;margin-inline:var(--mat-g)}
+ .sac-p031 .p031-intro{display:block;min-height:42.63vw;padding-top:10.49vw;padding-bottom:clamp(70px,8vw,180px)}
+ .sac-p031 .p031-intro h2{font:12px/1.3 var(--mono);letter-spacing:0}
+ .sac-p031 .p031-intro p{font-size:clamp(23px,2.2vw,56px);line-height:1.25;letter-spacing:-.035em;margin:clamp(18px,1.7vw,40px) 0 0;max-width:96%}
+ .sac-p031 .sac-col-gallery{min-height:64.64vw;padding-block:0 clamp(75px,9vw,210px)}
+ .sac-p031 .sac-col-sectionhead{align-items:center;gap:14px;padding-bottom:clamp(20px,2.05vw,45px)}
+ .sac-p031 .sac-col-sectionhead h2,.sac-p031 .p031-details>h2{font-size:var(--mat-h);line-height:1.2;letter-spacing:-.045em;font-weight:400}
+ .sac-p031 .sac-col-rail{gap:var(--mat-g)}
+ .sac-p031 .sac-col-rail figure{flex-basis:75%;height:clamp(300px,44.5vw,1100px)}
+ .sac-p031 .sac-col-rail figure.narrow{flex-basis:45%}
+ .sac-p031 .p031-details{min-height:165.3vw;padding-bottom:clamp(90px,11.5vw,260px)}
+ .sac-p031 .p031-details>h2{margin-bottom:clamp(32px,3.3vw,80px)}
+ .sac-p031 .p031-spec{margin:0;border-bottom:1px dotted var(--line)}
+ .sac-p031 .p031-spec-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--mat-g);border-top:1px dotted var(--line);padding:clamp(16px,1.47vw,40px) 0;align-items:start}
+ .sac-p031 .p031-spec-row dt,.sac-p031 .p031-spec-row dd{font:12px/1.5 var(--mono);text-transform:uppercase;margin:0}
+ .sac-p031 .p031-spec-row ul{margin:0;padding-left:15px;list-style:disc}
+ .sac-p031 .p031-spec-row a{display:inline-block;text-decoration:underline;text-underline-offset:3px}
+ .sac-p031 .p031-detail-media{margin:clamp(60px,10vw,220px) 0 0;aspect-ratio:1.82;overflow:hidden}
+ .sac-p031 .p031-detail-media img{width:100%;height:100%;object-fit:cover}
+ .sac-p031 .p031-news{min-height:95.6vw;padding-bottom:clamp(120px,14vw,320px)}
+ .sac-p031 .p031-news .sac-col-sectionhead{padding-bottom:clamp(45px,5.87vw,145px)}
+ .sac-p031 .p031-news-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--mat-g);min-height:clamp(140px,14.01vw,350px);padding:clamp(10px,.88vw,24px) 0;border-top:1px dotted var(--line);align-items:start}
+ .sac-p031 .p031-news-row:last-child{border-bottom:1px dotted var(--line)}
+ .sac-p031 .p031-news-row h3{font-size:clamp(18px,1.467vw,37px);line-height:1.25;letter-spacing:-.035em;font-weight:400}
+ .sac-p031 .p031-news-row figure{width:66%;aspect-ratio:1.38;justify-self:end;overflow:hidden;margin:0}
+ .sac-p031 .p031-news-row img{width:100%;height:100%;object-fit:cover}
+ .sac-p031 .p031-news-row:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+ .sac-p031 .sac-col-cta{height:clamp(530px,65vw,1400px);min-height:0}
+ @media(hover:hover) and (pointer:fine) and (min-width:701px){
+ .sac-p031 .p031-news-row figure{opacity:0;clip-path:inset(9%);transform:scale(.94);transition:opacity .22s,clip-path .38s,transform .38s}
+ .sac-p031 .p031-news-row:hover figure,.sac-p031 .p031-news-row:focus-visible figure{opacity:1;clip-path:inset(0);transform:none}
+ .sac-p031 .p031-news-row:hover,.sac-p031 .p031-news-row:focus-visible{background:#f1f0e6}
+ .sac-p031 .p031-news-row .mono{color:#99978e}.sac-p031 .p031-news-row:hover .mono,.sac-p031 .p031-news-row:focus-visible .mono{color:var(--ink)}
+ }
+ @media(max-width:700px){
+ .sac-p031 .p031-heading{height:240px;padding-top:145px;grid-template-columns:1fr}.sac-p031 .p031-heading h1{grid-column:1;max-width:calc(100% - 28px)}.sac-p031 .p031-heading a{top:145px}
+ .sac-p031 .sac-col-cover{height:60svh;aspect-ratio:auto}
+ .sac-p031 .p031-intro,.sac-p031 .sac-col-gallery,.sac-p031 .p031-details,.sac-p031 .p031-news{min-height:0}
+ .sac-p031 .p031-intro{padding-block:65px 90px}.sac-p031 .sac-col-gallery{padding-bottom:90px}
+ .sac-p031 .sac-col-rail figure{flex-basis:86%;height:68vw;min-height:240px}.sac-p031 .sac-col-rail figure.narrow{flex-basis:60%}
+ .sac-p031 .p031-spec-row{grid-template-columns:1fr;gap:12px}
+ .sac-p031 .p031-detail-media{aspect-ratio:4/3;margin-top:60px}.sac-p031 .p031-details{padding-bottom:85px}
+ .sac-p031 .p031-news-row{grid-template-columns:minmax(0,1fr) 30%;min-height:0;gap:12px;padding-block:18px}.sac-p031 .p031-news-row>span:nth-child(2){display:none}.sac-p031 .p031-news-row h3{grid-column:1;grid-row:2}.sac-p031 .p031-news-row figure{width:100%;grid-column:2;grid-row:1/3;aspect-ratio:1}
+ .sac-p031 .sac-col-cta{height:75svh;min-height:420px}
+ }
+ @media(prefers-reduced-motion:reduce){.sac-p031 .p031-news-row figure{transition:none}}
+ `;document.head.append(style);
+ const head=section('p031-heading padded','<h1>Materials &amp; finishes</h1><a href="#collection-overview" aria-label="Scroll to overview">↓</a>');
+ const cover=section('sac-col-cover',film('window-coverings')+'<span class="sac-col-cover-note mono">Illustrative media</span>');
+ const intro=section('sac-col-overview p031-intro padded','<h2>[Overview]</h2><p>Explore the relationship between material, light, texture and finish.</p><p>Discuss the appropriate textiles, components, colour and surface options for your made-to-measure window covering or insect protection project with S.A.C.</p>');intro.id='collection-overview';
+ const galleryIds=['35127','24793','35144','35131','24740','24735','24784','24749','24779','24773','24770','24775','24786','35147'];
+ const gallerySection=gallery(galleryIds);
+ const materialRows=[
+ ['Materials',['Textiles and fabric selection','Insect mesh requirements','Profiles and components']],
+ ['Colour families',['Colour selection','Surface and texture studies','Confirm available finishes for your system']],
+ ['Finish options',['Light transmission and privacy','Frame and profile finishes','Project-specific requirements']]
+ ];
+ const details=section('p031-details padded','<h2>Details</h2><dl class="p031-spec">'+materialRows.map(([t,ls])=>'<div class="p031-spec-row"><dt>'+t+'</dt><dd><ul>'+ls.map(v=>'<li>'+v+'</li>').join('')+'</ul></dd></div>').join('')+'<div class="p031-spec-row"><dt>Material library</dt><dd><a href="https://lazarmal.github.io/3Knights/materials.html?direction=neutral" target="_blank" rel="noopener noreferrer">Explore material library ↗</a></dd></div></dl><figure class="p031-detail-media">'+img('35109','Illustrative fabric, wood and stone samples')+'</figure><figure class="p031-detail-media">'+img('24820','Illustrative textile swatches')+'</figure>');
+ const storiesData=[
+ ['Original insect screen door production begins in Serbia','Company news','7857523','https://www.keje.nl/en/inspiration-and-advice/keje-commences-production-of-original-insect-screen-doors-in-serbia','02.10.2025'],
+ ['A closer look at made-to-measure insect screens','Product focus','13872621','insect-screen-doors'],
+ ['The relationship between light, material and space','Design perspective','29973444','shading-solutions'],
+ ['From materials to finished systems','Manufacturing','24742','manufacturing'],
+ ['Precision in component design','Engineering','5584052','engineering-development']
+ ];
+ const news=section('p031-news padded','<div class="sac-col-sectionhead"><h2>News and Stories</h2></div>'+storiesData.map(([t,c,id,r,date])=>{const external=r.startsWith('https://');return '<a class="p031-news-row" href="'+(external?r:url(r))+'"'+(external?' target="_blank" rel="noopener noreferrer"':'')+'><span class="mono">'+(date||'Explore')+'</span><span class="mono">'+c+'</span><h3>'+t+'</h3><figure>'+img(id,'Illustrative editorial image')+'</figure></a>';}).join(''));
+ const end=cta('35125');q('h2',end).textContent='Consider every detail.';q('p',end).textContent='Discuss materials, colours and finishes for your next project.';
+ main.replaceChildren(head,cover,intro,gallerySection,details,news,end);
+ document.title='S.A.C. — Materials & finishes';
+ qa('.p031-news-row img',main).forEach(im=>im.sizes='(max-width: 700px) 30vw, 16vw');
+ qa('.p031-detail-media img',main).forEach(im=>im.sizes='100vw');
+}
+
+if(materialsRoute)materialsPage();else if(shadingRoute)shadingPage();else if(windowScreensRoute)windowScreensPage();else if(companyRoute)companyPage();else if(partnerRoute)partnerPage();else if(collections[key])collection(d);else product(d);
+if(!partnerRoute&&!companyRoute&&!windowScreensRoute&&!shadingRoute&&!materialsRoute)document.title='S.A.C. — '+d.title;window.SACMedia.bind(main);qa('.sac-col-cover img,.sac-col-gallery img,.sac-col-film-frame img',main).forEach(im=>im.sizes='(max-width: 700px) 100vw, 100vw');qa('.sac-col-rowphoto img',main).forEach(im=>im.sizes='(max-width: 700px) 22vw, 16vw');qa('.sac-col-experience-media img',main).forEach(im=>im.sizes='(max-width: 700px) 100vw, 57vw');qa('.sac-col-gallery',main).forEach(initRail);bindFilms(main);document.addEventListener('visibilitychange',syncFilms);reduce.addEventListener?.('change',syncFilms);new MutationObserver(syncFilms).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
 })();
