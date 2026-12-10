@@ -4,11 +4,11 @@ function bindImages(root=document){window.SACMedia.bind(root)}
 const photo=(n,alt='',lazy=true)=>`<img data-img="${n}" alt="${alt}" ${lazy?'loading="lazy" decoding="async"':'fetchpriority="high"'}>`;
 const stories=[{date:'2024',title:'A new beginning',text:'S.A.C. Assembly was established in Serbia with a focus on made-to-measure systems and European manufacturing partnerships.',img:'9618131'},{date:'2025',title:'Production in motion',text:'Original pleated insect screen door production began in Serbia, strengthening the partnership with KeJe.',img:'press-work'},{date:'Today',title:'Building what’s next',text:'A continued focus on window coverings, insect protection, engineering and flexible manufacturing.',img:'35125'}];
 function openDialog(id){const d=$('#'+id);if(!d.open)d.showModal()}
-const heroShots=["hero-poster","34558615","38917"];const motionShots=["35649562","35131","34538313","24735","2372","light-detail"];
+const heroShots=["hero-poster"];const motionShots=["35649562","35131","34538313","24735","2372","light-detail"];
 function makeFrames(el,shots){el.innerHTML=shots.map((n,i)=>`<div class="hero-frame ${i===0?'active':''}">${photo(n,'Conceptual architecture',i!==0)}</div>`).join('');bindImages(el)}
-makeFrames($('#hero-frames'),heroShots);makeFrames($('#film-stage'),motionShots);let heroI=0,filmI=0,filmPaused=false,filmTimer=null;
+makeFrames($('#hero-frames'),heroShots);makeFrames($('#film-stage'),motionShots);let filmI=0,filmTimer=null;
 function setFrame(el,i){$$('.hero-frame',el).forEach((f,j)=>f.classList.toggle('active',j===i))}
-setInterval(()=>{if($('#hero-frames video.ready')||window.scrollY>innerHeight||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;heroI=(heroI+1)%heroShots.length;setFrame($('#hero-frames'),heroI);$('#hero-count').textContent=String(heroI+1).padStart(2,'0')},4300);
+// P009 contains a single native looping hero video. Keep one static poster if video is unavailable.
 // Main film: continuous two-clip architectural motion loop. Only the dialog close button remains.
 const filmVideo=document.createElement('video');filmVideo.playsInline=true;filmVideo.defaultMuted=true;filmVideo.muted=true;filmVideo.controls=false;filmVideo.disablePictureInPicture=true;filmVideo.disableRemotePlayback=true;filmVideo.preload='none';filmVideo.hidden=true;$('#film-stage').append(filmVideo);const playlist=['hero','window-coverings'];let filmClip=0,filmFailures=0;
 function stillSequence(){filmVideo.hidden=true;clearInterval(filmTimer);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;filmTimer=setInterval(()=>{if(document.hidden)return;filmI=(filmI+1)%motionShots.length;setFrame($('#film-stage'),filmI)},4200);}
@@ -16,10 +16,10 @@ function nextFilm(){if(!$('#film-dialog').open)return;filmVideo.src='assets/'+pl
 filmVideo.addEventListener('canplay',()=>{if(!$('#film-dialog').open||document.hidden)return;filmVideo.play().then(()=>{filmVideo.hidden=false;clearInterval(filmTimer);}).catch(()=>{});});
 filmVideo.addEventListener('error',()=>{if(!$('#film-dialog').open)return;filmFailures++;if(filmFailures<playlist.length){filmClip=(filmClip+1)%playlist.length;nextFilm()}else stillSequence()});
 filmVideo.addEventListener('ended',()=>{filmClip=(filmClip+1)%playlist.length;nextFilm()});
-$('#play-film').onclick=()=>{filmI=0;filmClip=0;filmFailures=0;setFrame($('#film-stage'),0);openDialog('film-dialog');$('#hero-frames video')?.pause();refreshMotion();stillSequence();nextFilm()};
-$('#film-dialog').addEventListener('close',()=>{clearInterval(filmTimer);filmVideo.pause();filmVideo.hidden=true;filmVideo.removeAttribute('src');filmVideo.load();const hv=$('#hero-frames video.ready');if(hv&&window.scrollY<innerHeight&&!document.hidden)hv.play().catch(()=>{});refreshMotion()});
+$('#play-film').onclick=()=>{filmI=0;filmClip=0;filmFailures=0;setFrame($('#film-stage'),0);openDialog('film-dialog');syncHero();stillSequence();nextFilm()};
+$('#film-dialog').addEventListener('close',()=>{clearInterval(filmTimer);filmVideo.pause();filmVideo.hidden=true;filmVideo.removeAttribute('src');filmVideo.load();syncHero()});
 document.addEventListener('visibilitychange',()=>{if(!$('#film-dialog').open)return;if(document.hidden)filmVideo.pause();else if(filmVideo.readyState>=2)filmVideo.play().catch(()=>{});});
-const rail=$('#story-rail');rail.innerHTML=stories.map(s=>`<article class="story-card">${photo(s.img,s.title,false)}<div class="story-text"><h3>${s.title}</h3><p>${s.text}</p></div></article>`).join('');$('#story-dates').innerHTML=stories.map((s,i)=>`<button data-date="${i}" class="${i===0?'active':''}">${s.date}</button>`).join('');let storyI=0,drag=null;const cards=$$('.story-card'),reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');rail.tabIndex=0;rail.setAttribute('aria-label','Company timeline. Use arrow keys or drag to explore.');
+const rail=$('#story-rail');rail.innerHTML=stories.map(s=>`<article class="story-card">${photo(s.img,s.title,true)}<div class="story-text"><h3>${s.title}</h3><p>${s.text}</p></div></article>`).join('');$('#story-dates').innerHTML=stories.map((s,i)=>`<button data-date="${i}" class="${i===0?'active':''}">${s.date}</button>`).join('');let storyI=0,drag=null;const cards=$$('.story-card'),reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');rail.tabIndex=0;rail.setAttribute('aria-label','Company timeline. Use arrow keys or drag to explore.');
 // Free pixel-for-pixel mouse drag. No snap on release, native touch momentum.
 let railFrame=0;const clampStory=x=>Math.max(0,Math.min(maxStoryScroll(),x));
 function maxStoryScroll(){return Math.max(0,rail.scrollWidth-rail.clientWidth)}
@@ -28,26 +28,109 @@ function nearestStory(){return cards.reduce((best,c,i)=>Math.abs(cardTarget(i)-r
 function syncStory(){railFrame=0;storyI=nearestStory();$$('[data-date]').forEach((b,j)=>{b.classList.toggle('active',storyI===j);b.setAttribute('aria-current',String(storyI===j))});$$('[data-story]').forEach(b=>b.disabled=+b.dataset.story<0?rail.scrollLeft<=2:rail.scrollLeft>=maxStoryScroll()-2)}
 function moveStory(i){i=Math.max(0,Math.min(cards.length-1,i));rail.scrollTo({left:cardTarget(i),behavior:reducedMotion.matches?'instant':'smooth'});}
 rail.addEventListener('scroll',()=>{if(!railFrame)railFrame=requestAnimationFrame(syncStory)},{passive:true});
-$$('[data-story]').forEach(b=>b.onclick=()=>moveStory(storyI+(+b.dataset.story)));$$('[data-date]').forEach(b=>b.onclick=()=>moveStory(+b.dataset.date));
-rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();moveStory(storyI+(e.key==='ArrowRight'?1:-1))}});
-rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;e.preventDefault();rail.scrollTo({left:rail.scrollLeft,behavior:'instant'});drag={x:e.clientX,left:rail.scrollLeft,id:e.pointerId};rail.classList.add('dragging');rail.setPointerCapture(e.pointerId);});
+$('[data-story]').forEach(b=>b.onclick=()=>moveStory(nearestStory()+(+b.dataset.story)));$$('[data-date]').forEach(b=>b.onclick=()=>moveStory(+b.dataset.date));
+rail.addEventListener('keydown',e=>{if(e.target!==rail)return;if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();moveStory(e.key==='Home'?0:e.key==='End'?cards.length-1:nearestStory()+(e.key==='ArrowRight'?1:-1))}});
+rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||maxStoryScroll()<1)return;e.preventDefault();rail.scrollTo({left:rail.scrollLeft,behavior:'instant'});drag={x:e.clientX,left:rail.scrollLeft,id:e.pointerId};rail.classList.add('dragging');rail.setPointerCapture(e.pointerId);});
 rail.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;e.preventDefault();rail.scrollLeft=clampStory(drag.left+drag.x-e.clientX);});
-function endDrag(e){if(!drag||e.pointerId!==drag.id)return;drag=null;rail.classList.remove('dragging');syncStory();}
+function endDrag(e){if(!drag||(e&&'pointerId'in e&&e.pointerId!==drag.id))return;const id=drag.id;drag=null;rail.classList.remove('dragging');if(rail.hasPointerCapture(id))rail.releasePointerCapture(id);syncStory();}
 for(const n of ['pointerup','pointercancel','lostpointercapture'])rail.addEventListener(n,endDrag);
-rail.addEventListener('dragstart',e=>e.preventDefault());window.addEventListener('blur',()=>{drag=null;rail.classList.remove('dragging')});window.addEventListener('resize',syncStory);syncStory();
-function motionMarkup(name){return name?`<video class="section-video" data-video="${name}" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>`:''}
-$('#product-stack').innerHTML=products.map((o,i)=>`<article class="product-panel"><div class="product-head"><div><span class="mono">[0${i+1}]</span><h3>${o.title}</h3></div><p>${o.text}</p><a class="view" href="${o.url||'detail.html?system='+slugOf(o)}">View</a></div><div class="product-media">${photo(o.img,o.title)}${motionMarkup(o.video)}</div></article>`).join('');
+rail.addEventListener('dragstart',e=>e.preventDefault());window.addEventListener('blur',endDrag);window.addEventListener('resize',syncStory,{passive:true});new ResizeObserver(syncStory).observe(rail);syncStory();
+// P009 product-family media are still images. Product videos remain available on their own routes.
+$('#product-stack').innerHTML=products.map((o,i)=>`<article class="product-panel"><div class="product-head"><div><span class="mono">[0${i+1}]</span><h3>${o.title}</h3></div><p>${o.text}</p><a class="view" href="${o.url||'detail.html?system='+slugOf(o)}">View</a></div><div class="product-media">${photo(o.img,o.title)}</div></article>`).join('');
 $('#service-list').innerHTML=services.map((o,i)=>`<article class="service-row ${i===0?'active':''}" data-service="${i}"><span class="mono">[0${i+1}]</span><h3>${o.title}</h3><p>${o.text}</p><a class="view" href="${o.url||'detail.html?system='+slugOf(o)}">View</a>${`<div class="mobile-service-media">${photo(o.img,o.title).replace('<img','<img class="mobile-service-image"')}</div>`}</article>`).join('');$('#service-picture').innerHTML=services.map((o,i)=>`<div class="service-layer ${i===0?'active':''}">${photo(o.img,o.title,false)}</div>`).join('');
-$('#news-list').innerHTML=news.map(o=>`<${o.url?'a':'button'} class="news-row" ${o.url?`href="${o.url}" target="_blank" rel="noopener"`:`data-detail="${idOf(o.detail)}" style="width:100%;text-align:left"`}><span class="news-label">${o.date}</span><span class="news-label news-time">${o.type}</span><h3>${o.title}</h3>${photo(o.img,o.title)}</${o.url?'a':'button'}>`).join('');
+$('#news-list').innerHTML=news.slice(0,5).map(o=>`<${o.url?'a':'button'} class="news-row" ${o.url?`href="${o.url}" target="_blank" rel="noopener"`:`data-detail="${idOf(o.detail)}" style="width:100%;text-align:left"`}><span class="news-label">${o.date}</span><span class="news-label news-time">${o.type}</span><h3>${o.title}</h3>${photo(o.img,o.title)}</${o.url?'a':'button'}>`).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-detail]');if(b)detail(registry[+b.dataset.detail]);});
-let revealTimer;function setService(idx){if(idx===serviceI)return;const layers=$$('#service-picture .service-layer'),prev=serviceI;serviceI=idx;clearTimeout(revealTimer);rows.forEach((r,i)=>r.classList.toggle('active',i===idx));layers.forEach((l,i)=>{l.classList.toggle('previous',i===prev&&prev!==idx);l.classList.toggle('active',i===idx);});if(prev>=0&&!reducedMotion.matches){const l=layers[idx];l.classList.remove('active');void l.offsetWidth;l.classList.add('active');}revealTimer=setTimeout(()=>layers.forEach(l=>l.classList.remove('previous')),720);$('#service-count').textContent=`[${String(idx+1).padStart(2,'0')} / ${String(rows.length).padStart(2,'0')}]`;}
-let ticking=false,serviceI=-1;const panels=$$('.product-panel'),rows=$$('.service-row');function scrollUpdate(){ticking=false;if(innerWidth>650){panels.forEach((p,i)=>{const next=panels[i+1];const f=next?Math.max(0,Math.min(.7,1-next.getBoundingClientRect().top/innerHeight))*.65:0;p.style.setProperty('--fade',f)});let idx=0;rows.forEach((r,i)=>{if(r.getBoundingClientRect().top<innerHeight*.52)idx=i});setService(idx)}}
-window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(scrollUpdate)}},{passive:true});window.addEventListener('resize',scrollUpdate,{passive:true});bindImages();scrollUpdate();rows.forEach((r,i)=>{r.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&innerWidth>800)setService(i)});r.addEventListener('focusin',()=>{if(innerWidth>800)setService(i)});});
+// V08.11b — a single scroll-driven state for the sticky capability media.
+const panels=$$('.product-panel'),rows=$$('.service-row'),layers=$$('#service-picture .service-layer');
+const desktopMotion=matchMedia('(min-width:801px) and (prefers-reduced-motion:no-preference)');
+let revealTimer=0,serviceI=-1,ticking=false;
+function setService(idx){
+ if(idx===serviceI||!layers[idx])return;
+ const previous=serviceI;serviceI=idx;clearTimeout(revealTimer);
+ rows.forEach((r,i)=>r.classList.toggle('active',i===idx));
+ layers.forEach((layer,i)=>{
+  layer.classList.toggle('previous',desktopMotion.matches&&i===previous&&previous!==idx);
+  layer.classList.toggle('active',i===idx);
+ });
+ revealTimer=setTimeout(()=>layers.forEach(l=>l.classList.remove('previous')),720);
+ $('#service-count').textContent=`[${String(idx+1).padStart(2,'0')} / ${String(rows.length).padStart(2,'0')}]`;
+}
+function scrollUpdate(){
+ ticking=false;
+ if(!rows.length)return;
+ const edge=innerHeight*.52;
+ let idx=0;
+ for(let i=0;i<rows.length;i++){if(rows[i].getBoundingClientRect().top<=edge)idx=i;}
+ setService(idx);
+}
+function queueScroll(){if(!ticking){ticking=true;requestAnimationFrame(scrollUpdate);}}
+window.addEventListener('scroll',queueScroll,{passive:true});
+window.addEventListener('resize',queueScroll,{passive:true});
+desktopMotion.addEventListener?.('change',()=>{layers.forEach(l=>l.classList.remove('previous'));queueScroll();});
+rows.forEach((row,i)=>row.addEventListener('focusin',()=>setService(i)));
+bindImages();scrollUpdate();
+$$('.story-card img').forEach(im=>im.sizes='(max-width:800px) 87vw, 75vw');
+$$('.product-media img').forEach(im=>im.sizes='100vw');
+$$('.service-layer img').forEach(im=>im.sizes='50vw');
+$$('.mobile-service-media img').forEach(im=>im.sizes='100vw');
+$$('#news-list img').forEach(im=>im.sizes='(max-width:800px) 105px, 16vw');
 
+// P009: one muted, control-free hero video. All play/pause decisions use one state.
+const heroVideo=document.createElement('video');
+heroVideo.className='hero-video';heroVideo.muted=true;heroVideo.defaultMuted=true;
+heroVideo.loop=true;heroVideo.playsInline=true;heroVideo.controls=false;
+heroVideo.disablePictureInPicture=true;heroVideo.disableRemotePlayback=true;
+heroVideo.preload='none';heroVideo.poster='assets/hero-poster.webp';
+heroVideo.setAttribute('aria-hidden','true');
+$('#hero-frames').append(heroVideo);
+let heroVisible=false,heroFailed=false,heroPlayingRequest=false;
+function heroAllowed(){
+ return heroVisible&&!heroFailed&&!document.hidden&&!document.querySelector('dialog[open]')&&!reducedMotion.matches&&!navigator.connection?.saveData;
+}
+function syncHero(){
+ if(!heroAllowed()){heroVideo.pause();return;}
+ if(!heroVideo.getAttribute('src'))heroVideo.src='assets/hero.mp4';
+ if(!heroVideo.paused||heroPlayingRequest)return;
+ heroPlayingRequest=true;
+ heroVideo.play().then(()=>{if(!heroAllowed())heroVideo.pause();}).catch(()=>{}).finally(()=>{heroPlayingRequest=false;});
+}
+function failHero(){
+ if(heroFailed)return;heroFailed=true;heroVideo.pause();heroVideo.classList.remove('ready');
+ heroVideo.removeAttribute('src');heroVideo.load();
+}
+heroVideo.addEventListener('loadedmetadata',()=>{
+ if(heroVideo.videoWidth<1280||heroVideo.videoHeight<720)failHero();
+});
+heroVideo.addEventListener('playing',()=>{
+ if(heroAllowed())heroVideo.classList.add('ready');else heroVideo.pause();
+});
+heroVideo.addEventListener('error',failHero);
+const heroObserver=new IntersectionObserver(([entry])=>{heroVisible=entry.isIntersecting&&entry.intersectionRatio>.05;syncHero();},{threshold:[0,.05,.1]});
+heroObserver.observe($('#hero'));
+document.addEventListener('visibilitychange',syncHero);
+reducedMotion.addEventListener?.('change',syncHero);
+navigator.connection?.addEventListener?.('change',syncHero);
+new MutationObserver(syncHero).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+window.addEventListener('pageshow',syncHero);
 
-// Drop approved native video into assets/hero.mp4 and assets/film.mp4 to replace still-image motion.
-{const v=document.createElement('video');v.className='hero-video';v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.controls=false;v.disablePictureInPicture=true;v.disableRemotePlayback=true;v.preload='metadata';v.src='assets/hero.mp4';v.poster='assets/hero-poster.webp';v.addEventListener('canplay',()=>{if(v.videoWidth<1280||v.videoHeight<720){v.remove();return}if(!navigator.connection?.saveData&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.hidden&&window.scrollY<innerHeight&&!document.querySelector('dialog[open]')){v.play().then(()=>{v.classList.add('ready');$('.hero-index').hidden=true}).catch(()=>{})}},{once:true});v.addEventListener('error',()=>v.remove(),{once:true});$('#hero-frames').append(v);new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)v.pause();else if(!document.hidden&&!document.querySelector('dialog[open]')&&!navigator.connection?.saveData&&!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().then(()=>{v.classList.add('ready');$('.hero-index').hidden=true}).catch(()=>{})},{threshold:.05}).observe($('#hero'));document.addEventListener('visibilitychange',()=>{if(document.hidden)v.pause();else if(v.classList.contains('ready')&&window.scrollY<innerHeight)v.play().catch(()=>{})});}
-
-// Native section footage; never load all clips at once. Poster remains if asset absent or reduced motion enabled.
-function refreshMotion(){document.querySelectorAll('video[data-video]').forEach(v=>{const r=v.getBoundingClientRect(),layer=v.closest('.service-layer'),visible=r.bottom>0&&r.top<innerHeight&&r.width>0&&(!layer||layer.classList.contains('active'))&&!document.hidden&&!document.querySelector('dialog[open]')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData;if(!visible){v.pause();return}if(v.dataset.failed)return;if(!v.getAttribute('src'))v.src='assets/'+v.dataset.video+'.mp4';if(v.readyState>=2)v.play().catch(()=>{});});}
-const motionObserver=new IntersectionObserver(refreshMotion,{threshold:.08});document.querySelectorAll('video[data-video]').forEach(v=>{v.addEventListener('loadedmetadata',()=>{if(Math.max(v.videoWidth,v.videoHeight)<1280||Math.min(v.videoWidth,v.videoHeight)<720){v.dataset.failed='1';v.removeAttribute('src');v.load();return}refreshMotion()});v.addEventListener('playing',()=>v.classList.add('ready'));v.addEventListener('error',()=>{v.dataset.failed='1';v.classList.remove('ready')});v.addEventListener('canplay',refreshMotion);motionObserver.observe(v);});document.addEventListener('visibilitychange',refreshMotion);
+// Keep the previous layout and eliminate only extra home motion / clipping.
+const homeMotionStyle=document.createElement('style');
+homeMotionStyle.textContent=`
+/* V08.11b — P009 motion, scoped to homepage */
+#top #hero-frames .hero-frame img{transform:none;transition:none}
+#top .product-media:after{display:none}
+#top .story-rail{scroll-snap-type:none!important;overscroll-behavior-x:contain}
+#top .story-rail:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+@media(min-width:801px) and (prefers-reduced-motion:no-preference){
+ #top .product-panel:not(:last-child){position:sticky;top:min(0px,calc(100svh - 56.27vw))}
+ #top .product-panel:last-child{position:relative;top:auto}
+}
+@media(max-width:800px),(prefers-reduced-motion:reduce){
+ #top .product-panel{position:relative;top:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ #top .service-sticky .service-layer{animation:none!important;transition:none!important}
+}
+`;
+document.head.append(homeMotionStyle);
