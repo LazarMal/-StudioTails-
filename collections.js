@@ -15,6 +15,44 @@ const collections={
  'window-coverings':{title:'Window coverings',sub:'Considered systems for light, privacy and everyday comfort.',video:'window-coverings',poster:'window-coverings-poster',intro:'Discover window covering systems that bring together considered materials, dependable engineering and the way daylight moves through a space. Explore the product families below and find the right approach for your opening.',list:['venetian-blinds','pleated-blinds','roller-blinds']},
  'insect-screen-doors':{title:'Insect screen doors',sub:'Made-to-measure insect protection for a connection to the outdoors.',video:'manufacturing',poster:'35361404',intro:'Our insect screen systems are designed around the opening and the way people move between inside and outside. Explore inset and surface-mounted pleated door configurations, and discuss the requirements of your project.',list:['idd-single','idd-double','odd-single','odd-double'],gallery:['38918','35147','9040','38923','12513489','35361404','13872621','30710655','35130','34558615','36397942','35131','35649562','35109','24809'],screens:true}
 };
+/* V08.7a — P007 Newsroom: dedicated editorial grid, isolated from existing routes. */
+if(key==='news'){
+ const main=q('main.secondary');
+ const entries=[
+ ['Original insect screen door production begins in Serbia','Company news','7857523','https://www.keje.nl/en/inspiration-and-advice/keje-commences-production-of-original-insect-screen-doors-in-serbia','02.10.2025'],
+ ['A closer look at made-to-measure insect screens','Product focus','13872621','insect-screen-doors'],
+ ['The relationship between light, material and space','Design perspective','29973444','materials-finishes'],
+ ['From materials to finished systems','Manufacturing','24742','manufacturing'],
+ ['Precision in component design','Engineering','5584052','engineering-development'],
+ ['Coordinating production and delivery','Partnerships','9594430','partner-solutions'],
+ ['Discreet window protection','Product focus','30710655','window-screens']
+ ];
+ const css=document.createElement('style');css.textContent=`
+ .secondary.sac-p007{padding-top:0!important;margin-top:0!important;--news-g:clamp(14px,1.467vw,30px)}
+ .sac-p007 .p007-head{height:clamp(300px,42vw,800px);padding:clamp(155px,17.6vw,335px) var(--news-g) 0}
+ .sac-p007 .p007-head h1{font-size:clamp(48px,6.235vw,120px);line-height:1;font-weight:400;letter-spacing:-.055em;margin:0}
+ .sac-p007 .p007-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(55px,5.6vw,108px) var(--news-g);padding:0 var(--news-g) clamp(100px,12vw,230px)}
+ .sac-p007 .p007-card{display:block;min-width:0;color:inherit;text-decoration:none}
+ .sac-p007 .p007-card:first-child{grid-column:2}
+ .sac-p007 .p007-image{aspect-ratio:1.49;overflow:hidden;background:#e6e3d9}
+ .sac-p007 .p007-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.65,.3,1)}
+ .sac-p007 .p007-meta{display:flex;justify-content:space-between;gap:12px;padding:14px 0 10px;font:12px/1.3 var(--mono)}
+ .sac-p007 .p007-card h2{font-size:clamp(18px,1.467vw,28px);line-height:1.25;font-weight:400;letter-spacing:-.025em;margin:0}
+ @media(hover:hover){.sac-p007 .p007-card:hover img{transform:scale(1.035)}}
+ .sac-p007 .p007-card:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+ @media(max-width:700px){.sac-p007 .p007-head{height:300px;padding-top:155px}.sac-p007 .p007-grid{grid-template-columns:1fr;gap:44px;padding-bottom:90px}.sac-p007 .p007-card:first-child{grid-column:1}}
+ @media(prefers-reduced-motion:reduce){.sac-p007 .p007-image img{transition:none}}
+ `;document.head.append(css);
+ main.className='secondary sac-p007';
+ main.innerHTML='<section class="p007-head"><h1>News and stories</h1></section><section class="p007-grid" aria-label="News and stories">'+entries.map(([title,type,id,route,date])=>{
+ const external=route.startsWith('https://');
+ return '<a class="p007-card" href="'+(external?route:'detail.html?system='+route)+'"'+(external?' target="_blank" rel="noopener noreferrer"':'')+'><div class="p007-image"><img data-img="'+id+'" alt="" loading="lazy" decoding="async"></div><div class="p007-meta"><span>'+type+'</span><span>'+(date||'Explore')+' ↗</span></div><h2>'+title+'</h2></a>';
+ }).join('')+'</section>';
+ document.title='S.A.C. — News and stories';
+ window.SACCollections={rendered:true};window.SACMedia.bind(main);
+ qa('.p007-image img',main).forEach(im=>im.sizes='(max-width: 700px) 100vw, 48vw');
+ return;
+}
 const partnerRoute=key==='partner-solutions';
 if(!collections[key]&&!items[key]&&!partnerRoute)return;
 window.SACCollections={rendered:true};
