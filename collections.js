@@ -15,7 +15,9 @@ const collections={
  'window-coverings':{title:'Window coverings',sub:'Considered systems for light, privacy and everyday comfort.',video:'window-coverings',poster:'window-coverings-poster',intro:'Discover window covering systems that bring together considered materials, dependable engineering and the way daylight moves through a space. Explore the product families below and find the right approach for your opening.',list:['venetian-blinds','pleated-blinds','roller-blinds']},
  'insect-screen-doors':{title:'Insect screen doors',sub:'Made-to-measure insect protection for a connection to the outdoors.',video:'manufacturing',poster:'35361404',intro:'Our insect screen systems are designed around the opening and the way people move between inside and outside. Explore inset and surface-mounted pleated door configurations, and discuss the requirements of your project.',list:['idd-single','idd-double','odd-single','odd-double'],gallery:['38918','35147','9040','38923','12513489','35361404','13872621','30710655','35130','34558615','36397942','35131','35649562','35109','24809'],screens:true}
 };
-/* V08.7a — P007 Newsroom: dedicated editorial grid, isolated from existing routes. */
+/* V08.9c — P007 Newsroom: full-width feature, two paired rows, full-width feature, final left card.
+ * Geometry follows the captured 1363px FOX layout; article content and imagery remain S.A.C.
+ */
 if(key==='news'){
  const main=q('main.secondary');
  const entries=[
@@ -28,29 +30,35 @@ if(key==='news'){
  ['Discreet window protection','Product focus','30710655','window-screens']
  ];
  const css=document.createElement('style');css.textContent=`
- .secondary.sac-p007{padding-top:0!important;margin-top:0!important;--news-g:clamp(14px,1.467vw,30px)}
- .sac-p007 .p007-head{height:clamp(300px,42vw,800px);padding:clamp(155px,17.6vw,335px) var(--news-g) 0}
- .sac-p007 .p007-head h1{font-size:clamp(48px,6.235vw,120px);line-height:1;font-weight:400;letter-spacing:-.055em;margin:0}
- .sac-p007 .p007-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(55px,5.6vw,108px) var(--news-g);padding:0 var(--news-g) clamp(100px,12vw,230px)}
- .sac-p007 .p007-card{display:block;min-width:0;color:inherit;text-decoration:none}
- .sac-p007 .p007-card:first-child{grid-column:2}
- .sac-p007 .p007-image{aspect-ratio:1.49;overflow:hidden;background:#e6e3d9}
+ .secondary.sac-p007{padding-top:0!important;margin-top:0!important;--news-g:clamp(14px,1.467vw,40px);--news-gap:clamp(60px,7.33vw,210px)}
+ .sac-p007 .p007-head{height:clamp(310px,28.03vw,760px);padding:clamp(155px,17.61vw,480px) var(--news-g) 0}
+ .sac-p007 .p007-head h1{font-size:clamp(48px,6.235vw,170px);line-height:1;font-weight:400;letter-spacing:-.055em;margin:0}
+ .sac-p007 .p007-feature{padding:0 var(--news-g) clamp(52px,5.94vw,165px)}
+ .sac-p007 .p007-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--news-g);row-gap:var(--news-gap);padding:var(--news-g) var(--news-g) clamp(100px,12vw,320px);background:#f0eee6}
+ .sac-p007 .p007-card{display:block;min-width:0;color:inherit;text-decoration:none;align-self:start}
+ .sac-p007 .p007-card.p007-full{grid-column:1/-1}
+ .sac-p007 .p007-image{aspect-ratio:1.738;overflow:hidden;background:#e6e3d9}
+ .sac-p007 .p007-full .p007-image{aspect-ratio:16/9}
  .sac-p007 .p007-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.65,.3,1)}
- .sac-p007 .p007-meta{display:flex;justify-content:space-between;gap:12px;padding:14px 0 10px;font:12px/1.3 var(--mono)}
- .sac-p007 .p007-card h2{font-size:clamp(18px,1.467vw,28px);line-height:1.25;font-weight:400;letter-spacing:-.025em;margin:0}
- @media(hover:hover){.sac-p007 .p007-card:hover img{transform:scale(1.035)}}
+ .sac-p007 .p007-caption{display:flex;flex-direction:column;gap:clamp(7px,.73vw,20px);padding-top:clamp(12px,1.467vw,40px)}
+ .sac-p007 .p007-full .p007-caption{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--news-g);align-items:start}
+ .sac-p007 .p007-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 14px;font:clamp(10px,.8vw,17px)/1.3 var(--mono);text-transform:uppercase}
+ .sac-p007 .p007-meta span+span{color:#77756a}
+ .sac-p007 .p007-card h2{font-size:clamp(18px,1.467vw,39px);line-height:1.25;font-weight:400;letter-spacing:-.035em;margin:0}
+ @media(hover:hover){.sac-p007 .p007-card:hover img{transform:scale(1.035)}.sac-p007 .p007-card:hover h2{text-decoration:underline;text-underline-offset:3px}}
  .sac-p007 .p007-card:focus-visible{outline:2px solid currentColor;outline-offset:4px}
- @media(max-width:700px){.sac-p007 .p007-head{height:300px;padding-top:155px}.sac-p007 .p007-grid{grid-template-columns:1fr;gap:44px;padding-bottom:90px}.sac-p007 .p007-card:first-child{grid-column:1}}
+ @media(max-width:700px){.sac-p007 .p007-head{height:270px;padding-top:145px}.sac-p007 .p007-feature{padding-bottom:44px}.sac-p007 .p007-grid{grid-template-columns:1fr;gap:44px;padding-bottom:90px}.sac-p007 .p007-full .p007-caption{display:flex}.sac-p007 .p007-image,.sac-p007 .p007-full .p007-image{aspect-ratio:4/3}}
  @media(prefers-reduced-motion:reduce){.sac-p007 .p007-image img{transition:none}}
  `;document.head.append(css);
  main.className='secondary sac-p007';
- main.innerHTML='<section class="p007-head"><h1>News and stories</h1></section><section class="p007-grid" aria-label="News and stories">'+entries.map(([title,type,id,route,date])=>{
+ const card=([title,type,id,route,date],full=false,priority=false)=>{
  const external=route.startsWith('https://');
- return '<a class="p007-card" href="'+(external?route:'detail.html?system='+route)+'"'+(external?' target="_blank" rel="noopener noreferrer"':'')+'><div class="p007-image"><img data-img="'+id+'" alt="" loading="lazy" decoding="async"></div><div class="p007-meta"><span>'+type+'</span><span>'+(date||'Explore')+' ↗</span></div><h2>'+title+'</h2></a>';
- }).join('')+'</section>';
- document.title='S.A.C. — News and stories';
+ return '<a class="p007-card'+(full?' p007-full':'')+'" href="'+(external?route:'detail.html?system='+route)+'"'+(external?' target="_blank" rel="noopener noreferrer"':'')+'><div class="p007-image"><img data-img="'+id+'" alt="" '+(priority?'loading="eager" fetchpriority="high"':'loading="lazy"')+' decoding="async"></div><div class="p007-caption"><div class="p007-meta"><span>'+type+'</span><span>'+(date||'Explore')+'</span></div><h2>'+title+'</h2></div></a>';
+ };
+ main.innerHTML='<section class="p007-head"><h1>Newsroom</h1></section><section class="p007-feature" aria-label="Featured story">'+card(entries[0],true,true)+'</section><section class="p007-grid" aria-label="More news and stories">'+entries.slice(1).map((entry,i)=>card(entry,i===4)).join('')+'</section>';
+ document.title='S.A.C. — Newsroom';
  window.SACCollections={rendered:true};window.SACMedia.bind(main);
- qa('.p007-image img',main).forEach(im=>im.sizes='(max-width: 700px) 100vw, 48vw');
+ qa('.p007-image img',main).forEach(im=>im.sizes=im.closest('.p007-full')?'100vw':'(max-width: 700px) 100vw, 48vw');
  return;
 }
 const partnerRoute=key==='partner-solutions',companyRoute=key==='systems'||key==='about';
