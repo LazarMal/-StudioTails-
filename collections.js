@@ -230,7 +230,98 @@ function companyPage(){
  ['Precision','Consider the requirements of every component and opening.'],['Partnership','Work together to understand product and project requirements.'],['Care','Consider quality, materials and the everyday experience of a system.']
  ].map(([t,c])=>'<article><h3>'+t+'</h3><p>'+c+'</p></article>').join('')+'</div>');
  const what=section('cp-what padded',label('What we do')+[...services,cap[0]].map(([t,id,r,c])=>'<a class="cp-what-row" href="'+url(r)+'"><div class="cp-copy"><h3 class="cp-section-title">'+t+'</h3><p>'+c+'</p><span class="mono">▪ Explore ↗</span></div>'+photo(id)+'</a>').join(''));
- if(about)main.replaceChildren(hero,intro,history,values,people,what,gallery(['35118','24820','38917','press-profile-close','35361404','35146']),cta('34558615'));
+ if(about){
+  /* V08.9b / P006 — statistics, central history, editorial text/image and pinned service media. */
+  const strict=document.createElement('style');strict.textContent=`
+   .sac-p006{--cp-g:clamp(14px,1.467vw,40px);--p006-title:clamp(30px,2.934vw,76px);padding-top:0!important}
+   .sac-p006 .cp-hero{height:clamp(520px,79vw,1500px)}
+   .sac-p006 .cp-title{top:52.7%;bottom:auto;width:48%;font-size:var(--p006-title)}
+   .sac-p006 .cp-scroll{left:auto;right:var(--cp-g)}
+   .sac-p006 .cp-note{right:auto;left:var(--cp-g);text-align:left}
+   .sac-p006 .cp-overview{padding-block:clamp(70px,7.2vw,170px) clamp(110px,13vw,290px)}
+   .sac-p006 .cp-overview p{margin:clamp(28px,3vw,70px) 0 0;max-width:100%;font-size:var(--p006-title);line-height:1.2;letter-spacing:-.045em}
+   .sac-p006 .p006-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px dotted var(--line)}
+   .sac-p006 .p006-stat{display:grid;grid-template-columns:minmax(0,1fr) 19%;gap:var(--cp-g);min-height:23.45vw;padding:var(--cp-g);border-top:1px dotted var(--line)}
+   .sac-p006 .p006-stat:nth-child(odd){border-right:1px dotted var(--line)}
+   .sac-p006 .p006-stat strong{font-size:clamp(44px,6.25vw,132px);font-weight:400;letter-spacing:-.07em;line-height:1}
+   .sac-p006 .p006-stat p{margin-top:14px;max-width:360px;font:12px/1.3 var(--mono);text-transform:uppercase}
+   .sac-p006 .p006-stat figure{aspect-ratio:1;overflow:hidden;margin:0}
+   .sac-p006 .p006-history{position:relative;padding-block:clamp(100px,8.8vw,200px) clamp(90px,12vw,260px);isolation:isolate}
+   .sac-p006 .p006-history:before{content:"";position:absolute;inset:0 auto 0 50%;border-left:1px dotted var(--line);z-index:-1}
+   .sac-p006 .p006-history h2{text-align:center;font-size:var(--p006-title);margin:0 auto clamp(80px,11vw,240px);background:var(--paper);width:max-content;padding:0 16px}
+   .sac-p006 .p006-history-chapter{display:grid;grid-template-columns:1fr 1fr;gap:var(--cp-g);align-items:center;min-height:clamp(420px,54vw,1050px)}
+   .sac-p006 .p006-history-chapter figure{height:clamp(300px,43vw,820px);width:92%;overflow:hidden;margin:0}
+   .sac-p006 .p006-history-copy{padding-left:clamp(20px,5vw,110px);display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+   .sac-p006 .p006-history-copy strong{font-size:clamp(64px,11vw,220px);font-weight:400;line-height:.9;letter-spacing:-.08em}
+   .sac-p006 .p006-history-copy p{max-width:420px;font-size:clamp(18px,1.83vw,36px);line-height:1.25}
+   .sac-p006 .p006-history-end{display:flex;justify-content:center;margin-top:clamp(55px,9vw,190px)}
+   .sac-p006 .p006-history-end a{background:var(--paper)}
+   .sac-p006 .p006-editorial{padding-block:clamp(80px,13.3vw,280px) clamp(75px,13.3vw,280px);display:grid;grid-template-columns:1fr 1fr;gap:var(--cp-g);align-items:start}
+   .sac-p006 .p006-editorial p{font-size:clamp(21px,1.83vw,39px);line-height:1.25;letter-spacing:-.04em;max-width:100%}
+   .sac-p006 .p006-editorial figure{grid-column:1/-1;margin:clamp(45px,5.6vw,120px) 0 0;aspect-ratio:1.82;overflow:hidden}
+   .sac-p006 .p006-editorial figure img{height:100%;width:100%;object-fit:cover}
+   .sac-p006 .p006-team{background:#efede3;padding-block:clamp(50px,5vw,110px) clamp(80px,7.3vw,170px)}
+   .sac-p006 .p006-team-head{padding-bottom:clamp(35px,4.4vw,100px)}
+   .sac-p006 .p006-team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+   .sac-p006 .p006-team-card{display:flex;flex-direction:column;min-width:0;padding:var(--cp-g);border:1px dotted var(--line);border-right:0;border-bottom:0;background:transparent;transition:background .25s}
+   .sac-p006 .p006-team-card:nth-child(4n){border-right:1px dotted var(--line)}
+   .sac-p006 .p006-team-card figure{aspect-ratio:1;overflow:hidden;margin:0 0 12px}
+   .sac-p006 .p006-team-card img{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+   .sac-p006 .p006-team-card h3{display:flex;justify-content:space-between;gap:8px;font-size:clamp(18px,1.467vw,31px);letter-spacing:-.03em;line-height:1.25;border-bottom:1px dotted var(--line);padding:12px 0;min-height:3.66vw}
+   .sac-p006 .p006-team-card p{font:11px/1.4 var(--mono);text-transform:uppercase;padding-top:10px}
+   .sac-p006 .p006-team-note{padding-top:18px}
+   .sac-p006 .p006-what-intro{padding-bottom:clamp(60px,6.9vw,160px)}
+   .sac-p006 .p006-what{display:grid;grid-template-columns:1fr 1fr;gap:var(--cp-g);padding-bottom:clamp(55px,9vw,190px);align-items:start}
+   .sac-p006 .p006-what-list{min-width:0}
+   .sac-p006 .p006-what-item{display:grid;grid-template-columns:20px minmax(0,1fr);min-height:54.95vw;gap:var(--cp-g);border-top:1px dotted var(--line);padding:var(--cp-g) 0;align-content:start}
+   .sac-p006 .p006-what-item .p006-index{writing-mode:vertical-rl;align-self:start;line-height:1}
+   .sac-p006 .p006-what-item h3{font-size:clamp(25px,2.2vw,58px);letter-spacing:-.04em;line-height:1.25}
+   .sac-p006 .p006-what-item p{font-size:clamp(14px,1.15vw,23px);line-height:1.4;max-width:320px;margin:12px 0 30px}
+   .sac-p006 .p006-what-item a{display:inline-block}
+   .sac-p006 .p006-what-mobile{display:none}
+   .sac-p006 .p006-sticky{position:sticky;top:0;height: min(100svh,68.4vw);background:#252722;isolation:isolate;overflow:hidden}
+   .sac-p006 .p006-sticky figure{position:absolute;inset:0;opacity:0;transform:scale(1.025);margin:0;transition:opacity .48s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+   .sac-p006 .p006-sticky figure.active{opacity:1;transform:scale(1)}
+   .sac-p006 .p006-sticky .mono{position:absolute;z-index:2;right:14px;bottom:14px;background:#15151399;color:white;padding:7px}
+   .sac-p006 .sac-col-gallery{background:#efede3;padding-block:clamp(35px,5vw,105px)}
+   .sac-p006 .sac-col-gallery .sac-col-rail figure{height:clamp(300px,46vw,880px)}
+   @media(hover:hover){.sac-p006 .p006-team-card:hover img{transform:scale(1.04)}.sac-p006 .p006-team-card:hover{background:#e5e2d7}.sac-p006 .p006-what-item a:hover{text-decoration:underline}}
+   @media(max-width:700px){
+    .sac-p006 .cp-hero{height:78svh;min-height:440px}.sac-p006 .cp-title{top:auto;bottom:23%;width:90%}
+    .sac-p006 .p006-stat{min-height:155px;grid-template-columns:minmax(0,1fr) 26%;gap:8px}.sac-p006 .p006-stat p{font-size:10px}
+    .sac-p006 .p006-history:before{left:var(--cp-g)}.sac-p006 .p006-history h2{margin-left:0;text-align:left}
+    .sac-p006 .p006-history-chapter,.sac-p006 .p006-editorial,.sac-p006 .p006-what{grid-template-columns:1fr;gap:24px}
+    .sac-p006 .p006-history-chapter figure{width:100%;height:75vw}.sac-p006 .p006-history-copy{padding-left:0}
+    .sac-p006 .p006-editorial figure{margin-top:10px;aspect-ratio:1.4}
+    .sac-p006 .p006-team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sac-p006 .p006-team-card:nth-child(2n){border-right:1px dotted var(--line)}
+    .sac-p006 .p006-what-item{min-height:0;padding-block:24px;gap:12px}
+    .sac-p006 .p006-what-mobile{display:block;grid-column:2;aspect-ratio:4/3;overflow:hidden;margin-top:15px}
+    .sac-p006 .p006-sticky{display:none}.sac-p006 .sac-col-gallery .sac-col-rail figure{height:68vw;min-height:240px}
+   }
+   @media(prefers-reduced-motion:reduce){.sac-p006 *{transition:none!important}}
+  `;document.head.append(strict);
+  // These are counts of the existing catalogue, not unverified factory capacity statistics.
+  const statsData=[['4','Product families','34538305'],['3','Window covering types','34538313'],['7','Individual product pages','35146'],['4','Insect door configurations','12513489'],['2','Insect door mounting approaches','35361404'],['1','Interactive Product Studio','15764116']];
+  const stats=section('p006-stats',statsData.map(([n,t,id])=>'<article class="p006-stat"><div><strong>'+n+'</strong><p>'+t+'</p></div>'+photo(id,'Illustrative catalogue image')+'</article>').join(''));
+  const historical=section('p006-history padded','<h2>Our History</h2><article class="p006-history-chapter">'+photo('35383622','Illustrative production environment')+'<div class="p006-history-copy"><span class="mono">[02.10.2025 / Published company news]</span><strong>2025</strong><p>KeJe announces the start of production of original insect screen doors in Serbia.</p><a class="tag" href="https://www.keje.nl/en/inspiration-and-advice/keje-commences-production-of-original-insect-screen-doors-in-serbia" target="_blank" rel="noopener noreferrer">Read the announcement ↗</a></div></article><div class="p006-history-end"><a class="tag" href="'+url('story')+'">View our story ↗</a></div>');
+  const editorial=(name,copy,id,extra='')=>section('p006-editorial padded '+extra,label(name)+'<p>'+copy+'</p>'+(id?photo(id,'Illustrative workplace or manufacturing image'):''));
+  const promise=editorial('Our Promise and Values','Our approach brings together precision, dependable partnership and consideration for the way a system is made and used. We work with European partners to understand product requirements, materials and assembly, from the first component to the finished system.','9618131');
+  const who=editorial('Who we are','Based in Zrenjanin, Serbia, S.A.C. Assembly connects manufacturing, engineering and made-to-measure product systems. Explore the different areas of work involved in the development, assembly and coordination of our window coverings and insect protection solutions.');
+  const team=section('p006-team','<div class="p006-team-head padded"><h2 class="mono">Our team / areas of work</h2></div><div class="p006-team-grid">'+areas.map(([t,id,r,c])=>'<a class="p006-team-card" href="'+url(r)+'">'+photo(id,'Illustrative work area, not a staff portrait')+'<h3>'+t+' <span aria-hidden="true">+</span></h3><p>'+c+'</p></a>').join('')+'</div><p class="p006-team-note padded mono">[Illustrative areas of work / verified staff profiles pending]</p>');
+  const whatIntro=editorial('What we do','We bring together product information, manufacturing, engineering and material selection for made-to-measure systems. Explore our areas of work and discover how they relate to the requirements of your next project.',null,'p006-what-intro');
+  const work=[cap[0],...services];
+  const workSection=section('p006-what padded','<div class="p006-what-list">'+work.map(([t,id,r,c],i)=>'<article class="p006-what-item" data-p006-index="'+i+'"><span class="mono p006-index">[0'+(i+1)+']</span><div><h3>'+t+'</h3><p>'+c+'</p><a class="mono" href="'+url(r)+'">▪ View ↗</a></div><figure class="p006-what-mobile">'+img(id,'Illustrative '+t)+'</figure></article>').join('')+'</div><div class="p006-sticky" aria-hidden="true">'+work.map(([t,id],i)=>'<figure class="'+(i===0?'active':'')+'">'+img(id,'')+'</figure>').join('')+'<span class="mono">Illustrative media</span></div>');
+  main.replaceChildren(hero,intro,stats,historical,promise,who,team,whatIntro,workSection,gallery(['35118','24820','38917','press-profile-close','35361404','35146']),cta('34558615'));
+  const workRows=qa('.p006-what-item',workSection),workFrames=qa('.p006-sticky figure',workSection);
+  let pending=0,activeWork=0;
+  function syncWork(){pending=0;const edge=innerHeight*.38;let n=0;for(let i=0;i<workRows.length;i++){if(workRows[i].getBoundingClientRect().top<=edge)n=i;}if(n!==activeWork){workFrames[activeWork].classList.remove('active');workFrames[n].classList.add('active');activeWork=n;}}
+  function queueWork(){if(!pending)pending=requestAnimationFrame(syncWork);}
+  window.addEventListener('scroll',queueWork,{passive:true});window.addEventListener('resize',queueWork,{passive:true});syncWork();
+  qa('.p006-stat img',main).forEach(im=>im.sizes='(max-width:700px) 13vw, 10vw');
+  qa('.p006-team-card img',main).forEach(im=>im.sizes='(max-width:700px) 48vw, 24vw');
+  qa('.p006-history-chapter img,.p006-sticky img',main).forEach(im=>im.sizes='(max-width:700px) 100vw, 50vw');
+  qa('.p006-editorial img,.p006-what-mobile img',main).forEach(im=>im.sizes='100vw');
+ }
  else {
   /* V08.9a / P002 — correct layout from captured 1363px FOX geometry. */
   const strict=document.createElement('style');strict.textContent=`
