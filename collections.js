@@ -54,8 +54,8 @@ if(key==='news'){
  return;
 }
 const partnerRoute=key==='partner-solutions',companyRoute=key==='systems'||key==='about';
-const windowScreensRoute=key==='window-screens';
-if(!collections[key]&&!items[key]&&!partnerRoute&&!companyRoute&&!windowScreensRoute)return;
+const windowScreensRoute=key==='window-screens',shadingRoute=key==='shading-solutions';
+if(!collections[key]&&!items[key]&&!partnerRoute&&!companyRoute&&!windowScreensRoute&&!shadingRoute)return;
 window.SACCollections={rendered:true};
 const d=collections[key]||items[key],main=q('main.secondary'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const url=k=>'detail.html?system='+k;
@@ -261,6 +261,74 @@ function windowScreensPage(){
  qa('.p017-option img',main).forEach(im=>im.sizes='(max-width: 700px) 100vw, 75vw');
 }
 
-if(windowScreensRoute)windowScreensPage();else if(companyRoute)companyPage();else if(partnerRoute)partnerPage();else if(collections[key])collection(d);else product(d);
-if(!partnerRoute&&!companyRoute&&!windowScreensRoute)document.title='S.A.C. — '+d.title;window.SACMedia.bind(main);qa('.sac-col-cover img,.sac-col-gallery img,.sac-col-film-frame img',main).forEach(im=>im.sizes='(max-width: 700px) 100vw, 100vw');qa('.sac-col-rowphoto img',main).forEach(im=>im.sizes='(max-width: 700px) 22vw, 16vw');qa('.sac-col-experience-media img',main).forEach(im=>im.sizes='(max-width: 700px) 100vw, 57vw');qa('.sac-col-gallery',main).forEach(initRail);bindFilms(main);document.addEventListener('visibilitychange',syncFilms);reduce.addEventListener?.('change',syncFilms);new MutationObserver(syncFilms).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+
+/* V08.8b — Shading solutions / P023 Set Lighting. Measured reference sequence. */
+function shadingPage(){
+ main.className='secondary sac-collection sac-p023';
+ const style=document.createElement('style');style.textContent=`
+ .sac-p023{--shade-h:clamp(30px,2.94vw,60px)}
+ .sac-p023 .p023-title{height:clamp(260px,24vw,490px);display:flex;align-items:flex-end;padding-bottom:clamp(30px,4vw,76px);position:relative}
+ .sac-p023 .p023-title h1{font-size:var(--shade-h);line-height:1.2;font-weight:400;letter-spacing:-.045em;margin:0 0 0 50.8%}
+ .sac-p023 .p023-title .sac-col-down{position:absolute;right:var(--col-g);bottom:clamp(30px,4vw,76px)}
+ .sac-p023 .sac-col-cover{margin-inline:var(--col-g);height:clamp(340px,56vw,960px);min-height:0}
+ .sac-p023 .p023-intro{display:block;padding-block:clamp(75px,8.4vw,155px) clamp(45px,5vw,95px)}
+ .sac-p023 .p023-intro p{margin:24px 0 0;max-width:100%;width:96%;font-size:clamp(22px,2.34vw,42px);line-height:1.24;letter-spacing:-.035em}
+ .sac-p023 .sac-col-gallery{padding-block:clamp(65px,8vw,150px) clamp(65px,8.4vw,160px)}
+ .sac-p023 .sac-col-rail{gap:var(--col-g)}
+ .sac-p023 .sac-col-rail figure{flex-basis:75%;height:clamp(270px,44.6vw,790px)}
+ .sac-p023 .sac-col-rail figure.narrow{flex-basis:45%}
+ .sac-p023 .p023-details{padding-bottom:clamp(85px,10vw,190px)}
+ .sac-p023 .p023-details h2,.sac-p023 .p023-stories h2{font-size:var(--shade-h);line-height:1.2;margin:0 0 clamp(42px,4.4vw,80px)}
+ .sac-p023 .p023-detail{display:grid;grid-template-columns:1fr 1fr;gap:var(--col-g);padding:clamp(17px,1.7vw,32px) 0;border-top:1px dotted var(--line);align-items:start}
+ .sac-p023 .p023-detail dt,.sac-p023 .p023-detail dd{font:12px/1.5 var(--mono);margin:0}
+ .sac-p023 .p023-detail ul{padding:0 0 0 18px;margin:0;list-style:disc}
+ .sac-p023 .p023-wide{padding-bottom:clamp(80px,10vw,190px)}
+ .sac-p023 .p023-wide figure{height:clamp(320px,53vw,950px);margin:0;overflow:hidden}
+ .sac-p023 .p023-wide img,.sac-p023 .p023-card img,.sac-p023 .p023-story img{width:100%;height:100%;object-fit:cover}
+ .sac-p023 .p023-areas{padding-bottom:clamp(100px,13vw,240px)}
+ .sac-p023 .p023-areas>h2{font:12px/1.3 var(--mono);margin-bottom:clamp(35px,5vw,95px)}
+ .sac-p023 .p023-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--col-g)}
+ .sac-p023 .p023-card{display:block;border-top:1px dotted var(--line);padding:12px 0 24px;min-width:0}
+ .sac-p023 .p023-card figure{aspect-ratio:1;overflow:hidden;margin:0 0 12px}
+ .sac-p023 .p023-card h3{display:flex;justify-content:space-between;gap:8px;font-size:clamp(18px,1.467vw,26px);font-weight:400;line-height:1.25}
+ .sac-p023 .p023-card p{font:11px/1.5 var(--mono);margin-top:8px}
+ .sac-p023 .p023-card img,.sac-p023 .p023-story img{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+ .sac-p023 .p023-stories{padding-bottom:clamp(110px,13vw,240px)}
+ .sac-p023 .p023-story{display:grid;grid-template-columns:minmax(0,24%) minmax(0,24%) minmax(0,24%) minmax(0,1fr);gap:var(--col-g);padding:12px 0;min-height:clamp(135px,14vw,250px);border-top:1px dotted var(--line);align-items:start}
+ .sac-p023 .p023-story h3{font-size:clamp(18px,1.467vw,28px);line-height:1.25;font-weight:400}
+ .sac-p023 .p023-story figure{height:clamp(110px,11vw,190px);overflow:hidden;margin:0}
+ .sac-p023 a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+ @media(hover:hover){.sac-p023 .p023-card:hover img,.sac-p023 .p023-story:hover img{transform:scale(1.04)}.sac-p023 .p023-story:hover h3{text-decoration:underline}}
+ @media(max-width:700px){.sac-p023 .p023-title{height:220px}.sac-p023 .p023-title h1{margin-left:0;padding-right:30px}.sac-p023 .sac-col-cover{height:62svh}.sac-p023 .p023-intro p{width:100%}.sac-p023 .sac-col-rail figure{flex-basis:86%;height:68vw}.sac-p023 .sac-col-rail figure.narrow{flex-basis:60%}.sac-p023 .p023-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sac-p023 .p023-story{grid-template-columns:minmax(0,1fr) 30%;min-height:0;padding-block:18px;gap:10px}.sac-p023 .p023-story>span:first-child{grid-column:1}.sac-p023 .p023-story>span:nth-child(2){display:none}.sac-p023 .p023-story h3{grid-column:1;grid-row:2}.sac-p023 .p023-story figure{grid-column:2;grid-row:1/3;height:auto;aspect-ratio:1}.sac-p023 .p023-wide figure{height:65vw;min-height:240px}}
+ @media(prefers-reduced-motion:reduce){.sac-p023 .p023-card img,.sac-p023 .p023-story img{transition:none}}
+ `;document.head.append(style);
+ const head=section('p023-title padded','<h1>Shading solutions</h1><a class="sac-col-down" href="#collection-overview" aria-label="Scroll to overview">↓</a>');
+ const cover=section('sac-col-cover',film('window-coverings')+'<span class="sac-col-cover-note mono">Illustrative media</span>');
+ const intro=section('sac-col-overview p023-intro padded','<h2 class="mono">[Overview]</h2><p>Architectural shading brings together light, privacy, texture and the way a space is used.</p><p>Explore interior shading systems and discuss materials, dimensions, installation and finish with S.A.C. for the intended opening.</p>');intro.id='collection-overview';
+ const details=section('p023-details padded','<h2>Details</h2><dl>'+[
+ ['Systems',['Venetian blinds','Pleated blinds','Roller blinds']],['Materials',['Fabric and light transmission','Colour and surface finish','Component requirements']],['Project requirements',['Opening dimensions','Mounting and operation','Confirm specifications with S.A.C.']]
+ ].map(([t,ls])=>'<div class="p023-detail"><dt>'+t+'</dt><dd><ul>'+ls.map(v=>'<li>'+v+'</li>').join('')+'</ul></dd></div>').join('')+'</dl>');
+ const wide=(id,alt)=>section('p023-wide padded','<figure>'+img(id,alt)+'</figure>');
+ const areas=[
+ ['Venetian blinds','34538305','venetian-blinds','Slat angle and daylight'],['Pleated blinds','38917','pleated-blinds','Texture and filtered light'],['Roller blinds','35649562','roller-blinds','Discreet shading'],['Materials & finishes','35109','materials-finishes','Colour and finish'],['Window coverings','34538313','window-coverings','Interior light control'],['Engineering & development','15764116','engineering-development','Fit and component design'],['Window screens','30710655','window-screens','Opening protection'],['Partner solutions','10375904','partner-solutions','Project coordination']
+ ];
+ const cards=section('p023-areas padded','<h2>[Explore our systems]</h2><div class="p023-grid">'+areas.map(([t,id,route,c])=>'<a class="p023-card" href="'+url(route)+'"><figure>'+img(id,'Illustrative system or material')+'</figure><h3>'+t+' <span aria-hidden="true">↗</span></h3><p>'+c+'</p></a>').join('')+'</div>');
+ const stories=[
+ ['Company news','02.10.2025','Original insect screen door production begins in Serbia','7857523','https://www.keje.nl/en/inspiration-and-advice/keje-commences-production-of-original-insect-screen-doors-in-serbia'],
+ ['Product focus','Explore','A closer look at made-to-measure insect screens','13872621','insect-screen-doors'],
+ ['Design perspective','Explore','The relationship between light, material and space','29973444','materials-finishes'],
+ ['Manufacturing','Explore','From materials to finished systems','24742','manufacturing'],
+ ['Engineering','Explore','Precision in component design','5584052','engineering-development']
+ ];
+ const news=section('p023-stories padded','<div class="sac-col-sectionhead"><h2>News and Stories</h2><a class="tag" href="'+url('news')+'">All stories ↗</a></div>'+stories.map(([type,date,t,id,route])=>{const external=route.startsWith('https://');return '<a class="p023-story" href="'+(external?route:url(route))+'"'+(external?' target="_blank" rel="noopener noreferrer"':'')+'><span class="mono">'+type+'</span><span class="mono">'+date+'</span><h3>'+t+'</h3><figure>'+img(id,'Illustrative editorial image')+'</figure></a>';}).join(''));
+ const end=cta('35649562');q('h2',end).textContent='Shape the light around you.';
+ main.replaceChildren(head,cover,intro,gallery(['35102521','29973444','36197104','35146','35144','35131','24820','9040']),details,wide('36197104','Illustrative architecture and daylight'),cards,wide('29973444','Illustrative light and material study'),section('sac-col-experiences',virtualTour(0,'35383622','Workshop panorama')),news,end);
+ document.title='S.A.C. — Shading solutions';
+ qa('.p023-card img',main).forEach(im=>im.sizes='(max-width: 700px) 48vw, 24vw');
+ qa('.p023-story img',main).forEach(im=>im.sizes='(max-width: 700px) 30vw, 24vw');
+ qa('.p023-wide img',main).forEach(im=>im.sizes='100vw');
+}
+
+if(shadingRoute)shadingPage();else if(windowScreensRoute)windowScreensPage();else if(companyRoute)companyPage();else if(partnerRoute)partnerPage();else if(collections[key])collection(d);else product(d);
+if(!partnerRoute&&!companyRoute&&!windowScreensRoute&&!shadingRoute)document.title='S.A.C. — '+d.title;window.SACMedia.bind(main);qa('.sac-col-cover img,.sac-col-gallery img,.sac-col-film-frame img',main).forEach(im=>im.sizes='(max-width: 700px) 100vw, 100vw');qa('.sac-col-rowphoto img',main).forEach(im=>im.sizes='(max-width: 700px) 22vw, 16vw');qa('.sac-col-experience-media img',main).forEach(im=>im.sizes='(max-width: 700px) 100vw, 57vw');qa('.sac-col-gallery',main).forEach(initRail);bindFilms(main);document.addEventListener('visibilitychange',syncFilms);reduce.addEventListener?.('change',syncFilms);new MutationObserver(syncFilms).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
 })();
