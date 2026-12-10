@@ -680,70 +680,65 @@ function storyPage(){
  {year:'2026',date:'2026',title:'The next chapter',copy:'S.A.C. announces plans for a new production facility and a broader range of products, including pleated blinds.',images:['38908429','15764116'],source:'https://nl.linkedin.com/in/kevin-dolman-a9424831',sourceLabel:'Expansion announcement'}
  ];
  const style=document.createElement('style');style.textContent=`
- .sac-p050{padding:0!important;margin:0!important;--tl-g:clamp(14px,1.467vw,40px);--tl-head:var(--head,72px);--tl-tab:42px;--tl-scene:max(580px,calc(100svh - 100px))}
+
+ /* V08.10.1 — reserve real layout space for text, year and year navigation.
+    No full-viewport absolute offsets inside the shorter image rail. */
+ .sac-p050{padding:0!important;margin:0!important;width:100%;max-width:100%;min-width:0;--tl-g:clamp(14px,1.467vw,40px);--tl-head:var(--head,72px);--tl-tab:44px;--tl-tail:clamp(12px,2.4svh,28px)}
  .sac-p050 .p050-visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
- .sac-p050 .p050-timeline{position:relative}
- .sac-p050 .p050-stage{position:relative;background:var(--paper);min-width:0}
- .sac-p050 .p050-top{position:absolute;top:calc(var(--tl-head) + 20px);left:var(--tl-g);right:var(--tl-g);z-index:4;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+ .sac-p050 .p050-timeline,.sac-p050 .p050-stage{position:relative;width:100%;max-width:100%;min-width:0}
+ .sac-p050 .p050-stage{background:var(--paper);display:grid;grid-template-rows:minmax(0,1fr) var(--tl-tab) var(--tl-tail)}
+ .sac-p050 .p050-top{position:absolute;top:calc(var(--tl-head) + 12px);left:var(--tl-g);right:var(--tl-g);z-index:4;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
  .sac-p050 .p050-top a{pointer-events:auto;text-decoration:none}
  .sac-p050 .p050-top a:hover{text-decoration:underline}
- .sac-p050 .p050-rail{display:flex;width:100%;height:var(--tl-scene);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:auto;touch-action:pan-x pan-y;cursor:grab}
+ .sac-p050 .p050-rail{display:flex;align-items:stretch;width:100%;max-width:100%;min-width:0;min-height:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:auto;touch-action:pan-x pan-y;cursor:grab}
  .sac-p050 .p050-rail::-webkit-scrollbar{display:none}
  .sac-p050 .p050-rail.dragging,.sac-p050 .p050-rail.dragging *{cursor:grabbing;user-select:none}
- .sac-p050 .p050-chapter{flex:0 0 100%;position:relative;height:100%;overflow:hidden;isolation:isolate;scroll-snap-align:start}
- .sac-p050 .p050-year{position:absolute;z-index:3;left:31.9%;top:67.1%;font-size:clamp(104px,18.342vw,400px);line-height:.9;font-weight:400;letter-spacing:-.075em;margin:0;white-space:nowrap;pointer-events:none}
- .sac-p050 .p050-copy{position:absolute;z-index:4;left:var(--tl-g);top:68.8%;width:23.2%;max-width:480px}
- .sac-p050 .p050-copy h3{font-size:clamp(18px,1.467vw,31px);font-weight:400;line-height:1.25;margin:0 0 12px;letter-spacing:-.03em}
- .sac-p050 .p050-copy p{font-size:clamp(15px,1.17vw,24px);line-height:1.35;margin:0 0 14px}
+ .sac-p050 .p050-chapter{box-sizing:border-box;flex:0 0 100%;width:100%;min-width:0;min-height:0;position:relative;display:grid;grid-template-rows:minmax(220px,42svh) auto;gap:clamp(14px,2svh,26px);padding:calc(var(--tl-head) + 44px) var(--tl-g) 12px;isolation:isolate;scroll-snap-align:start}
+ .sac-p050 .p050-visual{position:relative;min-width:0;min-height:0}
+ .sac-p050 .p050-caption{display:grid;grid-template-columns:minmax(0,30%) minmax(0,1fr);align-items:end;gap:var(--tl-g);min-width:0;padding-bottom:4px}
+ .sac-p050 .p050-year{font-size:min(18.342vw,27svh,400px);line-height:1;font-weight:400;letter-spacing:-.075em;margin:0;white-space:nowrap;pointer-events:none;min-width:0;padding:0 .06em .035em 0}
+ .sac-p050 .p050-copy{min-width:0;max-width:480px;overflow-wrap:anywhere;align-self:end}
+ .sac-p050 .p050-copy h3{font-size:clamp(18px,1.467vw,31px);font-weight:400;line-height:1.25;margin:0 0 8px;letter-spacing:-.03em}
+ .sac-p050 .p050-copy p{font-size:clamp(15px,1.17vw,24px);line-height:1.35;margin:0 0 10px}
  .sac-p050 .p050-copy .p050-source{display:inline-block;font:11px/1.4 var(--mono);text-decoration:underline;text-underline-offset:3px}
- .sac-p050 .p050-copy .p050-date{display:block;margin-bottom:10px}
+ .sac-p050 .p050-copy .p050-date{display:block;margin-bottom:8px}
  .sac-p050 .p050-image{position:absolute;overflow:hidden;margin:0;background:#eeece3;pointer-events:none}
  .sac-p050 .p050-image img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(100%);user-select:none;-webkit-user-drag:none}
- .sac-p050 .p050-image-main{left:42.5%;top:16%;width:47.8%;height:55%;z-index:1}
- .sac-p050 .p050-image-small{left:17.3%;top:25%;width:23.2%;height:33%;z-index:2}
- .sac-p050 .p050-chapter:nth-child(2n) .p050-image-main{left:46%;top:13%;width:43%}
- .sac-p050 .p050-chapter:nth-child(2n) .p050-image-small{left:21%;top:31%;width:23%}
- .sac-p050 .p050-image-note{position:absolute;right:var(--tl-g);bottom:12px;z-index:4;font-size:10px}
- .sac-p050 .p050-years{display:grid;grid-template-columns:repeat(var(--tl-count),minmax(0,1fr));border-top:1px dotted var(--line);border-bottom:1px dotted var(--line);height:var(--tl-tab)}
+ .sac-p050 .p050-image-main{left:42.5%;top:0;width:47.8%;height:91%;z-index:1}
+ .sac-p050 .p050-image-small{left:17.3%;top:23%;width:23.2%;height:57%;z-index:2}
+ .sac-p050 .p050-chapter:nth-child(2n) .p050-image-main{left:46%;top:0;width:43%}
+ .sac-p050 .p050-chapter:nth-child(2n) .p050-image-small{left:21%;top:30%;width:23%}
+ .sac-p050 .p050-image-note{position:absolute;right:0;bottom:0;z-index:4;font-size:10px}
+ .sac-p050 .p050-years{box-sizing:border-box;display:grid;grid-template-columns:repeat(var(--tl-count),minmax(0,1fr));border-top:1px dotted var(--line);border-bottom:1px dotted var(--line);height:var(--tl-tab);width:100%;min-width:0;z-index:5;background:var(--paper)}
  .sac-p050 .p050-years button{min-width:0;border:0;border-right:1px dotted var(--line);font:14px/1 var(--sans,Arial,sans-serif);background:transparent;color:var(--ink);transition:background .22s,color .22s}
  .sac-p050 .p050-years button:last-child{border-right:0}
  .sac-p050 .p050-years button[aria-current=true]{background:var(--ink);color:var(--paper)}
  .sac-p050 .p050-years button:focus-visible,.sac-p050 .p050-rail:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
- .sac-p050 .p050-bottom{height:clamp(55px,7.33vw,135px)}
- @media(min-width:901px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .sac-p050 .p050-bottom{height:var(--tl-tail)}
+ @media(min-width:901px) and (min-height:761px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
  .sac-p050 .p050-timeline{height:calc(100svh + var(--tl-travel,0px))}
  .sac-p050 .p050-stage{position:sticky;top:0;height:100svh}
- .sac-p050{--tl-scene:calc(100svh - var(--tl-tab) - clamp(55px,7.33vw,135px))}
  .sac-p050 .p050-rail{scroll-snap-type:none}
- .sac-p050 .p050-year{top:calc(100svh * .671)}
- .sac-p050 .p050-copy{top:calc(100svh * .688)}
- .sac-p050 .p050-image-main{top:calc(100svh * .16)}
- .sac-p050 .p050-image-small{top:calc(100svh * .25)}
- .sac-p050 .p050-chapter:nth-child(2n) .p050-image-main{top:calc(100svh * .13)}
- .sac-p050 .p050-chapter:nth-child(2n) .p050-image-small{top:calc(100svh * .31)}
- .sac-p050 .p050-year{font-size:min(18.342vw,27vh)}
+ .sac-p050 .p050-chapter{grid-template-rows:minmax(0,1fr) auto}
  }
- @media(max-width:900px),(max-height:700px){
- .sac-p050 .p050-timeline{height:auto!important}
- .sac-p050 .p050-stage{position:relative;height:auto}
- .sac-p050 .p050-rail{height:max(740px,100svh);scroll-snap-type:x mandatory}
- .sac-p050 .p050-image-main,.sac-p050 .p050-chapter:nth-child(2n) .p050-image-main{left:30%;top:19%;width:64%;height:36%}
- .sac-p050 .p050-image-small,.sac-p050 .p050-chapter:nth-child(2n) .p050-image-small{left:5%;top:27%;width:35%;height:22%}
- .sac-p050 .p050-year{left:var(--tl-g);top:54%;font-size:clamp(100px,23vw,240px)}
- .sac-p050 .p050-copy{left:var(--tl-g);top:72%;width:calc(100% - 2 * var(--tl-g));max-width:520px}
+ @media(max-width:900px){
+ .sac-p050 .p050-chapter{grid-template-rows:minmax(210px,36svh) auto;gap:14px}
+ .sac-p050 .p050-caption{grid-template-columns:minmax(0,1fr);gap:12px}
+ .sac-p050 .p050-year{grid-row:1;font-size:min(24vw,160px)}
+ .sac-p050 .p050-copy{grid-row:2;max-width:520px}
+ .sac-p050 .p050-image-main,.sac-p050 .p050-chapter:nth-child(2n) .p050-image-main{left:30%;top:0;width:70%;height:87%}
+ .sac-p050 .p050-image-small,.sac-p050 .p050-chapter:nth-child(2n) .p050-image-small{left:0;top:20%;width:39%;height:55%}
  .sac-p050 .p050-copy h3{font-size:22px}
- .sac-p050 .p050-image-note{bottom:8px}
- .sac-p050 .p050-bottom{height:65px}
  }
  @media(prefers-reduced-motion:reduce){.sac-p050 *{scroll-behavior:auto!important;transition:none!important}}
  `;document.head.append(style);
- const timeline=section('p050-timeline','<div class="p050-stage"><div class="p050-top mono"><a href="'+url('about')+'">← About S.A.C.</a><span>[Our history]</span></div><div class="p050-rail" tabindex="0" role="region" aria-label="Company timeline. Scroll, swipe, drag or use arrow keys.">'+chapters.map((c,i)=>'<article class="p050-chapter" id="p050-'+c.year+'" aria-labelledby="p050-year-'+c.year+'"><figure class="p050-image p050-image-main">'+img(c.images[0],'Illustrative image, not an archival company photograph',i===0?'fetchpriority="high"':'')+'</figure><figure class="p050-image p050-image-small">'+img(c.images[1],'Illustrative material or production context')+'</figure><h2 class="p050-year" id="p050-year-'+c.year+'">'+c.year+'</h2><div class="p050-copy"><span class="p050-date mono">['+c.date+']</span><h3>'+c.title+'</h3><p>'+c.copy+'</p><a class="p050-source" href="'+c.source+'" target="_blank" rel="noopener noreferrer">'+c.sourceLabel+' ↗</a></div><span class="p050-image-note mono">Illustrative images</span></article>').join('')+'</div><div class="p050-years" role="group" aria-label="Select year">'+chapters.map((c,i)=>'<button type="button" data-p050-year="'+i+'" aria-controls="p050-'+c.year+'" aria-current="'+(i===0)+'">'+c.year+'</button>').join('')+'</div><div class="p050-bottom"></div></div>');
+ const timeline=section('p050-timeline','<div class="p050-stage"><div class="p050-top mono"><a href="'+url('about')+'">← About S.A.C.</a><span>[Our history]</span></div><div class="p050-rail" tabindex="0" role="region" aria-label="Company timeline. Scroll, swipe, drag or use arrow keys.">'+chapters.map((c,i)=>'<article class="p050-chapter" id="p050-'+c.year+'" aria-labelledby="p050-year-'+c.year+'"><div class="p050-visual"><figure class="p050-image p050-image-main">'+img(c.images[0],'Illustrative image, not an archival company photograph',i===0?'fetchpriority="high"':'')+'</figure><figure class="p050-image p050-image-small">'+img(c.images[1],'Illustrative material or production context')+'</figure><span class="p050-image-note mono">Illustrative images</span></div><div class="p050-caption"><div class="p050-copy"><span class="p050-date mono">['+c.date+']</span><h3>'+c.title+'</h3><p>'+c.copy+'</p><a class="p050-source" href="'+c.source+'" target="_blank" rel="noopener noreferrer">'+c.sourceLabel+' ↗</a></div><h2 class="p050-year" id="p050-year-'+c.year+'">'+c.year+'</h2></div></article>').join('')+'</div><div class="p050-years" role="group" aria-label="Select year">'+chapters.map((c,i)=>'<button type="button" data-p050-year="'+i+'" aria-controls="p050-'+c.year+'" aria-current="'+(i===0)+'">'+c.year+'</button>').join('')+'</div><div class="p050-bottom"></div></div>');
  timeline.style.setProperty('--tl-count',String(chapters.length));
  const h=document.createElement('h1');h.className='p050-visually-hidden';h.textContent='Our story';
  main.replaceChildren(h,timeline);
  document.title='S.A.C. — Our story';
  const rail=q('.p050-rail',timeline),buttons=qa('[data-p050-year]',timeline);
- const mode=matchMedia('(min-width:901px) and (min-height:701px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+ const mode=matchMedia('(min-width:901px) and (min-height:761px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
  let raf=0,drag=null,suppress=false;
  const max=()=>Math.max(0,rail.scrollWidth-rail.clientWidth);
  const clamp=x=>Math.max(0,Math.min(max(),x));
