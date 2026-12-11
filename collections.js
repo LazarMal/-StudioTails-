@@ -1,5 +1,6 @@
 /* V08.3 — independent collection & product routes, reference P014/P016/P068. */
 (()=>{'use strict';
+const mediaClips=window.SACMediaPack.clips;
 const q=(s,r=document)=>r.querySelector(s),qa=(s,r=document)=>[...r.querySelectorAll(s)];
 const params=new URLSearchParams(location.search), key=params.get('system'), studio='https://lazarmal.github.io/SAC-Assembly-Product-Studio/';
 const items={
@@ -12,8 +13,8 @@ const items={
  'odd-double':{title:'Outside Day Door — Double',sub:'Surface-mounted pleated screen / double panel',img:'35102521',hero:'30710655',gallery:['35361404','38918','24779','24812'],studio:'odd-door.html',variant:'Double',intro:'A double-panel surface-mounted pleated insect screen. Explore the digital model and discuss the opening and mounting requirements with S.A.C.',high:['Surface mounting','Double panel','Pleated screen','Configuration preview'],parts:['Top guide','Pleated mesh','Operating profiles','Side frames','Bottom guide'],type:'door',cta:'12513489'}
 };
 const collections={
- 'window-coverings':{title:'Window coverings',sub:'Considered systems for light, privacy and everyday comfort.',video:'window-coverings',poster:'window-coverings-poster',intro:'Discover window covering systems that bring together considered materials, dependable engineering and the way daylight moves through a space. Explore the product families below and find the right approach for your opening.',list:['venetian-blinds','pleated-blinds','roller-blinds']},
- 'insect-screen-doors':{title:'Insect screen doors',sub:'Made-to-measure insect protection for a connection to the outdoors.',video:'manufacturing',poster:'35361404',intro:'Our insect screen systems are designed around the opening and the way people move between inside and outside. Explore inset and surface-mounted pleated door configurations, and discuss the requirements of your project.',list:['idd-single','idd-double','odd-single','odd-double'],gallery:['38918','35147','9040','38923','34538313','34558615','36397942','24793','35649562','24809','35130','24786','35118','38139755','10406128'],screens:true}
+ 'window-coverings':{title:'Window coverings',sub:'Considered systems for light, privacy and everyday comfort.',video:mediaClips.window,poster:'window-coverings-poster',intro:'Discover window covering systems that bring together considered materials, dependable engineering and the way daylight moves through a space. Explore the product families below and find the right approach for your opening.',list:['venetian-blinds','pleated-blinds','roller-blinds']},
+ 'insect-screen-doors':{title:'Insect screen doors',sub:'Made-to-measure insect protection for a connection to the outdoors.',video:mediaClips.insect,poster:'35361404',intro:'Our insect screen systems are designed around the opening and the way people move between inside and outside. Explore inset and surface-mounted pleated door configurations, and discuss the requirements of your project.',list:['idd-single','idd-double','odd-single','odd-double'],gallery:['38918','35147','9040','38923','34538313','34558615','36397942','24793','35649562','24809','35130','24786','35118','38139755','10406128'],screens:true}
 };
 /* V08.9c — P007 Newsroom: full-width feature, two paired rows, full-width feature, final left card.
  * Geometry follows the captured 1363px FOX layout; article content and imagery remain S.A.C.
@@ -89,7 +90,7 @@ function virtualTour(scene,photo,title){
 }
 function collection(c){main.className='secondary sac-collection'+(c.screens?' sac-p016':'');const cover=section('sac-col-cover',c.video?film(c.video):img(c.poster,'Illustrative architecture','fetchpriority="high"'));cover.insertAdjacentHTML('beforeend','<span class="sac-col-cover-note mono">Illustrative media</span>');const children=[heading(c.title,c.sub),cover,overview(c.intro),detailList(c)];
  if(c.screens){
-  children.push(gallery(c.gallery),videoTour('Assembly video tour','35383622','engineering'));
+  children.push(gallery(c.gallery),videoTour('Material video study','35383622',mediaClips.insectMaterial));
   children.push(section('sac-col-experiences',virtualTour(0,'7857523','Machine shop 01')+virtualTour(2,'press-profile-close','Machine shop 02')));
  }
  main.replaceChildren(...children);
@@ -215,7 +216,7 @@ function partnerPage(){
  ];
  const blocks=section('sac-p015-rows',rows.map(([t,copy,bullets,id],i)=>'<article class="sac-p015-row"><div><span class="mono">[0'+(i+1)+']</span><h3>'+t+'</h3></div><div><p>'+copy+'</p><ul>'+bullets.map(b=>'<li>'+b+'</li>').join('')+'</ul></div><figure>'+img(id,t+' — illustrative image')+'</figure></article>').join(''));
  const tour=videoTour('Manufacturing video tour','7857523','manufacturing');
- main.replaceChildren(heading('Partner solutions','Made-to-measure solutions for European partners.'),section('sac-col-cover',film('engineering')+'<span class="sac-col-cover-note mono">Illustrative media</span>'),overview('Discuss your requirements with S.A.C., from product selection and components to assembly and project coordination.'),blocks,gallery(['38139755','24809','35122','7857523','press-profile-close','35146']),tour);
+ main.replaceChildren(heading('Partner solutions','Made-to-measure solutions for European partners.'),section('sac-col-cover',film(mediaClips.partner)+'<span class="sac-col-cover-note mono">Illustrative media</span>'),overview('Discuss your requirements with S.A.C., from product selection and components to assembly and project coordination.'),blocks,gallery(['38139755','24809','35122','7857523','press-profile-close','35146']),tour);
  document.title='S.A.C. — Partner solutions';
 }
 
@@ -314,7 +315,7 @@ function companyPage(){
  ['Shading applications','35102521','shading-solutions','Architecture & daylight']
  ];
  const title=about?'Built around people.<br>Designed for everyday life.':'Systems that shape the way<br>we live with light.';
- const hero=section('cp-hero',(about?film('hero'):img('36197104','Illustrative architecture and window coverings','fetchpriority="high"'))+'<div class="cp-shade"></div><h1 class="cp-title">'+title+'</h1><a class="cp-scroll mono" href="#company-overview">Scroll down ↓</a><span class="cp-note mono">Illustrative '+(about?'footage':'image')+'</span>');
+ const hero=section('cp-hero',(about?film(mediaClips.about):img('36197104','Illustrative architecture and window coverings','fetchpriority="high"'))+'<div class="cp-shade"></div><h1 class="cp-title">'+title+'</h1><a class="cp-scroll mono" href="#company-overview">Scroll down ↓</a><span class="cp-note mono">Illustrative '+(about?'footage':'image')+'</span>');
  const intro=section('cp-overview padded',label('Overview')+'<p>'+(about?'Based in Zrenjanin, Serbia, S.A.C. Assembly brings together manufacturing, engineering and made-to-measure systems for European partners.':'Discover the relationships between daylight, privacy, insect protection and the architecture of an opening. Explore our product families and the options available for your project.')+'</p>');
  intro.id='company-overview';
  const benefits=section('cp-benefits padded',label('Key benefits')+'<div class="cp-benefit-grid">'+[
@@ -643,7 +644,7 @@ function shadingPage(){
  .sac-p023-dialog figure{aspect-ratio:4/3;overflow:hidden;margin:35px 0 0}
  `;document.head.append(style);
  const head=section('p023-title padded','<h1>Shading solutions</h1><a class="sac-col-down" href="#collection-overview" aria-label="Scroll to overview">↓</a>');
- const cover=section('sac-col-cover',film('hero')+'<span class="sac-col-cover-note mono">Illustrative media</span>');
+ const cover=section('sac-col-cover',film(mediaClips.shading)+'<span class="sac-col-cover-note mono">Illustrative media</span>');
  const intro=section('sac-col-overview p023-intro padded','<h2 class="mono">[Overview]</h2><p>Architectural shading brings together light, privacy, texture and the way a space is used.</p><p>Explore interior shading systems and discuss materials, dimensions, installation and finish with S.A.C. for the intended opening.</p>');intro.id='collection-overview';
  const details=section('p023-details padded','<h2>Details</h2><dl>'+[
  ['Systems',['Venetian blinds','Pleated blinds','Roller blinds']],['Materials',['Fabric and light transmission','Colour and surface finish','Component requirements']],['Project requirements',['Opening dimensions','Mounting and operation','Confirm specifications with S.A.C.']]
@@ -741,7 +742,7 @@ function materialsPage(){
  @media(prefers-reduced-motion:reduce){.sac-p031 .p031-news-row figure{transition:none}}
  `;document.head.append(style);
  const head=section('p031-heading padded','<h1>Materials &amp; finishes</h1><a href="#collection-overview" aria-label="Scroll to overview">↓</a>');
- const cover=section('sac-col-cover',film('window-coverings')+'<span class="sac-col-cover-note mono">Illustrative media</span>');
+ const cover=section('sac-col-cover',film(mediaClips.materials)+'<span class="sac-col-cover-note mono">Illustrative media</span>');
  const intro=section('sac-col-overview p031-intro padded','<h2>[Overview]</h2><p>Explore the relationship between material, light, texture and finish.</p><p>Discuss the appropriate textiles, components, colour and surface options for your made-to-measure window covering or insect protection project with S.A.C.</p>');intro.id='collection-overview';
  const galleryIds=['35127','24793','35144','35131','24740','24735','24784','24749','24779','24773','24770','24775','24786','35147','24807','24797','24818','24812','35120'];
  const gallerySection=gallery(galleryIds);
