@@ -1,8 +1,33 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s), canvas=$('#tour-canvas'), dlg=$('#tour-dialog');if(!canvas||!dlg)return;
-let real=Array.isArray(window.SAC_REAL_SCENES)&&window.SAC_REAL_SCENES.length>0;
+let real=true;
 let imported=false, importedURLs=[];
-let scenes=real?window.SAC_REAL_SCENES:[{p:0,y:0,name:'Showroom / front'},{p:0,y:1.45,name:'Showroom / samples'},{p:1,y:0,name:'Systems / front'},{p:1,y:-1.4,name:'Systems / side'}];
+// V08.15c — two actual photographs, not four rotations of two photographs.
+let scenes=[{p:0,y:0,name:'Machine shop 01'},{p:1,y:0,name:'Machine shop 02'}];
+const hdNames=['machine_shop_01','machine_shop_02'];
+const hdBase='https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/';
+let hdRequest=null,trayReady=false;
+const hdEnabled=()=>location.protocol!=='file:'&&!navigator.connection?.saveData;
+async function hdImage(i){
+ const name=hdNames[i];if(!name||!hdEnabled())throw Error('HD source not available');
+ // Prefer self-hosted copies when the production media pack is installed.
+ for(const url of ['assets/tour-hd/'+name+'.jpg',hdBase+name+'.jpg']){
+  if(!dlg.open)throw Error('Tour closed');
+  const controller=new AbortController();hdRequest=controller;
+  const timer=setTimeout(()=>controller.abort(),18000);
+  let objectURL;
+  try{
+   const response=await fetch(url,{signal:controller.signal});
+   if(!response.ok||!response.headers.get('content-type')?.startsWith('image/'))throw Error('HD image unavailable');
+   objectURL=URL.createObjectURL(await response.blob());
+   const im=await imageLoad(objectURL);
+   if(im.width<6000||Math.abs(im.width/im.height-2)>.05)throw Error('HD image geometry invalid');
+   return im;
+  }catch(e){if(!dlg.open)throw e;}
+  finally{clearTimeout(timer);if(objectURL)URL.revokeObjectURL(objectURL);if(hdRequest===controller)hdRequest=null;}
+ }
+ throw Error('HD source unavailable');
+}
 let gl,program,uniform={},texture,ctx,renderCanvas=canvas,lastImage=null,software=false,ready=false,active=0,custom=false,src=null,cache=[],images=[],yaw=0,pitch=0,fov=75,ty=0,tp=0,tf=75,raf=0,loadID=0,drag=null,pointers=new Map(),pinch=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const vs='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
@@ -14,24 +39,35 @@ function initGL(){gl=canvas.getContext('webgl',{alpha:false,antialias:false});if
 function imageLoad(url){return new Promise((resolve,reject)=>{if(!url)return reject(Error('Panorama source missing'));const im=new Image();const timer=setTimeout(()=>reject(Error('Panorama load timed out')),10000);im.onload=()=>{clearTimeout(timer);resolve(im)};im.onerror=()=>{clearTimeout(timer);reject(Error('Panorama image could not be decoded'))};im.src=url;});}
 // Data URL is deliberately first: file:// images may load successfully but be rejected by WebGL or canvas as cross-origin.
 function loadReal(i){if(window.SAC_REAL_PANORAMAS?.[i])return imageLoad(window.SAC_REAL_PANORAMAS[i]);return new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='assets/tour-real-'+i+'.js';const timeout=setTimeout(()=>{script.remove();reject(Error('Photo panorama timed out — use Import 360°'))},15000);script.onload=()=>{clearTimeout(timeout);const url=window.SAC_REAL_PANORAMAS?.[i];if(window.SAC_REAL_PANORAMAS)delete window.SAC_REAL_PANORAMAS[i];script.remove();imageLoad(url).then(resolve,reject)};script.onerror=()=>{clearTimeout(timeout);script.remove();reject(Error('Photo panorama missing — extract the full ZIP before opening'))};document.head.append(script);});}
-function getImage(i){if(!images[i])images[i]=(real?loadReal(i):imageLoad(window.SAC_PANORAMAS?.[i]).catch(()=>imageLoad('assets/tour-concept-'+i+'.webp'))).catch(e=>{images[i]=null;throw e});return images[i];}
+function getImage(i){
+ if(!images[i]){
+  const pending=imported?loadReal(i):hdImage(i).catch(e=>{if(!dlg.open)throw e;return loadReal(i)});
+  images[i]=pending.catch(e=>{images[i]=null;throw e});
+ }
+ return images[i];
+}
 function readSoftware(im){const c=document.createElement('canvas');c.width=Math.min(4096,im.width);c.height=Math.round(c.width*im.height/im.width);const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);src={w:c.width,h:c.height,data:x.getImageData(0,0,c.width,c.height).data};}
 function setImage(im){if(!software){try{if(gl.isContextLost())throw Error('WebGL context lost');let input=im,max=gl.getParameter(gl.MAX_TEXTURE_SIZE);if(im.width>max||im.height>max){const c=document.createElement('canvas');const scale=Math.min(max/im.width,max/im.height);c.width=Math.floor(im.width*scale);c.height=Math.floor(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);input=c;}gl.bindTexture(gl.TEXTURE_2D,texture);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,input);const error=gl.getError();if(error!==gl.NO_ERROR)throw Error('WebGL texture error '+error);}catch(e){console.warn('360: texture fallback',e);enableSoftware();}}if(software)readSoftware(im);lastImage=im;}
 function showError(e){loading.classList.remove('show');const box=$('#tour-error');box.hidden=false;box.querySelector('p').textContent='The panorama could not be opened. Try again, or choose a different view.';box.querySelector('small').textContent=e?.message||String(e);status.textContent='360° view / loading error';}
 function clearError(){$('#tour-error').hidden=true;}
 const loading=$('#tour-loading'),status=$('#tour-status'),tray=$('#tour-thumbnails'),hot=$('#world-hotspots');
-function buildTray(){tray.innerHTML=scenes.map((s,i)=>`<button data-scene="${i}" aria-label="${s.name}" title="${s.name}"><img src="${imported?importedURLs[s.p]:real?'assets/tour-photo-thumb-'+i+'.webp':'assets/tour-thumb-'+i+'.webp'}" alt=""><span>${i+1}</span></button>`).join('');}
-buildTray();
+function buildTray(){tray.innerHTML=scenes.map((s,i)=>`<button data-scene="${i}" aria-label="${s.name}" title="${s.name}"><img src="${imported?importedURLs[s.p]:real?'assets/tour-photo-thumb-'+(s.p*2)+'.webp':'assets/tour-thumb-'+i+'.webp'}" alt=""><span>${i+1}</span></button>`).join('');}
+// Thumbnail images are not created until the visitor actually opens the tour.
 function selection(){tray.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('active',!custom&&i===active);b.setAttribute('aria-pressed',String(!custom&&i===active))});$('#tour-count').textContent=custom?'Imported':`${String(active+1).padStart(2,'0')} / ${String(scenes.length).padStart(2,'0')}`;}
 function hotspot(){hot.innerHTML=custom||scenes.length<2?'':`<button class="spatial-hotspot" data-jump="${(active+1)%scenes.length}" aria-label="Go to ${scenes[(active+1)%scenes.length].name}"><span>›</span><small>${scenes[(active+1)%scenes.length].name}</small></button>`;}
 function projectHotspot(){const b=hot.firstElementChild;if(!b)return;const a=scenes[active].y+.36, elev=-.27,dx=Math.sin(a)*Math.cos(elev),dy=Math.sin(elev),dz=Math.cos(a)*Math.cos(elev),x=dx*Math.cos(yaw)-dz*Math.sin(yaw),z0=dz*Math.cos(yaw)+dx*Math.sin(yaw),y=dy*Math.cos(pitch)-z0*Math.sin(pitch),z=z0*Math.cos(pitch)+dy*Math.sin(pitch),k=canvas.clientHeight/2/Math.tan(fov*Math.PI/360);const px=canvas.clientWidth/2+k*x/z,py=canvas.clientHeight/2-k*y/z;const visible=z>0&&px>30&&px<canvas.clientWidth-30&&py>40&&py<canvas.clientHeight-130;b.hidden=!visible;if(visible)b.style.transform=`translate(${px}px,${py}px) translate(-50%,-50%)`;}
-async function select(i,initial=false){const token=++loadID;i=(i+scenes.length)%scenes.length;clearError();loading.classList.add('show');loading.querySelector('span').textContent='Loading';hot.replaceChildren();try{const im=await getImage(scenes[i].p);if(token!==loadID||!dlg.open)return;setImage(im);active=i;custom=false;yaw=ty=scenes[i].y;pitch=tp=0;fov=tf=75;selection();hotspot();status.textContent=(imported?'Imported panorama / ':real?'CC0 industrial photo demo — not S.A.C. / ':'Concept showroom / ')+scenes[i].name;draw();loading.classList.remove('show');}catch(e){if(token!==loadID)return;showError(e);}}
+async function select(i,initial=false){const token=++loadID;i=(i+scenes.length)%scenes.length;clearError();loading.classList.add('show');loading.querySelector('span').textContent='Loading';hot.replaceChildren();try{const im=await getImage(scenes[i].p);if(token!==loadID||!dlg.open)return;setImage(im);active=i;custom=false;yaw=ty=scenes[i].y;pitch=tp=0;fov=tf=75;selection();hotspot();status.textContent=(imported?'Imported panorama / ':'Industrial panorama demo — not S.A.C. / ')+scenes[i].name+' / '+im.width+' × '+im.height;draw();loading.classList.remove('show');}catch(e){if(token!==loadID)return;showError(e);}}
 function drawSoftware(w,h){if(!src)return;const out=ctx.createImageData(w,h),d=out.data,sd=src.data,sw=src.w,sh=src.h,cz=Math.cos(yaw),sz=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),z=1/Math.tan(fov*Math.PI/360),inv=2/h;let k=0;for(let y=0;y<h;y++){const yy=(h/2-y)*inv,y2=yy*cp+z*sp,z2=z*cp-yy*sp;for(let x=0;x<w;x++){const xx=(x-w/2)*inv,dx=xx*cz+z2*sz,dz=z2*cz-xx*sz,l=Math.sqrt(xx*xx+yy*yy+z*z);let u=(Math.atan2(dx,dz)/(2*Math.PI)+.5)*sw,v=(.5-Math.asin(Math.max(-1,Math.min(1,y2/l)))/Math.PI)*sh;let sx=(Math.floor(u)+sw)%sw,sy=Math.max(0,Math.min(sh-1,Math.floor(v))),j=(sy*sw+sx)*4;d[k++]=sd[j];d[k++]=sd[j+1];d[k++]=sd[j+2];d[k++]=255;}}ctx.putImageData(out,0,0);}
-function draw(){if(!ready||!dlg.open||!lastImage)return;const dpr=Math.min(devicePixelRatio||1,software?1:1.5),w=Math.max(1,Math.min(software?1400:4096,Math.round(canvas.clientWidth*dpr))),h=Math.max(1,Math.round(w*canvas.clientHeight/Math.max(1,canvas.clientWidth)));if(renderCanvas.width!==w||renderCanvas.height!==h){renderCanvas.width=w;renderCanvas.height=h;}if(software)drawSoftware(w,h);else{gl.viewport(0,0,w,h);gl.useProgram(program);gl.uniform2f(uniform.res,w,h);for(const [k,v] of Object.entries({yaw,pitch,fov}))gl.uniform1f(uniform[k],v);gl.uniform1i(uniform.pano,0);gl.drawArrays(gl.TRIANGLES,0,6);}projectHotspot();$('#tour-zoom').value=Math.round(fov);}
-function animate(){raf=0;if(!dlg.open)return;const diff=Math.abs(ty-yaw)+Math.abs(tp-pitch)+Math.abs(tf-fov);let a=software||reduced.matches?1:.27;yaw+=(ty-yaw)*a;pitch+=(tp-pitch)*a;fov+=(tf-fov)*a;if(diff<.002){yaw=ty;pitch=tp;fov=tf;}draw();if(diff>.002&&!software)raf=requestAnimationFrame(animate);}
+function draw(){if(!ready||!dlg.open||!lastImage)return;const cw=Math.max(1,canvas.clientWidth),ch=Math.max(1,canvas.clientHeight),dpr=Math.min(devicePixelRatio||1,software?1:2.5,Math.sqrt((software?1200000:6500000)/(cw*ch))),w=Math.max(1,Math.min(software?1600:4096,Math.round(cw*dpr))),h=Math.max(1,Math.round(w*ch/cw));if(renderCanvas.width!==w||renderCanvas.height!==h){renderCanvas.width=w;renderCanvas.height=h;}if(software)drawSoftware(w,h);else{gl.viewport(0,0,w,h);gl.useProgram(program);gl.uniform2f(uniform.res,w,h);for(const [k,v] of Object.entries({yaw,pitch,fov}))gl.uniform1f(uniform[k],v);gl.uniform1i(uniform.pano,0);gl.drawArrays(gl.TRIANGLES,0,6);}projectHotspot();$('#tour-zoom').value=Math.round(fov);}
+function animate(){raf=0;if(!dlg.open||document.hidden)return;const diff=Math.abs(ty-yaw)+Math.abs(tp-pitch)+Math.abs(tf-fov);let a=software||reduced.matches?1:.27;yaw+=(ty-yaw)*a;pitch+=(tp-pitch)*a;fov+=(tf-fov)*a;if(diff<.002){yaw=ty;pitch=tp;fov=tf;}draw();if(diff>.002&&!software)raf=requestAnimationFrame(animate);}
 function update(){if(!raf)raf=requestAnimationFrame(animate);}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}function zoom(n){tf=clamp(tf+n,35,100);update();}function turn(dir){if(dir==='left')ty-=.18;if(dir==='right')ty+=.18;if(dir==='up')tp=clamp(tp+.15,-1.4,1.4);if(dir==='down')tp=clamp(tp-.15,-1.4,1.4);update();}
-window.startTour=(scene=active)=>{try{clearError();if(!ready)init();select(Number.isInteger(scene)&&scene>=0&&scene<scenes.length?scene:active,true);canvas.focus({preventScroll:true});}catch(e){showError(e);}};
+window.startTour=(scene=active)=>{try{
+ clearError();if(!ready)init();
+ if(!trayReady){buildTray();trayReady=true;}
+ select(Number.isInteger(scene)&&scene>=0&&scene<scenes.length?scene:active,true);
+ canvas.focus({preventScroll:true});
+}catch(e){showError(e);}};
 $('#tour-retry').onclick=()=>window.startTour();
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();try{enableSoftware();if(lastImage){readSoftware(lastImage);draw();}}catch(err){showError(err);}});
 
@@ -53,5 +89,29 @@ $('#panorama-input').onchange=async e=>{
  imported=true;real=true;importedURLs=urls;scenes=newScenes;images=[];window.SAC_REAL_PANORAMAS=Object.fromEntries(urls.map((u,i)=>[i,u]));active=0;custom=false;buildTray();await select(0,true);
  }catch(err){if(token===loadID)status.textContent=err.message||'Unable to load panorama';}finally{if(token===loadID)loading.classList.remove('show');e.target.value='';}
 };
-new ResizeObserver(()=>{if(dlg.open)update();}).observe(canvas);dlg.addEventListener('close',()=>{loadID++;if(raf)cancelAnimationFrame(raf);raf=0;pointers.clear();drag=null;if(document.fullscreenElement=== $('#tour-viewport'))document.exitFullscreen().catch(()=>{});});
+new ResizeObserver(()=>{if(dlg.open)update();}).observe(canvas);dlg.addEventListener('close',()=>{
+ loadID++;if(hdRequest)hdRequest.abort();if(raf)cancelAnimationFrame(raf);raf=0;pointers.clear();drag=null;
+ if(!imported){images=[];lastImage=null;src=null;
+  if(gl&&!software&&!gl.isContextLost()){gl.bindTexture(gl.TEXTURE_2D,texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));}
+ }
+ if(document.fullscreenElement=== $('#tour-viewport'))document.exitFullscreen().catch(()=>{});
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0;}else if(dlg.open&&!document.hidden)update();});
+
+/* V08.15c: simple, click-to-explore panorama UI. Preserve native close and keyboard/pinch controls. */
+const tourStyle=document.createElement('style');
+tourStyle.textContent=`
+#tour-dialog .tour-toolbar [data-turn],#tour-dialog #tour-prev,#tour-dialog #tour-next,#tour-dialog #tour-reset,#tour-dialog .tour-upload,#tour-dialog .tool-divider{display:none}
+#tour-dialog .tour-toolbar{display:flex;justify-content:center;gap:10px;padding:6px 12px}
+#tour-dialog .tour-toolbar button{flex:0 0 44px;min-height:44px}
+#tour-dialog .tour-toolbar input[type=range]{width:min(100px,24vw)}
+#tour-dialog .tour-thumbnails{justify-content:center;padding:8px}
+#tour-dialog .tour-thumbnails button{flex:0 0 116px;height:66px;border-radius:0}
+#tour-dialog .tour-label{max-width:calc(100% - 86px);white-space:normal}
+#tour-dialog .spatial-hotspot{min-width:48px;min-height:48px}
+#tour-dialog .spatial-hotspot span{font-size:36px;line-height:1}
+#tour-dialog .tour-bottom{background:linear-gradient(transparent,#111b)}
+`;
+document.head.append(tourStyle);
+
 })();
