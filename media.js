@@ -21,9 +21,13 @@ function bindImage(im){
 
 // V08.16d: route-specific media slots; assets resolve to the installed pack or existing safe fallback.
 const fallbackClips={home:'hero','home-film':'window-coverings',about:'hero','window-coverings':'window-coverings',venetian:'window-coverings','insect-screens':'manufacturing','insect-assembly':'engineering',manufacturing:'manufacturing','manufacturing-overview':'engineering','manufacturing-tour':'hero',engineering:'engineering',shading:'hero',materials:'window-coverings',partners:'engineering','partner-tour':'manufacturing'};
+// Installed media verified in development; the original Homepage hero remains pinned to assets/hero.mp4.
+const installedClips={'home-film':'architectural-living','home-film-detail':'venetian-sunlight',about:'morning-window','window-coverings':'architectural-living',venetian:'filtered-daylight','insect-screens':'fabric-handling','insect-assembly':'aluminium-profiles',manufacturing:'aluminium-profiles','manufacturing-overview':'profile-finishing','manufacturing-tour':'textile-library',engineering:'textile-design',shading:'filtered-daylight',materials:'fabric-textures',partners:'material-consultation','partner-tour':'colour-selection'};
 function videoPath(name,poster=false){
  const entry=window.SACMediaPack?.clips?.[name];
+ if(name==='home')return 'assets/hero'+(poster?'-poster.webp':'.mp4');
  if(entry?.[poster?'poster':'video'])return entry[poster?'poster':'video'];
+ if(installedClips[name])return 'assets/media-v0816/'+installedClips[name]+(poster?'-poster.webp':'.mp4');
  return 'assets/'+(fallbackClips[name]||name)+(poster?'-poster.webp':'.mp4');
 }
 window.SACMedia={videoPath,bind(root=document){root.querySelectorAll('img[data-img]').forEach(bindImage)},library};
