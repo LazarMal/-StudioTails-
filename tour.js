@@ -3,8 +3,8 @@ const $=s=>document.querySelector(s), canvas=$('#tour-canvas'), dlg=$('#tour-dia
 let real=true;
 let imported=false, importedURLs=[];
 // V08.15c — two actual photographs, not four rotations of two photographs.
-let scenes=[{p:0,y:0,name:'Machine shop 01'},{p:1,y:0,name:'Machine shop 02'}];
-const hdNames=['machine_shop_01','machine_shop_02'];
+let scenes=[{p:0,y:0,name:'Machine shop 01'},{p:1,y:0,name:'Machine shop 02'},{p:2,y:0,name:'Anniversary lounge'},{p:3,y:0,name:'Decor shop'},{p:4,y:0,name:'Glasshouse interior'},{p:5,y:0,name:'Lythwood lounge'},{p:6,y:0,name:'Poly Haven studio'}];
+const hdNames=['machine_shop_01','machine_shop_02','anniversary_lounge','decor_shop','glasshouse_interior','lythwood_lounge','poly_haven_studio'];
 const hdBase='https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/';
 let hdRequests=new Set(),trayReady=false;
 const hdEnabled=()=>location.protocol!=='file:'&&!navigator.connection?.saveData;
@@ -21,7 +21,7 @@ async function hdImage(i){
    if(!response.ok||!response.headers.get('content-type')?.startsWith('image/'))throw Error('HD image unavailable');
    objectURL=URL.createObjectURL(await response.blob());
    const im=await imageLoad(objectURL);
-   if(im.width<6000||Math.abs(im.width/im.height-2)>.05)throw Error('HD image geometry invalid');
+   if(im.width<3840||Math.abs(im.width/im.height-2)>.05)throw Error('HD image geometry invalid');
    return im;
   }catch(e){if(!dlg.open)throw e;}
   finally{clearTimeout(timer);if(objectURL)URL.revokeObjectURL(objectURL);hdRequests.delete(controller);}
@@ -41,7 +41,7 @@ function imageLoad(url){return new Promise((resolve,reject)=>{if(!url)return rej
 function loadReal(i){if(window.SAC_REAL_PANORAMAS?.[i])return imageLoad(window.SAC_REAL_PANORAMAS[i]);return new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='assets/tour-real-'+i+'.js';const timeout=setTimeout(()=>{script.remove();reject(Error('Photo panorama timed out — use Import 360°'))},15000);script.onload=()=>{clearTimeout(timeout);const url=window.SAC_REAL_PANORAMAS?.[i];if(window.SAC_REAL_PANORAMAS)delete window.SAC_REAL_PANORAMAS[i];script.remove();imageLoad(url).then(resolve,reject)};script.onerror=()=>{clearTimeout(timeout);script.remove();reject(Error('Photo panorama missing — extract the full ZIP before opening'))};document.head.append(script);});}
 function getImage(i){
  if(!images[i]){
-  const pending=imported?loadReal(i):hdImage(i).catch(e=>{if(!dlg.open)throw e;return loadReal(i)});
+  const pending=imported?loadReal(i):hdImage(i).catch(e=>{if(!dlg.open||i>1)throw e;return loadReal(i)});
   const entry=pending.catch(e=>{if(images[i]===entry)images[i]=null;throw e});
   images[i]=entry;
  }
@@ -52,12 +52,12 @@ function setImage(im){if(!software){try{if(gl.isContextLost())throw Error('WebGL
 function showError(e){loading.classList.remove('show');const box=$('#tour-error');box.hidden=false;box.querySelector('p').textContent='The panorama could not be opened. Try again, or choose a different view.';box.querySelector('small').textContent=e?.message||String(e);status.textContent='360° view / loading error';}
 function clearError(){$('#tour-error').hidden=true;}
 const loading=$('#tour-loading'),status=$('#tour-status'),tray=$('#tour-thumbnails'),hot=$('#world-hotspots');
-function buildTray(){tray.innerHTML=scenes.map((s,i)=>`<button data-scene="${i}" aria-label="${s.name}" title="${s.name}"><img src="${imported?importedURLs[s.p]:real?'assets/tour-photo-thumb-'+(s.p*2)+'.webp':'assets/tour-thumb-'+i+'.webp'}" alt=""><span>${i+1}</span></button>`).join('');}
+function buildTray(){tray.innerHTML=scenes.map((s,i)=>`<button data-scene="${i}" aria-label="${s.name}" title="${s.name}">${imported||i<2?`<img src="${imported?importedURLs[s.p]:'assets/tour-photo-thumb-'+(s.p*2)+'.webp'}" alt="">`:''}<span>${i+1}</span><small>${s.name}</small></button>`).join('');}
 // Thumbnail images are not created until the visitor actually opens the tour.
 function selection(){tray.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('active',!custom&&i===active);b.setAttribute('aria-pressed',String(!custom&&i===active))});$('#tour-count').textContent=custom?'Imported':`${String(active+1).padStart(2,'0')} / ${String(scenes.length).padStart(2,'0')}`;}
-function hotspot(){hot.innerHTML=custom||scenes.length<2?'':`<button class="spatial-hotspot" data-jump="${(active+1)%scenes.length}" aria-label="Go to ${scenes[(active+1)%scenes.length].name}"><span>›</span><small>${scenes[(active+1)%scenes.length].name}</small></button>`;}
+function hotspot(){hot.replaceChildren();/* Independent stock viewpoints are not a mapped physical route. Use the scene selector rather than misleading spatial links. */}
 function projectHotspot(){const b=hot.firstElementChild;if(!b)return;const a=scenes[active].y+.36, elev=-.27,dx=Math.sin(a)*Math.cos(elev),dy=Math.sin(elev),dz=Math.cos(a)*Math.cos(elev),x=dx*Math.cos(yaw)-dz*Math.sin(yaw),z0=dz*Math.cos(yaw)+dx*Math.sin(yaw),y=dy*Math.cos(pitch)-z0*Math.sin(pitch),z=z0*Math.cos(pitch)+dy*Math.sin(pitch),k=canvas.clientHeight/2/Math.tan(fov*Math.PI/360);const px=canvas.clientWidth/2+k*x/z,py=canvas.clientHeight/2-k*y/z;const visible=z>0&&px>30&&px<canvas.clientWidth-30&&py>40&&py<canvas.clientHeight-130;b.hidden=!visible;if(visible)b.style.transform=`translate(${px}px,${py}px) translate(-50%,-50%)`;}
-async function select(i,initial=false){const token=++loadID;i=(i+scenes.length)%scenes.length;clearError();loading.classList.add('show');loading.querySelector('span').textContent='Loading';hot.replaceChildren();try{const im=await getImage(scenes[i].p);if(token!==loadID||!dlg.open)return;setImage(im);active=i;custom=false;yaw=ty=scenes[i].y;pitch=tp=0;fov=tf=75;selection();hotspot();status.textContent=(imported?'Imported panorama / ':'Industrial panorama demo — not S.A.C. / ')+scenes[i].name+' / '+im.width+' × '+im.height;draw();loading.classList.remove('show');}catch(e){if(token!==loadID||!dlg.open)return;showError(e);}}
+async function select(i,initial=false){const token=++loadID;i=(i+scenes.length)%scenes.length;clearError();loading.classList.add('show');loading.querySelector('span').textContent='Loading';hot.replaceChildren();try{const im=await getImage(scenes[i].p);if(token!==loadID||!dlg.open)return;setImage(im);active=i;custom=false;yaw=ty=scenes[i].y;pitch=tp=0;fov=tf=75;selection();hotspot();status.textContent=(imported?'Imported panorama / ':'Independent panorama demo — not S.A.C. / ')+scenes[i].name+' / '+im.width+' × '+im.height;draw();loading.classList.remove('show');}catch(e){if(token!==loadID||!dlg.open)return;showError(e);}}
 function drawSoftware(w,h){if(!src)return;const out=ctx.createImageData(w,h),d=out.data,sd=src.data,sw=src.w,sh=src.h,cz=Math.cos(yaw),sz=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),z=1/Math.tan(fov*Math.PI/360),inv=2/h;let k=0;for(let y=0;y<h;y++){const yy=(h/2-y)*inv,y2=yy*cp+z*sp,z2=z*cp-yy*sp;for(let x=0;x<w;x++){const xx=(x-w/2)*inv,dx=xx*cz+z2*sz,dz=z2*cz-xx*sz,l=Math.sqrt(xx*xx+yy*yy+z*z);let u=(Math.atan2(dx,dz)/(2*Math.PI)+.5)*sw,v=(.5-Math.asin(Math.max(-1,Math.min(1,y2/l)))/Math.PI)*sh;let sx=(Math.floor(u)+sw)%sw,sy=Math.max(0,Math.min(sh-1,Math.floor(v))),j=(sy*sw+sx)*4;d[k++]=sd[j];d[k++]=sd[j+1];d[k++]=sd[j+2];d[k++]=255;}}ctx.putImageData(out,0,0);}
 function draw(){if(!ready||!dlg.open||!lastImage)return;const cw=Math.max(1,canvas.clientWidth),ch=Math.max(1,canvas.clientHeight),dpr=Math.min(devicePixelRatio||1,software?1:2.5,Math.sqrt((software?1200000:6500000)/(cw*ch))),w=Math.max(1,Math.min(software?1600:4096,Math.round(cw*dpr))),h=Math.max(1,Math.round(w*ch/cw));if(renderCanvas.width!==w||renderCanvas.height!==h){renderCanvas.width=w;renderCanvas.height=h;}if(software)drawSoftware(w,h);else{gl.viewport(0,0,w,h);gl.useProgram(program);gl.uniform2f(uniform.res,w,h);for(const [k,v] of Object.entries({yaw,pitch,fov}))gl.uniform1f(uniform[k],v);gl.uniform1i(uniform.pano,0);gl.drawArrays(gl.TRIANGLES,0,6);}projectHotspot();$('#tour-zoom').value=Math.round(fov);}
 function animate(){raf=0;if(!dlg.open||document.hidden)return;const diff=Math.abs(ty-yaw)+Math.abs(tp-pitch)+Math.abs(tf-fov);let a=software||reduced.matches?1:.27;yaw+=(ty-yaw)*a;pitch+=(tp-pitch)*a;fov+=(tf-fov)*a;if(diff<.002){yaw=ty;pitch=tp;fov=tf;}draw();if(diff>.002&&!software)raf=requestAnimationFrame(animate);}
@@ -106,7 +106,7 @@ tourStyle.textContent=`
 #tour-dialog .tour-toolbar{display:flex;justify-content:center;gap:10px;padding:6px 12px}
 #tour-dialog .tour-toolbar button{flex:0 0 44px;min-height:44px}
 #tour-dialog .tour-toolbar input[type=range]{width:min(100px,24vw)}
-#tour-dialog .tour-thumbnails{justify-content:center;padding:8px}
+#tour-dialog .tour-thumbnails{justify-content:flex-start;padding:8px;overflow-x:auto} #tour-dialog .tour-thumbnails button{position:relative;background:#242424;color:#fff} #tour-dialog .tour-thumbnails button small{position:absolute;inset:auto 3px 3px;font-size:10px;line-height:1.1;background:#111b;padding:3px;text-align:left}
 #tour-dialog .tour-thumbnails button{flex:0 0 116px;height:66px;border-radius:0}
 #tour-dialog .tour-label{max-width:calc(100% - 86px);white-space:normal}
 #tour-dialog .spatial-hotspot{min-width:48px;min-height:48px}
