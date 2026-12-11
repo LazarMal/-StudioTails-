@@ -8,8 +8,8 @@ const nav=[
  {name:'Insect screens',links:[products[1],products[2]]},
  {name:'Manufacturing',links:[services[0],services[1],services[4]]},
  {name:'Materials',links:[services[2],{title:'Material library',img:'24742',url:'https://lazarmal.github.io/3Knights/materials.html?direction=neutral'}]},
- {name:'Product Studio',links:[{title:'Open product studio',url:studio,img:'9618131'},{title:'Explore the systems',slug:'systems',img:'35125'}]},
- {name:'Company',links:[{title:'About S.A.C.',slug:'about',img:'34558615'},{title:'Our story',slug:'story',img:'38918'},{title:'Virtual tour',action:'tour'},{title:'News and stories',slug:'news',img:'40907'},{title:'Contact',action:'enquire'}]}
+ {name:'Product Studio',links:[{title:'Open product studio',url:studio,img:'slat-close'},{title:'Explore the systems',slug:'systems',img:'34538313'}]},
+ {name:'Company',links:[{title:'About S.A.C.',slug:'about',img:'34558615'},{title:'Our story',slug:'story',img:'38918'},{title:'News and stories',slug:'news',img:'media-v0816/profile-finishing-poster'},{title:'Contact',action:'enquire'}]}
 ];
 const registry=[...new Set([...products,...services,...nav.flatMap(n=>n.links)])];
 const idOf=o=>registry.indexOf(o);
