@@ -3,7 +3,7 @@ const homeClips=window.SACMediaPack.clips;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 function bindImages(root=document){window.SACMedia.bind(root)}
 const photo=(n,alt='',lazy=true)=>`<img data-img="${n}" alt="${alt}" ${lazy?'loading="lazy" decoding="async"':'fetchpriority="high"'}>`;
-const stories=[{date:'2024',title:'A new beginning',text:'S.A.C. Assembly was established in Serbia with a focus on made-to-measure systems and European manufacturing partnerships.',img:'9618131'},{date:'2025',title:'Production in motion',text:'Original pleated insect screen door production began in Serbia, strengthening the partnership with KeJe.',img:'press-work'},{date:'Today',title:'Building what’s next',text:'A continued focus on window coverings, insect protection, engineering and flexible manufacturing.',img:'35125'}];
+const stories=[{date:'2024',title:'A new beginning',text:'S.A.C. Assembly was established in Serbia with a focus on made-to-measure systems and European manufacturing partnerships.',img:'media-v0816/aluminium-profiles-poster'},{date:'2025',title:'Production in motion',text:'Original pleated insect screen door production began in Serbia, strengthening the partnership with KeJe.',img:'press-work'},{date:'Today',title:'Building what’s next',text:'A continued focus on window coverings, insect protection, engineering and flexible manufacturing.',img:'38908429'}];
 function openDialog(id){const d=$('#'+id);if(!d.open)d.showModal()}
 const heroShots=[homeClips.home+"-poster"];const motionShots=["35649562","35131","34538313","24735","2372","light-detail"];
 function makeFrames(el,shots){el.innerHTML=shots.map((n,i)=>`<div class="hero-frame ${i===0?'active':''}">${photo(n,'Conceptual architecture',i!==0)}</div>`).join('');bindImages(el)}
@@ -11,7 +11,7 @@ makeFrames($('#hero-frames'),heroShots);makeFrames($('#film-stage'),motionShots)
 function setFrame(el,i){$$('.hero-frame',el).forEach((f,j)=>f.classList.toggle('active',j===i))}
 // P009 contains a single native looping hero video. Keep one static poster if video is unavailable.
 // Main film: continuous two-clip architectural motion loop. Only the dialog close button remains.
-const filmVideo=document.createElement('video');filmVideo.playsInline=true;filmVideo.defaultMuted=true;filmVideo.muted=true;filmVideo.controls=false;filmVideo.disablePictureInPicture=true;filmVideo.disableRemotePlayback=true;filmVideo.preload='none';filmVideo.hidden=true;$('#film-stage').append(filmVideo);const playlist=['hero',homeClips.filmDetail];let filmClip=0,filmFailures=0;
+const filmVideo=document.createElement('video');filmVideo.playsInline=true;filmVideo.defaultMuted=true;filmVideo.muted=true;filmVideo.controls=false;filmVideo.disablePictureInPicture=true;filmVideo.disableRemotePlayback=true;filmVideo.preload='none';filmVideo.hidden=true;$('#film-stage').append(filmVideo);const playlist=[homeClips.window,homeClips.filmDetail];let filmClip=0,filmFailures=0;
 function stillSequence(){filmVideo.hidden=true;clearInterval(filmTimer);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;filmTimer=setInterval(()=>{if(document.hidden)return;filmI=(filmI+1)%motionShots.length;setFrame($('#film-stage'),filmI)},4200);}
 function nextFilm(){if(!$('#film-dialog').open)return;filmVideo.src='assets/'+playlist[filmClip]+'.mp4';filmVideo.load();}
 filmVideo.addEventListener('canplay',()=>{if(!$('#film-dialog').open||document.hidden)return;filmVideo.play().then(()=>{filmVideo.hidden=false;clearInterval(filmTimer);}).catch(()=>{});});
