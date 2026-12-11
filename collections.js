@@ -14,7 +14,7 @@ const items={
 };
 const collections={
  'window-coverings':{title:'Window coverings',sub:'Considered systems for light, privacy and everyday comfort.',video:mediaClips.window,poster:'window-coverings-poster',intro:'Discover window covering systems that bring together considered materials, dependable engineering and the way daylight moves through a space. Explore the product families below and find the right approach for your opening.',list:['venetian-blinds','pleated-blinds','roller-blinds']},
- 'insect-screen-doors':{title:'Insect screen doors',sub:'Made-to-measure insect protection for a connection to the outdoors.',video:mediaClips.insect,poster:'35361404',intro:'Our insect screen systems are designed around the opening and the way people move between inside and outside. Explore inset and surface-mounted pleated door configurations, and discuss the requirements of your project.',list:['idd-single','idd-double','odd-single','odd-double'],gallery:['38918','35147','9040','38923','34538313','34558615','36397942','24793','35649562','24809','35130','24786','35118','38139755','10406128'],screens:true}
+ 'insect-screen-doors':{title:'Insect screen doors',sub:'Made-to-measure insect protection for a connection to the outdoors.',video:mediaClips.insect,poster:'35361404',intro:'Our insect screen systems are designed around the opening and the way people move between inside and outside. Explore inset and surface-mounted pleated door configurations, and discuss the requirements of your project.',list:['idd-single','idd-double','odd-single','odd-double'],gallery:['13872621','35361404','12513489','press-work','press-profile-close','media-v0816/aluminium-profiles-poster','35146','media-v0816/fabric-handling-poster','38923','30710655','9040','35649562','35147','24793','35130'],screens:true}
 };
 /* V08.9c — P007 Newsroom: full-width feature, two paired rows, full-width feature, final left card.
  * Geometry follows the captured 1363px FOX layout; article content and imagery remain S.A.C.
@@ -90,7 +90,7 @@ function virtualTour(scene,photo,title){
 }
 function collection(c){main.className='secondary sac-collection'+(c.screens?' sac-p016':'');const cover=section('sac-col-cover',c.video?film(c.video):img(c.poster,'Illustrative architecture','fetchpriority="high"'));cover.insertAdjacentHTML('beforeend','<span class="sac-col-cover-note mono">Illustrative media</span>');const children=[heading(c.title,c.sub),cover,overview(c.intro),detailList(c)];
  if(c.screens){
-  children.push(gallery(c.gallery),videoTour('Material video study','35383622',mediaClips.insectMaterial));
+  children.push(gallery(c.gallery),videoTour('Assembly video study','press-work',mediaClips.insectMaterial));
   children.push(section('sac-col-experiences',virtualTour(0,'7857523','Machine shop 01')+virtualTour(2,'press-profile-close','Machine shop 02')));
  }
  main.replaceChildren(...children);
@@ -209,8 +209,8 @@ function bindFilms(root){qa('video[data-clip]',root).forEach(v=>{if(filmStates.h
 function partnerPage(){
  main.className='secondary sac-collection sac-p015';
  const rows=[
- ['Project requirements','Discuss the intended opening and the requirements of your project.',['Application','Dimensions','Configuration'],'10375904'],
- ['Materials & components','Consider material, finish and component requirements.',['Material selection','Operating requirements','Finish options'],'5584052'],
+ ['Project requirements','Discuss the intended opening and the requirements of your project.',['Application','Dimensions','Configuration'],'38908429'],
+ ['Materials & components','Consider material, finish and component requirements.',['Material selection','Operating requirements','Finish options'],'35109'],
  ['Engineering & development','Discuss the fit between design, functionality and assembly.',['System design','Technical information','Component requirements'],'9618131'],
  ['Manufacturing partnership','Discuss assembly, coordination and delivery requirements with S.A.C.',['Assembly','Order coordination','Partner enquiries'],'35383622']
  ];
@@ -330,9 +330,9 @@ function companyPage(){
  ['Precision in component design','Engineering','5584052','engineering-development']
  ];
  const stories=section('cp-stories padded','<div class="sac-col-sectionhead"><h2>News and stories</h2><a class="tag" href="'+url('news')+'">All news &amp; stories ↗</a></div><div class="cp-story-layout"><figure class="cp-story-cover">'+img('35121','Illustrative material and manufacturing study')+'</figure><div>'+storiesData.map(([t,c,id,r])=>'<a class="cp-story-row" href="'+(r.startsWith('https:')?r:url(r))+'"'+(r.startsWith('https:')?' target="_blank" rel="noopener noreferrer"':'')+'><div><span class="mono">'+c+'</span><h3>'+t+'</h3></div>'+photo(id)+'</a>').join('')+'</div></div>');
- const people=section('cp-people padded',(about?label('Who we are'):'')+'<figure class="cp-team-photo">'+img('10375904','Illustrative work environment; not S.A.C. personnel')+'</figure><p class="mono sac-col-credit">[Illustrative workplace / actual staff imagery pending]</p><h2 class="cp-label mono" style="margin-top:45px">[Our areas of work]</h2><div class="cp-areas">'+areas.slice(0,about?10:8).map(([t,id,r,c])=>'<a class="cp-area" href="'+url(r)+'">'+photo(id)+'<h3>'+t+'</h3><span class="mono">'+c+' ↗</span></a>').join('')+'</div>');
+ const people=section('cp-people padded',(about?label('Who we are'):'')+'<figure class="cp-team-photo">'+img('media-v0816/aluminium-profiles-poster','Illustrative profile production; not S.A.C. personnel')+'</figure><p class="mono sac-col-credit">[Illustrative workplace / actual staff imagery pending]</p><h2 class="cp-label mono" style="margin-top:45px">[Our areas of work]</h2><div class="cp-areas">'+areas.slice(0,about?10:8).map(([t,id,r,c])=>'<a class="cp-area" href="'+url(r)+'">'+photo(id)+'<h3>'+t+'</h3><span class="mono">'+c+' ↗</span></a>').join('')+'</div>');
  const other=section('cp-services sac-col-gallery padded','<div class="sac-col-sectionhead"><h2>Other services</h2>'+arrows('service')+'</div><div class="sac-col-rail" tabindex="0" role="region" aria-label="Other services — drag, swipe or use arrow keys">'+services.map(([t,id,r,c])=>'<a class="cp-service" href="'+url(r)+'">'+img(id)+'<div><h3>'+t+'</h3><span class="mono">▪ View ↗</span><p>'+c+'</p></div></a>').join('')+'</div>');
- const history=section('cp-history padded',photo('9618131')+'<div class="cp-copy"><h2 class="cp-section-title">Our history</h2><p>Explore the story of S.A.C. Assembly and the development of original insect screen door production in Serbia.</p><a class="tag" href="'+url('story')+'">View our story ↗</a></div>');
+ const history=section('cp-history padded',photo('press-work')+'<div class="cp-copy"><h2 class="cp-section-title">Our history</h2><p>Explore the story of S.A.C. Assembly and the development of original insect screen door production in Serbia.</p><a class="tag" href="'+url('story')+'">View our story ↗</a></div>');
  const values=section('cp-values padded',label('Our promise and values')+'<div>'+[
  ['Precision','Consider the requirements of every component and opening.'],['Partnership','Work together to understand product and project requirements.'],['Care','Consider quality, materials and the everyday experience of a system.']
  ].map(([t,c])=>'<article><h3>'+t+'</h3><p>'+c+'</p></article>').join('')+'</div>');
