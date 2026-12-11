@@ -18,5 +18,13 @@ function bindImage(im){
  // Stock describes the subject, not a verified S.A.C. facility or product.
  im.dataset.original=rec[0];
 }
-window.SACMedia={bind(root=document){root.querySelectorAll('img[data-img]').forEach(bindImage)},library};
+
+// V08.16d: route-specific media slots; assets resolve to the installed pack or existing safe fallback.
+const fallbackClips={home:'hero','home-film':'window-coverings',about:'hero','window-coverings':'window-coverings',venetian:'window-coverings','insect-screens':'manufacturing','insect-assembly':'engineering',manufacturing:'manufacturing','manufacturing-overview':'engineering','manufacturing-tour':'hero',engineering:'engineering',shading:'hero',materials:'window-coverings',partners:'engineering','partner-tour':'manufacturing'};
+function videoPath(name,poster=false){
+ const entry=window.SACMediaPack?.clips?.[name];
+ if(entry?.[poster?'poster':'video'])return entry[poster?'poster':'video'];
+ return 'assets/'+(fallbackClips[name]||name)+(poster?'-poster.webp':'.mp4');
+}
+window.SACMedia={videoPath,bind(root=document){root.querySelectorAll('img[data-img]').forEach(bindImage)},library};
 })();
