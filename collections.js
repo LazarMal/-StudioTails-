@@ -87,7 +87,7 @@ function videoTour(title,photo,clip){
 }
 function virtualTour(scene,photo,title){
  const clip=scene===0?'media-v0816/aluminium-profiles':'media-v0816/profile-finishing';
- return `<article class="sac-col-experience-row padded"><div><span class="mono">[Production study]</span><h2>${scene===0?'Profile preparation':'Surface finishing'}</h2><p>Illustrative manufacturing footage</p></div><div class="sac-col-experience-media">${film(clip)}</div></article>`;
+ return `<article class="sac-col-experience-row padded"><div><span class="mono">[Production study]</span><h2>${scene===0?'Profile preparation':'Surface finishing'}</h2><p>Illustrative manufacturing footage</p></div><div class="sac-col-experience-media">${film(clip)}<div class="sac-col-experience-action"><button type="button" class="tag" data-film-tour="${scene===0?0:1}">Explore video tour ↗</button></div></div></article>`;
 }
 function collection(c){main.className='secondary sac-collection'+(c.screens?' sac-p016':'');const cover=section('sac-col-cover',c.video?film(c.video):img(c.poster,'Illustrative architecture','fetchpriority="high"'));cover.insertAdjacentHTML('beforeend','<span class="sac-col-cover-note mono">Illustrative media</span>');const children=[heading(c.title,c.sub),cover,overview(c.intro),detailList(c)];
  if(c.screens){
@@ -664,7 +664,7 @@ function shadingPage(){
  ];
  const news=section('p023-stories padded','<div class="sac-col-sectionhead"><h2>News and Stories</h2></div>'+stories.map(([type,date,t,id,route])=>{const external=route.startsWith('https://');return '<a class="p023-story" href="'+(external?route:url(route))+'"'+(external?' target="_blank" rel="noopener noreferrer"':'')+'><span class="mono">'+date+'</span><span class="mono">'+type+'</span><h3>'+t+'</h3><figure>'+img(id,'Illustrative editorial image')+'</figure></a>';}).join(''));
  const end=cta('40907');q('h2',end).textContent='Shape the light around you.';
- main.replaceChildren(head,cover,intro,gallery(['35102521','2372','clip:media-v0816/venetian-sunlight','35146','24791','35131','24818','9040']),details,wide('clip:media-v0816/architectural-living','Illustrative architecture and daylight'),cards,wide('36197104','Illustrative light and shadow study'),section('p023-tour','<article class="sac-col-experience-row padded"><div><h2 class="mono">Daylight in motion</h2></div><div class="sac-col-experience-media">'+film(mediaClips.about)+'</div></article>'),news,end);
+ main.replaceChildren(head,cover,intro,gallery(['35102521','2372','clip:media-v0816/venetian-sunlight','35146','24791','35131','24818','9040']),details,wide('clip:media-v0816/architectural-living','Illustrative architecture and daylight'),cards,wide('36197104','Illustrative light and shadow study'),section('p023-tour','<article class="sac-col-experience-row padded"><div><h2 class="mono">Daylight in motion</h2></div><div class="sac-col-experience-media">'+film(mediaClips.about)+'<div class="sac-col-experience-action"><button type="button" class="tag" data-film-tour="2">Explore video tour ↗</button></div></div></article>'),news,end);
 
  const dialog=document.createElement('dialog');dialog.className='sac-p023-dialog';dialog.setAttribute('aria-labelledby','p023-dialog-title');
  dialog.innerHTML='<button type="button" class="p023-dialog-close" aria-label="Close details">×</button><span class="mono">[Explore our systems]</span><h2 id="p023-dialog-title"></h2><p></p><a class="tag">View system ↗</a><figure><img alt="Illustrative system" decoding="async"></figure>';
