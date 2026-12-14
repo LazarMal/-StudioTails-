@@ -73,7 +73,7 @@
  q('#search-field').addEventListener('input',renderSearch);
  // Dismiss navigation before shared.js opens the enquiry or tour dialog.
  document.addEventListener('click',e=>{
-   if(e.target.closest('#mega a,#mega button,#search-results a,#search-results button,[data-enquire],[data-film-tour],#header .brand')){
+   if(e.target.closest('#mega a,#mega button,#search-results a,#search-results button,[data-enquire],[data-tour],#header .brand')){
       close();if(search.open)search.close();
    }
  });
